@@ -217,7 +217,7 @@ function HomePage() {
             </div>
           </div>
           <div className="relative aspect-[4/5] rounded-md overflow-hidden shadow-luxury">
-            <img src={heroImg} alt="Investment growth" className="w-full h-full object-cover" loading="lazy" />
+            <img src={heroBidkin} alt="Investment growth in Bidkin DMIC corridor" className="w-full h-full object-cover" loading="lazy" />
             <div className="absolute inset-0 bg-gradient-to-t from-primary/80 to-transparent" />
             <div className="absolute bottom-8 left-8 right-8 text-primary-foreground">
               <div className="font-display text-5xl text-gold">2-4x</div>
