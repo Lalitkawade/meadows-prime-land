@@ -1,5 +1,5 @@
 import { Link } from "@tanstack/react-router";
-import { MapPin, Maximize2 } from "lucide-react";
+import { MapPin } from "lucide-react";
 import { formatPrice } from "@/lib/format";
 
 export type PropertyCardData = {
@@ -12,22 +12,14 @@ export type PropertyCardData = {
   status: string;
   cover_image: string | null;
   featured?: boolean;
-};
-
-const statusStyles: Record<string, string> = {
-  available: "bg-emerald-600 text-white",
-  sold: "bg-destructive text-destructive-foreground",
-  reserved: "bg-gold text-gold-foreground",
+  property_type?: string;
 };
 
 export function PropertyCard({ p }: { p: PropertyCardData }) {
+  const isSold = p.status === "sold";
   return (
-    <Link
-      to="/property/$slug"
-      params={{ slug: p.slug }}
-      className="group bg-card rounded-2xl overflow-hidden border border-border hover:shadow-luxury transition-all duration-300 flex flex-col"
-    >
-      <div className="aspect-[4/3] relative overflow-hidden bg-muted">
+    <div className="group bg-card rounded-lg overflow-hidden border border-border hover:shadow-luxury transition-all duration-300 flex flex-col">
+      <Link to="/property/$slug" params={{ slug: p.slug }} className="block aspect-[4/3] relative overflow-hidden bg-muted">
         {p.cover_image ? (
           <img
             src={p.cover_image}
@@ -36,34 +28,59 @@ export function PropertyCard({ p }: { p: PropertyCardData }) {
             className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
           />
         ) : (
-          <div className="w-full h-full bg-gradient-to-br from-primary/10 to-gold/10 flex items-center justify-center text-muted-foreground text-sm">
+          <div className="w-full h-full bg-gradient-to-br from-primary/15 to-gold/15 flex items-center justify-center text-muted-foreground text-sm">
             No image
           </div>
         )}
-        <span className={`absolute top-3 left-3 text-[10px] uppercase tracking-wider px-3 py-1 rounded-full font-semibold ${statusStyles[p.status] ?? statusStyles.available}`}>
-          {p.status}
-        </span>
+        {/* dim overlay for legibility */}
+        <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-black/5 to-transparent" />
+
         {p.featured && (
-          <span className="absolute top-3 right-3 bg-primary text-primary-foreground text-[10px] uppercase tracking-wider px-3 py-1 rounded-full font-semibold">
+          <span className="absolute top-3 left-3 bg-primary text-primary-foreground text-[10px] uppercase tracking-[0.18em] px-3 py-1.5 font-semibold">
             Featured
           </span>
         )}
-      </div>
+
+        {/* Price */}
+        <span className="absolute bottom-3 left-3 text-primary-foreground font-display text-xl font-semibold drop-shadow">
+          ₹ {formatPrice(p.price)}
+        </span>
+
+        {/* Status badge */}
+        <span className={`absolute bottom-3 right-3 text-[10px] uppercase tracking-[0.18em] px-3 py-1.5 font-semibold ${isSold ? "bg-destructive text-destructive-foreground" : "bg-gold text-gold-foreground"}`}>
+          {isSold ? "Sold" : "For Sale"}
+        </span>
+      </Link>
+
       <div className="p-5 flex-1 flex flex-col">
-        <h3 className="font-display text-xl text-primary mb-1.5">{p.title}</h3>
-        <p className="flex items-center text-sm text-muted-foreground gap-1.5 mb-3">
+        <h3 className="font-display text-lg text-primary mb-2 line-clamp-1">{p.title}</h3>
+        <p className="flex items-center text-sm text-muted-foreground gap-1.5 mb-4">
           <MapPin className="w-3.5 h-3.5 text-gold" /> {p.location}
         </p>
-        <div className="flex items-center justify-between mt-auto pt-3 border-t border-border">
-          <span className="flex items-center text-sm text-foreground/80 gap-1.5">
-            <Maximize2 className="w-3.5 h-3.5 text-gold" /> {p.area}
-          </span>
-          <span className="font-display text-lg font-semibold text-primary">{formatPrice(p.price)}</span>
+
+        <div className="grid grid-cols-3 gap-3 text-[11px] py-3 border-t border-b border-border">
+          <div>
+            <div className="uppercase tracking-wider text-muted-foreground/70 mb-0.5">Area</div>
+            <div className="font-semibold text-foreground">{p.area}</div>
+          </div>
+          <div>
+            <div className="uppercase tracking-wider text-muted-foreground/70 mb-0.5">Status</div>
+            <div className="font-semibold text-foreground capitalize">{p.status}</div>
+          </div>
+          <div>
+            <div className="uppercase tracking-wider text-muted-foreground/70 mb-0.5">Type</div>
+            <div className="font-semibold text-foreground capitalize">{p.property_type ?? "Plot"}</div>
+          </div>
         </div>
-        <span className="mt-4 text-center bg-primary text-primary-foreground rounded-md py-2.5 text-sm font-medium group-hover:bg-gold group-hover:text-gold-foreground transition-colors">
-          View Details
-        </span>
+
+        <Link
+          to="/property/$slug"
+          params={{ slug: p.slug }}
+          className="mt-4 text-center bg-primary text-primary-foreground rounded-sm py-3 text-xs uppercase tracking-[0.2em] font-semibold hover:bg-gold hover:text-gold-foreground transition-colors"
+        >
+          Contact Dealer
+        </Link>
       </div>
-    </Link>
+    </div>
   );
 }
