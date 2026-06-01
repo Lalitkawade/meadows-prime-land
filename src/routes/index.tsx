@@ -5,14 +5,14 @@ import { ArrowRight, ShieldCheck, FileText, MapPin, TrendingUp, Lock, Building2,
 import { SiteLayout } from "@/components/SiteLayout";
 import { PropertyCard } from "@/components/PropertyCard";
 import { supabase } from "@/integrations/supabase/client";
-import heroAuric from "@/assets/hero-auric.png";
-import heroBidkin from "@/assets/hero-bidkin.jpg";
-import heroDmic from "@/assets/hero-dmic.jpg";
+import heroCity from "@/assets/hero-city.jpg";
+import heroHighway from "@/assets/hero-highway.jpg";
+import heroVillas from "@/assets/hero-villas.jpg";
 
 const HERO_SLIDES = [
-  { src: heroAuric, alt: "AURIC Aurangabad Industrial City — a DMIC node", caption: "AURIC City • Bidkin Node" },
-  { src: heroBidkin, alt: "Open plots near Bidkin AURIC industrial city, Aurangabad", caption: "Bidkin Growth Corridor" },
-  { src: heroDmic, alt: "Residential plots along the Delhi–Mumbai Industrial Corridor (DMIC)", caption: "DMIC Investment Belt" },
+  { src: heroCity, alt: "Modern smart city skyline near AURIC Aurangabad", caption: "AURIC City Skyline" },
+  { src: heroHighway, alt: "New DMIC highway interchange near Bidkin Aurangabad", caption: "DMIC Connectivity" },
+  { src: heroVillas, alt: "Modern villa community at twilight near Bidkin", caption: "Bidkin Living" },
 ];
 
 export const Route = createFileRoute("/")({
