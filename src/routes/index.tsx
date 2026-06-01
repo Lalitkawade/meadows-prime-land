@@ -6,13 +6,13 @@ import { SiteLayout } from "@/components/SiteLayout";
 import { PropertyCard } from "@/components/PropertyCard";
 import { supabase } from "@/integrations/supabase/client";
 import heroDmicCorridor from "@/assets/hero-dmic-corridor.jpg";
-import heroAuricDistrict from "@/assets/hero-auric-district.jpg";
-import heroBidkinEstate from "@/assets/hero-bidkin-estate.jpg";
+import heroDmicInterchange from "@/assets/hero-dmic-interchange.jpg";
+import heroBidkinMasterplan from "@/assets/hero-bidkin-masterplan.jpg";
 
 const HERO_SLIDES = [
+  { src: heroDmicInterchange, alt: "Bidkin DMIC corridor highway interchange and planned industrial development near Aurangabad", caption: "DMIC Interchange" },
+  { src: heroBidkinMasterplan, alt: "Plotted development near Bidkin AURIC and DMIC corridor", caption: "Bidkin Masterplan" },
   { src: heroDmicCorridor, alt: "Bidkin DMIC corridor highway and planned industrial development near Aurangabad", caption: "DMIC Corridor" },
-  { src: heroAuricDistrict, alt: "AURIC Aurangabad smart city district near Bidkin", caption: "AURIC District" },
-  { src: heroBidkinEstate, alt: "Premium plotted development near Bidkin AURIC and DMIC corridor", caption: "Bidkin Plots" },
 ];
 
 export const Route = createFileRoute("/")({
@@ -23,7 +23,7 @@ export const Route = createFileRoute("/")({
       { name: "keywords", content: "Bidkin plots, AURIC plots, DMIC plots, Aurangabad open plots, Sompuri land, NA plots Aurangabad, Bidkin DMIC investment, Aurangabad Industrial City land, residential plots Bidkin, commercial plots AURIC" },
       { property: "og:title", content: "The Meadows Real Estate — Bidkin · AURIC · DMIC Plots" },
       { property: "og:description", content: "Verified open plots near Bidkin AURIC and the DMIC corridor in Aurangabad, Maharashtra." },
-      { property: "og:image", content: heroDmicCorridor },
+      { property: "og:image", content: heroDmicInterchange },
     ],
   }),
   component: HomePage,
@@ -88,7 +88,7 @@ function HomePage() {
                 <Link to="/properties" className="inline-flex items-center gap-2 bg-primary text-primary-foreground hover:bg-gold hover:text-gold-foreground px-8 py-3.5 rounded-sm text-xs uppercase tracking-[0.2em] font-semibold transition-all">
                   Explore Plots <ArrowRight className="w-3.5 h-3.5" />
                 </Link>
-                <Link to="/contact" className="inline-flex items-center gap-2 bg-white/70 backdrop-blur border border-primary/20 text-primary hover:bg-white px-8 py-3.5 rounded-sm text-xs uppercase tracking-[0.2em] font-semibold transition-all">
+                <Link to="/contact" className="inline-flex items-center gap-2 bg-card/80 backdrop-blur border border-primary/20 text-primary hover:bg-card px-8 py-3.5 rounded-sm text-xs uppercase tracking-[0.2em] font-semibold transition-all">
                   Schedule a Site Visit
                 </Link>
               </div>
@@ -141,7 +141,7 @@ function HomePage() {
       <section className="py-24 container mx-auto max-w-7xl px-4 sm:px-6">
         <div className="text-center mb-12">
           <span className="text-[11px] uppercase tracking-[0.32em] text-gold font-semibold">Curated Selection</span>
-          <h2 className="font-display text-3xl sm:text-5xl text-primary mt-3 tracking-wide">FEATURED PROPERTIES</h2>
+          <h2 className="font-display text-3xl sm:text-5xl text-foreground mt-3 font-medium">Featured Bidkin Properties</h2>
           <div className="mx-auto mt-4 w-16 h-px bg-gold" />
         </div>
         {featured && featured.length > 0 ? (
@@ -167,7 +167,7 @@ function HomePage() {
         <div className="container mx-auto max-w-7xl px-4 sm:px-6">
           <div className="text-center max-w-2xl mx-auto mb-14">
             <span className="text-[11px] uppercase tracking-[0.32em] text-gold font-semibold">Why Choose Us</span>
-            <h2 className="font-display text-3xl sm:text-5xl text-primary mt-3 tracking-wide">TRUST BUILT ON TRANSPARENCY</h2>
+            <h2 className="font-display text-3xl sm:text-5xl text-foreground mt-3 font-medium">Trust Built on Transparency</h2>
             <div className="mx-auto mt-4 w-16 h-px bg-gold" />
           </div>
           <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-4">
@@ -194,7 +194,7 @@ function HomePage() {
         <div className="grid lg:grid-cols-2 gap-16 items-center">
           <div>
             <span className="text-[11px] uppercase tracking-[0.32em] text-gold font-semibold">Investment Benefits</span>
-            <h2 className="font-display text-3xl sm:text-5xl text-primary mt-3 mb-6 tracking-wide">LAND THAT APPRECIATES WITH TIME</h2>
+            <h2 className="font-display text-3xl sm:text-5xl text-foreground mt-3 mb-6 font-medium">Land That Appreciates With Time</h2>
             <p className="text-muted-foreground leading-relaxed mb-8">
               Open plots remain one of the most secure long-term investments. We help you place your capital in zones marked for future infrastructure and development growth.
             </p>
@@ -217,7 +217,7 @@ function HomePage() {
             </div>
           </div>
           <div className="relative aspect-[4/5] rounded-md overflow-hidden shadow-luxury">
-            <img src={heroBidkinEstate} alt="Investment growth in Bidkin DMIC corridor" className="w-full h-full object-cover" loading="lazy" />
+            <img src={heroBidkinMasterplan} alt="Investment growth in Bidkin DMIC corridor" className="w-full h-full object-cover" loading="lazy" />
             <div className="absolute inset-0 bg-gradient-to-t from-primary/80 to-transparent" />
             <div className="absolute bottom-8 left-8 right-8 text-primary-foreground">
               <div className="font-display text-5xl text-gold">2-4x</div>
@@ -232,7 +232,7 @@ function HomePage() {
         <div className="container mx-auto max-w-7xl px-4 sm:px-6">
           <div className="text-center max-w-2xl mx-auto mb-14">
             <span className="text-[11px] uppercase tracking-[0.32em] text-gold font-semibold">Testimonials</span>
-            <h2 className="font-display text-3xl sm:text-5xl mt-3 tracking-wide">WHAT OUR INVESTORS SAY</h2>
+            <h2 className="font-display text-3xl sm:text-5xl mt-3 font-medium">What Our Investors Say</h2>
             <div className="mx-auto mt-4 w-16 h-px bg-gold" />
           </div>
           <div className="grid gap-6 md:grid-cols-3">
