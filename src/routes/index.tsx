@@ -1,20 +1,29 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useQuery } from "@tanstack/react-query";
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { ArrowRight, ShieldCheck, FileText, MapPin, TrendingUp, Lock, Building2, Star, Search, Quote } from "lucide-react";
 import { SiteLayout } from "@/components/SiteLayout";
 import { PropertyCard } from "@/components/PropertyCard";
 import { supabase } from "@/integrations/supabase/client";
-import heroImg from "@/assets/hero-luxury.jpg";
+import heroAuric from "@/assets/hero-auric.png";
+import heroBidkin from "@/assets/hero-bidkin.jpg";
+import heroDmic from "@/assets/hero-dmic.jpg";
+
+const HERO_SLIDES = [
+  { src: heroAuric, alt: "AURIC Aurangabad Industrial City — a DMIC node", caption: "AURIC City • Bidkin Node" },
+  { src: heroBidkin, alt: "Open plots near Bidkin AURIC industrial city, Aurangabad", caption: "Bidkin Growth Corridor" },
+  { src: heroDmic, alt: "Residential plots along the Delhi–Mumbai Industrial Corridor (DMIC)", caption: "DMIC Investment Belt" },
+];
 
 export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
-      { title: "The Meadows Real Estate — Premium Open Plots & Land Investments" },
-      { name: "description", content: "Discover verified open plots and land investment opportunities in prime growth corridors. Clear documentation, premium locations, trusted service." },
-      { property: "og:title", content: "The Meadows Real Estate" },
-      { property: "og:description", content: "Premium open plots and land investment opportunities." },
-      { property: "og:image", content: heroImg },
+      { title: "The Meadows Real Estate — Open Plots in Bidkin, AURIC & DMIC Corridor, Aurangabad" },
+      { name: "description", content: "NA / N.A. open plots for sale near Bidkin, AURIC Aurangabad Industrial City and the DMIC corridor in Sompuri, Aurangabad. Title-clear residential, commercial and investment land." },
+      { name: "keywords", content: "Bidkin plots, AURIC plots, DMIC plots, Aurangabad open plots, Sompuri land, NA plots Aurangabad, Bidkin DMIC investment, Aurangabad Industrial City land, residential plots Bidkin, commercial plots AURIC" },
+      { property: "og:title", content: "The Meadows Real Estate — Bidkin · AURIC · DMIC Plots" },
+      { property: "og:description", content: "Verified open plots near Bidkin AURIC and the DMIC corridor in Aurangabad, Maharashtra." },
+      { property: "og:image", content: heroBidkin },
     ],
   }),
   component: HomePage,
@@ -35,32 +44,67 @@ function HomePage() {
   });
 
   const [q, setQ] = useState({ purpose: "", type: "", location: "", budget: "" });
+  const [slide, setSlide] = useState(0);
+
+  useEffect(() => {
+    const id = setInterval(() => setSlide((s) => (s + 1) % HERO_SLIDES.length), 7000);
+    return () => clearInterval(id);
+  }, []);
 
   return (
     <SiteLayout>
       {/* HERO */}
       <section className="relative">
-        <div className="relative min-h-[78vh] flex items-center overflow-hidden">
-          <img src={heroImg} alt="Premium gated land development at sunset" width={1920} height={1080} className="absolute inset-0 w-full h-full object-cover" />
-          <div className="absolute inset-0 bg-gradient-to-b from-black/55 via-black/35 to-black/70" />
-          <div className="relative container mx-auto max-w-7xl px-4 sm:px-6 py-24 text-white text-center">
-            <span className="inline-block text-[11px] uppercase tracking-[0.32em] text-gold font-medium mb-6">
-              The Meadows Real Estate
-            </span>
-            <h1 className="font-display text-4xl sm:text-6xl lg:text-7xl font-semibold leading-[1.05] tracking-tight">
-              PREMIUM LAND FOR <span className="text-gold italic font-normal">Visionary Investors</span>
-            </h1>
-            <p className="mt-6 text-base sm:text-lg text-white/85 max-w-2xl mx-auto leading-relaxed">
-              Hand-picked, title-clear open plots in India's fastest-growing corridors. Own a piece of tomorrow.
-            </p>
-            <div className="mt-10 flex flex-wrap justify-center gap-3">
-              <Link to="/properties" className="inline-flex items-center gap-2 bg-gold text-gold-foreground hover:opacity-90 px-8 py-3.5 rounded-sm text-xs uppercase tracking-[0.2em] font-semibold shadow-gold transition-all">
-                View Properties <ArrowRight className="w-3.5 h-3.5" />
-              </Link>
-              <Link to="/contact" className="inline-flex items-center gap-2 bg-white/10 backdrop-blur border border-white/30 text-white hover:bg-white/20 px-8 py-3.5 rounded-sm text-xs uppercase tracking-[0.2em] font-semibold transition-all">
-                Schedule a Visit
-              </Link>
+        <div className="relative min-h-[78vh] flex items-center overflow-hidden bg-secondary">
+          {HERO_SLIDES.map((s, i) => (
+            <img
+              key={s.src}
+              src={s.src}
+              alt={s.alt}
+              width={1920}
+              height={1080}
+              loading={i === 0 ? "eager" : "lazy"}
+              className={`absolute inset-0 w-full h-full object-cover transition-all duration-[1400ms] ease-out ${
+                i === slide ? "opacity-100 scale-100" : "opacity-0 scale-105"
+              }`}
+            />
+          ))}
+          {/* Light, minimalistic overlay for readability */}
+          <div className="absolute inset-0 bg-gradient-to-b from-white/40 via-white/20 to-white/70" />
+          <div className="absolute inset-0 bg-gradient-to-r from-white/50 to-transparent" />
+
+          <div className="relative container mx-auto max-w-7xl px-4 sm:px-6 py-24">
+            <div className="max-w-2xl">
+              <span className="inline-flex items-center gap-2 text-[11px] uppercase tracking-[0.32em] text-primary/80 font-medium mb-6">
+                <span className="w-8 h-px bg-gold" /> Bidkin · AURIC · DMIC Corridor
+              </span>
+              <h1 className="font-display text-4xl sm:text-6xl lg:text-7xl font-semibold leading-[1.05] tracking-tight text-primary">
+                Open Plots Near <span className="text-gold italic font-normal">Bidkin & AURIC</span>, Aurangabad
+              </h1>
+              <p className="mt-6 text-base sm:text-lg text-foreground/75 max-w-xl leading-relaxed">
+                Title-clear NA plots in Sompuri, along the Delhi–Mumbai Industrial Corridor. Quiet land, clear papers, real growth — minus the noise.
+              </p>
+              <div className="mt-10 flex flex-wrap gap-3">
+                <Link to="/properties" className="inline-flex items-center gap-2 bg-primary text-primary-foreground hover:bg-gold hover:text-gold-foreground px-8 py-3.5 rounded-sm text-xs uppercase tracking-[0.2em] font-semibold transition-all">
+                  Explore Plots <ArrowRight className="w-3.5 h-3.5" />
+                </Link>
+                <Link to="/contact" className="inline-flex items-center gap-2 bg-white/70 backdrop-blur border border-primary/20 text-primary hover:bg-white px-8 py-3.5 rounded-sm text-xs uppercase tracking-[0.2em] font-semibold transition-all">
+                  Schedule a Site Visit
+                </Link>
+              </div>
             </div>
+          </div>
+
+          {/* Slide indicator */}
+          <div className="absolute bottom-24 left-1/2 -translate-x-1/2 flex items-center gap-3 z-10">
+            {HERO_SLIDES.map((s, i) => (
+              <button
+                key={s.src}
+                onClick={() => setSlide(i)}
+                aria-label={`Show ${s.caption}`}
+                className={`h-[3px] transition-all duration-500 ${i === slide ? "w-12 bg-gold" : "w-6 bg-primary/30 hover:bg-primary/60"}`}
+              />
+            ))}
           </div>
         </div>
 
@@ -78,7 +122,7 @@ function HomePage() {
               <option value="commercial">Commercial</option>
               <option value="agricultural">Agricultural</option>
             </select>
-            <input value={q.location} onChange={(e) => setQ({ ...q, location: e.target.value })} placeholder="Location" className="px-3 py-3 rounded-sm border border-input bg-background text-sm" />
+            <input value={q.location} onChange={(e) => setQ({ ...q, location: e.target.value })} placeholder="Bidkin, AURIC, Sompuri…" className="px-3 py-3 rounded-sm border border-input bg-background text-sm" />
             <select value={q.budget} onChange={(e) => setQ({ ...q, budget: e.target.value })} className="px-3 py-3 rounded-sm border border-input bg-background text-sm">
               <option value="">Budget</option>
               <option value="u25">Under ₹25 L</option>
