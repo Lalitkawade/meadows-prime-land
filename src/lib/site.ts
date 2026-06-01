@@ -7,7 +7,9 @@ export const site = {
   phoneRaw: "+919000000000",
   whatsapp: "919000000000",
   email: "info@themeadowsrealestate.in",
-  address: "The Meadows Real Estate, Hyderabad, Telangana, India",
+  address: "Sompuri, Maharashtra 431105, India",
+  mapLink: "https://maps.app.goo.gl/s6e8XtXrkrrTcmZc7",
+  mapEmbed: "https://www.google.com/maps?q=Sompuri,Maharashtra+431105&output=embed",
 };
 
 export const waLink = (msg?: string) =>
