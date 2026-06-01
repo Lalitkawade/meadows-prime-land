@@ -96,22 +96,22 @@ function PropertyDetail() {
               </section>
             )}
 
-            {prop.amenities?.length > 0 && (
+            {(prop.amenities?.length ?? 0) > 0 && (
               <section className="mb-10">
                 <h2 className="font-display text-2xl text-primary mb-4">Amenities & Features</h2>
                 <div className="grid sm:grid-cols-2 gap-2">
-                  {prop.amenities.map((a: string) => (
+                  {(prop.amenities ?? []).map((a: string) => (
                     <div key={a} className="flex items-center gap-2 text-sm"><Check className="w-4 h-4 text-gold" />{a}</div>
                   ))}
                 </div>
               </section>
             )}
 
-            {prop.nearby_landmarks?.length > 0 && (
+            {(prop.nearby_landmarks?.length ?? 0) > 0 && (
               <section className="mb-10">
                 <h2 className="font-display text-2xl text-primary mb-4">Nearby Landmarks</h2>
                 <div className="grid sm:grid-cols-2 gap-2">
-                  {prop.nearby_landmarks.map((l: string) => (
+                  {(prop.nearby_landmarks ?? []).map((l: string) => (
                     <div key={l} className="flex items-center gap-2 text-sm"><MapPin className="w-4 h-4 text-gold" />{l}</div>
                   ))}
                 </div>
@@ -124,7 +124,7 @@ function PropertyDetail() {
                 {prop.map_embed ? (
                   <div className="aspect-video rounded-2xl overflow-hidden border border-border" dangerouslySetInnerHTML={{ __html: prop.map_embed }} />
                 ) : (
-                  <a href={prop.map_link} target="_blank" rel="noopener" className="inline-flex items-center gap-2 text-primary font-medium">
+                  <a href={prop.map_link ?? "#"} target="_blank" rel="noopener" className="inline-flex items-center gap-2 text-primary font-medium">
                     View on Google Maps <ExternalLink className="w-4 h-4" />
                   </a>
                 )}
