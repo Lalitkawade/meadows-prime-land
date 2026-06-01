@@ -18,17 +18,17 @@ export function FloatingButtons() {
 
   return (
     <>
-      <div className="fixed right-0 top-1/2 -translate-y-1/2 z-50 flex flex-col gap-3 isolate">
+      <div className="fixed right-0 top-1/2 -translate-y-1/2 z-50 flex flex-col items-end gap-3 isolate pointer-events-none">
         <a
           href={waLink(`Hi ${site.short}, I'd like to inquire about your plots.`)}
           target="_blank"
           rel="noopener"
           aria-label="WhatsApp"
-          onMouseEnter={() => setHover("wa")}
+          onPointerEnter={() => setHover("wa")}
           onFocus={() => setHover("wa")}
-          onMouseLeave={() => setHover((h) => (h === "wa" ? null : h))}
+          onPointerLeave={() => setHover((h) => (h === "wa" ? null : h))}
           onBlur={() => setHover((h) => (h === "wa" ? null : h))}
-          className="relative flex items-center bg-[#25D366] text-white shadow-xl rounded-l-md overflow-hidden"
+          className="relative flex flex-row-reverse items-center bg-whatsapp text-whatsapp-foreground shadow-xl rounded-l-md overflow-hidden pointer-events-auto"
         >
           <span className="w-11 h-11 flex items-center justify-center shrink-0">
             <WhatsAppIcon className="w-6 h-6" />
@@ -45,11 +45,11 @@ export function FloatingButtons() {
         <button
           onClick={() => setOpen(true)}
           aria-label="EMI Calculator"
-          onMouseEnter={() => setHover("emi")}
+          onPointerEnter={() => setHover("emi")}
           onFocus={() => setHover("emi")}
-          onMouseLeave={() => setHover((h) => (h === "emi" ? null : h))}
+          onPointerLeave={() => setHover((h) => (h === "emi" ? null : h))}
           onBlur={() => setHover((h) => (h === "emi" ? null : h))}
-          className="relative flex items-center bg-primary text-primary-foreground shadow-xl rounded-l-md overflow-hidden"
+          className="relative flex flex-row-reverse items-center bg-primary text-primary-foreground shadow-xl rounded-l-md overflow-hidden pointer-events-auto"
         >
           <span className="w-11 h-11 flex items-center justify-center shrink-0">
             <Calculator className="w-5 h-5 text-gold" />
