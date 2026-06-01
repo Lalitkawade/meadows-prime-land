@@ -1,0 +1,210 @@
+import { createFileRoute, Link, notFound } from "@tanstack/react-router";
+import { useQuery, useMutation } from "@tanstack/react-query";
+import { useState } from "react";
+import { toast } from "sonner";
+import { MapPin, Maximize2, Phone, MessageCircle, ExternalLink, FileDown, ChevronLeft, Check } from "lucide-react";
+import { SiteLayout } from "@/components/SiteLayout";
+import { supabase } from "@/integrations/supabase/client";
+import { formatPrice } from "@/lib/format";
+import { site, waLink, telLink } from "@/lib/site";
+
+export const Route = createFileRoute("/property/$slug")({
+  head: ({ params }) => ({
+    meta: [
+      { title: `${params.slug.replace(/-/g, " ")} — The Meadows Real Estate` },
+      { name: "description", content: `View details, gallery, and documents for ${params.slug.replace(/-/g, " ")}. Premium open plot from The Meadows Real Estate.` },
+    ],
+  }),
+  component: PropertyDetail,
+});
+
+function PropertyDetail() {
+  const { slug } = Route.useParams();
+  const [active, setActive] = useState(0);
+
+  const { data, isLoading } = useQuery({
+    queryKey: ["property", slug],
+    queryFn: async () => {
+      const { data: prop } = await supabase
+        .from("properties")
+        .select("*")
+        .eq("slug", slug)
+        .maybeSingle();
+      if (!prop) return null;
+      const [{ data: images }, { data: docs }] = await Promise.all([
+        supabase.from("property_images").select("*").eq("property_id", prop.id).order("sort_order"),
+        supabase.from("property_documents").select("*").eq("property_id", prop.id),
+      ]);
+      return { prop, images: images ?? [], docs: docs ?? [] };
+    },
+  });
+
+  if (isLoading) return <SiteLayout><div className="container mx-auto px-6 py-32 text-center text-muted-foreground">Loading…</div></SiteLayout>;
+  if (!data?.prop) throw notFound();
+
+  const { prop, images, docs } = data;
+  const gallery = images.length > 0 ? images.map((i) => i.image_url) : prop.cover_image ? [prop.cover_image] : [];
+  const mainImg = gallery[active] ?? null;
+  const waMsg = `Hi, I'm interested in ${prop.title} at ${prop.location}.`;
+
+  return (
+    <SiteLayout>
+      <div className="container mx-auto max-w-7xl px-4 sm:px-6 py-8">
+        <Link to="/properties" className="inline-flex items-center gap-1 text-sm text-muted-foreground hover:text-primary mb-6">
+          <ChevronLeft className="w-4 h-4" /> Back to listings
+        </Link>
+
+        {/* GALLERY */}
+        <div className="grid lg:grid-cols-[2fr_1fr] gap-3 mb-10">
+          <div className="aspect-[4/3] rounded-2xl overflow-hidden bg-muted shadow-luxury">
+            {mainImg ? <img src={mainImg} alt={prop.title} className="w-full h-full object-cover" /> : <div className="w-full h-full flex items-center justify-center text-muted-foreground">No image</div>}
+          </div>
+          {gallery.length > 1 && (
+            <div className="grid grid-cols-2 lg:grid-cols-1 gap-3 lg:max-h-[500px] overflow-auto">
+              {gallery.slice(0, 6).map((g, i) => (
+                <button key={i} onClick={() => setActive(i)} className={`aspect-[4/3] rounded-xl overflow-hidden border-2 transition-all ${i === active ? "border-gold" : "border-transparent opacity-70 hover:opacity-100"}`}>
+                  <img src={g} alt="" className="w-full h-full object-cover" />
+                </button>
+              ))}
+            </div>
+          )}
+        </div>
+
+        <div className="grid lg:grid-cols-[2fr_1fr] gap-10">
+          <div>
+            <div className="flex flex-wrap items-start justify-between gap-4 mb-2">
+              <div>
+                <span className="text-xs uppercase tracking-wider text-gold font-medium">{prop.property_type}</span>
+                <h1 className="font-display text-4xl sm:text-5xl text-primary mt-1">{prop.title}</h1>
+                <p className="flex items-center gap-1.5 text-muted-foreground mt-3"><MapPin className="w-4 h-4 text-gold" />{prop.location}</p>
+              </div>
+              <span className={`text-[10px] uppercase tracking-wider px-3 py-1 rounded-full font-semibold ${prop.status === "available" ? "bg-emerald-600 text-white" : prop.status === "sold" ? "bg-destructive text-destructive-foreground" : "bg-gold text-gold-foreground"}`}>
+                {prop.status}
+              </span>
+            </div>
+
+            <div className="grid grid-cols-2 sm:grid-cols-3 gap-3 my-8 p-5 bg-card rounded-2xl border border-border">
+              <div><div className="text-xs uppercase tracking-wider text-muted-foreground">Price</div><div className="font-display text-xl text-primary mt-1">{formatPrice(prop.price)}</div></div>
+              <div><div className="text-xs uppercase tracking-wider text-muted-foreground">Area</div><div className="font-display text-xl text-primary mt-1 flex items-center gap-1"><Maximize2 className="w-4 h-4 text-gold" />{prop.area}</div></div>
+              <div><div className="text-xs uppercase tracking-wider text-muted-foreground">Type</div><div className="font-display text-xl text-primary mt-1 capitalize">{prop.property_type}</div></div>
+            </div>
+
+            {prop.description && (
+              <section className="mb-10">
+                <h2 className="font-display text-2xl text-primary mb-3">About this property</h2>
+                <p className="text-foreground/80 leading-relaxed whitespace-pre-line">{prop.description}</p>
+              </section>
+            )}
+
+            {(prop.amenities?.length ?? 0) > 0 && (
+              <section className="mb-10">
+                <h2 className="font-display text-2xl text-primary mb-4">Amenities & Features</h2>
+                <div className="grid sm:grid-cols-2 gap-2">
+                  {(prop.amenities ?? []).map((a: string) => (
+                    <div key={a} className="flex items-center gap-2 text-sm"><Check className="w-4 h-4 text-gold" />{a}</div>
+                  ))}
+                </div>
+              </section>
+            )}
+
+            {(prop.nearby_landmarks?.length ?? 0) > 0 && (
+              <section className="mb-10">
+                <h2 className="font-display text-2xl text-primary mb-4">Nearby Landmarks</h2>
+                <div className="grid sm:grid-cols-2 gap-2">
+                  {(prop.nearby_landmarks ?? []).map((l: string) => (
+                    <div key={l} className="flex items-center gap-2 text-sm"><MapPin className="w-4 h-4 text-gold" />{l}</div>
+                  ))}
+                </div>
+              </section>
+            )}
+
+            {(prop.map_embed || prop.map_link) && (
+              <section className="mb-10">
+                <h2 className="font-display text-2xl text-primary mb-4">Location</h2>
+                {prop.map_embed ? (
+                  <div className="aspect-video rounded-2xl overflow-hidden border border-border" dangerouslySetInnerHTML={{ __html: prop.map_embed }} />
+                ) : (
+                  <a href={prop.map_link ?? "#"} target="_blank" rel="noopener" className="inline-flex items-center gap-2 text-primary font-medium">
+                    View on Google Maps <ExternalLink className="w-4 h-4" />
+                  </a>
+                )}
+              </section>
+            )}
+
+            {docs.length > 0 && (
+              <section className="mb-10">
+                <h2 className="font-display text-2xl text-primary mb-4">Documents</h2>
+                <div className="grid gap-2">
+                  {docs.map((d) => (
+                    <a key={d.id} href={d.document_url} target="_blank" rel="noopener" className="flex items-center justify-between bg-card border border-border hover:border-gold/40 rounded-lg p-4 transition-colors">
+                      <span className="flex items-center gap-3 text-sm font-medium"><FileDown className="w-4 h-4 text-gold" />{d.document_name}</span>
+                      <span className="text-xs text-muted-foreground">Download</span>
+                    </a>
+                  ))}
+                </div>
+              </section>
+            )}
+          </div>
+
+          {/* SIDEBAR */}
+          <aside className="lg:sticky lg:top-24 self-start">
+            <div className="bg-card rounded-2xl border border-border p-6 shadow-luxury">
+              <h3 className="font-display text-2xl text-primary mb-1">Interested?</h3>
+              <p className="text-sm text-muted-foreground mb-5">Reach out for a site visit, pricing details or documentation.</p>
+              <div className="grid gap-2 mb-6">
+                <a href={telLink} className="flex items-center justify-center gap-2 bg-primary text-primary-foreground hover:bg-primary/90 py-3 rounded-md font-medium text-sm">
+                  <Phone className="w-4 h-4" /> Call Now
+                </a>
+                <a href={waLink(waMsg)} target="_blank" rel="noopener" className="flex items-center justify-center gap-2 bg-[#25D366] text-white hover:opacity-90 py-3 rounded-md font-medium text-sm">
+                  <MessageCircle className="w-4 h-4 fill-white" /> WhatsApp Inquiry
+                </a>
+                {prop.map_link && (
+                  <a href={prop.map_link} target="_blank" rel="noopener" className="flex items-center justify-center gap-2 bg-secondary text-secondary-foreground hover:bg-accent py-3 rounded-md font-medium text-sm border border-border">
+                    <MapPin className="w-4 h-4" /> View on Maps
+                  </a>
+                )}
+              </div>
+              <InquiryForm propertyId={prop.id} propertyTitle={prop.title} />
+            </div>
+          </aside>
+        </div>
+      </div>
+    </SiteLayout>
+  );
+}
+
+function InquiryForm({ propertyId, propertyTitle }: { propertyId: string; propertyTitle: string }) {
+  const [form, setForm] = useState({ name: "", phone: "", email: "", message: `I'm interested in ${propertyTitle}.` });
+
+  const mut = useMutation({
+    mutationFn: async () => {
+      if (!form.name.trim() || !form.phone.trim()) throw new Error("Name and phone are required");
+      const { error } = await supabase.from("inquiries").insert({
+        name: form.name.trim().slice(0, 100),
+        phone: form.phone.trim().slice(0, 20),
+        email: form.email.trim().slice(0, 200) || null,
+        message: form.message.trim().slice(0, 1000) || null,
+        property_id: propertyId,
+      });
+      if (error) throw error;
+    },
+    onSuccess: () => {
+      toast.success("Inquiry sent! We'll get back to you shortly.");
+      setForm({ name: "", phone: "", email: "", message: "" });
+    },
+    onError: (e: Error) => toast.error(e.message),
+  });
+
+  return (
+    <form onSubmit={(e) => { e.preventDefault(); mut.mutate(); }} className="space-y-2.5 pt-5 border-t border-border">
+      <p className="text-xs uppercase tracking-wider text-gold font-medium mb-3">Quick Inquiry</p>
+      <input required value={form.name} onChange={(e) => setForm({ ...form, name: e.target.value })} placeholder="Your name" className="w-full px-3 py-2.5 rounded-md border border-input bg-background text-sm" />
+      <input required value={form.phone} onChange={(e) => setForm({ ...form, phone: e.target.value })} placeholder="Mobile number" className="w-full px-3 py-2.5 rounded-md border border-input bg-background text-sm" />
+      <input type="email" value={form.email} onChange={(e) => setForm({ ...form, email: e.target.value })} placeholder="Email (optional)" className="w-full px-3 py-2.5 rounded-md border border-input bg-background text-sm" />
+      <textarea value={form.message} onChange={(e) => setForm({ ...form, message: e.target.value })} rows={3} placeholder="Message" className="w-full px-3 py-2.5 rounded-md border border-input bg-background text-sm resize-none" />
+      <button disabled={mut.isPending} className="w-full bg-gold text-gold-foreground hover:opacity-90 py-3 rounded-md font-medium text-sm disabled:opacity-60">
+        {mut.isPending ? "Sending…" : "Send Inquiry"}
+      </button>
+    </form>
+  );
+}
