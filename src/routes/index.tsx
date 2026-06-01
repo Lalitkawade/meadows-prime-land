@@ -5,14 +5,14 @@ import { ArrowRight, ShieldCheck, FileText, MapPin, TrendingUp, Lock, Building2,
 import { SiteLayout } from "@/components/SiteLayout";
 import { PropertyCard } from "@/components/PropertyCard";
 import { supabase } from "@/integrations/supabase/client";
-import heroCity from "@/assets/hero-city.jpg";
-import heroHighway from "@/assets/hero-highway.jpg";
-import heroVillas from "@/assets/hero-villas.jpg";
+import heroDmicCorridor from "@/assets/hero-dmic-corridor.jpg";
+import heroAuricDistrict from "@/assets/hero-auric-district.jpg";
+import heroBidkinEstate from "@/assets/hero-bidkin-estate.jpg";
 
 const HERO_SLIDES = [
-  { src: heroCity, alt: "Modern smart city skyline near AURIC Aurangabad", caption: "AURIC City Skyline" },
-  { src: heroHighway, alt: "New DMIC highway interchange near Bidkin Aurangabad", caption: "DMIC Connectivity" },
-  { src: heroVillas, alt: "Modern villa community at twilight near Bidkin", caption: "Bidkin Living" },
+  { src: heroDmicCorridor, alt: "Bidkin DMIC corridor highway and planned industrial development near Aurangabad", caption: "DMIC Corridor" },
+  { src: heroAuricDistrict, alt: "AURIC Aurangabad smart city district near Bidkin", caption: "AURIC District" },
+  { src: heroBidkinEstate, alt: "Premium plotted development near Bidkin AURIC and DMIC corridor", caption: "Bidkin Plots" },
 ];
 
 export const Route = createFileRoute("/")({
@@ -23,7 +23,7 @@ export const Route = createFileRoute("/")({
       { name: "keywords", content: "Bidkin plots, AURIC plots, DMIC plots, Aurangabad open plots, Sompuri land, NA plots Aurangabad, Bidkin DMIC investment, Aurangabad Industrial City land, residential plots Bidkin, commercial plots AURIC" },
       { property: "og:title", content: "The Meadows Real Estate — Bidkin · AURIC · DMIC Plots" },
       { property: "og:description", content: "Verified open plots near Bidkin AURIC and the DMIC corridor in Aurangabad, Maharashtra." },
-      { property: "og:image", content: heroCity },
+      { property: "og:image", content: heroDmicCorridor },
     ],
   }),
   component: HomePage,
@@ -70,18 +70,18 @@ function HomePage() {
             />
           ))}
           {/* Light, minimalistic overlay for readability */}
-          <div className="absolute inset-0 bg-gradient-to-b from-white/40 via-white/20 to-white/70" />
-          <div className="absolute inset-0 bg-gradient-to-r from-white/50 to-transparent" />
+          <div className="absolute inset-0 bg-gradient-to-b from-background/70 via-background/30 to-background/85" />
+          <div className="absolute inset-0 bg-gradient-to-r from-background/75 via-background/35 to-transparent" />
 
           <div className="relative container mx-auto max-w-7xl px-4 sm:px-6 py-24">
             <div className="max-w-2xl">
-              <span className="inline-flex items-center gap-2 text-[11px] uppercase tracking-[0.32em] text-primary/80 font-medium mb-6">
+              <span className="inline-flex items-center gap-2 text-[11px] uppercase tracking-[0.32em] text-foreground/70 font-medium mb-6">
                 <span className="w-8 h-px bg-gold" /> Bidkin · AURIC · DMIC Corridor
               </span>
-              <h1 className="font-display text-4xl sm:text-6xl lg:text-7xl font-semibold leading-[1.05] tracking-tight text-primary">
+              <h1 className="font-display text-4xl sm:text-6xl lg:text-7xl font-medium leading-[1.02] text-foreground">
                 Open Plots Near <span className="text-gold italic font-normal">Bidkin & AURIC</span>, Aurangabad
               </h1>
-              <p className="mt-6 text-base sm:text-lg text-foreground/75 max-w-xl leading-relaxed">
+              <p className="mt-6 text-base sm:text-lg text-foreground/70 max-w-xl leading-relaxed">
                 Title-clear NA plots in Sompuri, along the Delhi–Mumbai Industrial Corridor. Quiet land, clear papers, real growth — minus the noise.
               </p>
               <div className="mt-10 flex flex-wrap gap-3">
@@ -217,7 +217,7 @@ function HomePage() {
             </div>
           </div>
           <div className="relative aspect-[4/5] rounded-md overflow-hidden shadow-luxury">
-            <img src={heroCity} alt="Investment growth in Bidkin DMIC corridor" className="w-full h-full object-cover" loading="lazy" />
+            <img src={heroBidkinEstate} alt="Investment growth in Bidkin DMIC corridor" className="w-full h-full object-cover" loading="lazy" />
             <div className="absolute inset-0 bg-gradient-to-t from-primary/80 to-transparent" />
             <div className="absolute bottom-8 left-8 right-8 text-primary-foreground">
               <div className="font-display text-5xl text-gold">2-4x</div>
