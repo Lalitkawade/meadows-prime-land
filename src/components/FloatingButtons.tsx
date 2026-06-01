@@ -4,12 +4,13 @@ import { site, waLink } from "@/lib/site";
 import { EmiCalculator } from "./EmiCalculator";
 
 /**
- * Right-side sticky rail.
- * Each item is fully self-contained — the `group` class is on the item itself,
- * so `group-hover` only expands the hovered item (never both at once).
+ * Right-side sticky rail. Each button tracks its own hover state in React
+ * so only the hovered one expands (Tailwind named-group classes were
+ * unreliable here and caused both labels to show at once).
  */
 export function FloatingButtons() {
   const [open, setOpen] = useState(false);
+  const [hover, setHover] = useState<"wa" | "emi" | null>(null);
 
   return (
     <>
@@ -20,12 +21,18 @@ export function FloatingButtons() {
           target="_blank"
           rel="noopener"
           aria-label="WhatsApp"
-          className="group/wa relative flex items-center bg-[#25D366] text-white shadow-xl rounded-l-md overflow-hidden"
+          onMouseEnter={() => setHover("wa")}
+          onMouseLeave={() => setHover(null)}
+          className="relative flex items-center bg-[#25D366] text-white shadow-xl rounded-l-md overflow-hidden"
         >
           <span className="w-11 h-11 flex items-center justify-center shrink-0">
             <MessageCircle className="w-5 h-5 fill-white" />
           </span>
-          <span className="max-w-0 group-hover/wa:max-w-[140px] transition-all duration-300 overflow-hidden whitespace-nowrap text-xs font-semibold tracking-[0.14em] uppercase pr-0 group-hover/wa:pr-4">
+          <span
+            className={`transition-all duration-300 overflow-hidden whitespace-nowrap text-xs font-semibold tracking-[0.14em] uppercase ${
+              hover === "wa" ? "max-w-[140px] pr-4" : "max-w-0 pr-0"
+            }`}
+          >
             WhatsApp
           </span>
         </a>
@@ -34,12 +41,18 @@ export function FloatingButtons() {
         <button
           onClick={() => setOpen(true)}
           aria-label="EMI Calculator"
-          className="group/emi relative flex items-center bg-primary text-primary-foreground shadow-xl rounded-l-md overflow-hidden"
+          onMouseEnter={() => setHover("emi")}
+          onMouseLeave={() => setHover(null)}
+          className="relative flex items-center bg-primary text-primary-foreground shadow-xl rounded-l-md overflow-hidden"
         >
           <span className="w-11 h-11 flex items-center justify-center shrink-0">
             <Calculator className="w-5 h-5 text-gold" />
           </span>
-          <span className="max-w-0 group-hover/emi:max-w-[170px] transition-all duration-300 overflow-hidden whitespace-nowrap text-xs font-semibold tracking-[0.14em] uppercase pr-0 group-hover/emi:pr-4">
+          <span
+            className={`transition-all duration-300 overflow-hidden whitespace-nowrap text-xs font-semibold tracking-[0.14em] uppercase ${
+              hover === "emi" ? "max-w-[170px] pr-4" : "max-w-0 pr-0"
+            }`}
+          >
             EMI Calculator
           </span>
         </button>
