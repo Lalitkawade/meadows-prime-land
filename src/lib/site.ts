@@ -9,8 +9,8 @@ export const site = {
   email: "info@themeadowsrealestate.in",
   address: "Sompuri, Maharashtra 431105, India",
   rera: "MAHARERA: A00000000000",
-  mapLink: "https://maps.app.goo.gl/s6e8XtXrkrrTcmZc7",
-  mapEmbed: "https://www.google.com/maps?q=Sompuri,Maharashtra+431105&output=embed",
+  mapLink: "https://maps.app.goo.gl/jZSWzaygc4hWUfKq7",
+  mapEmbed: "https://www.google.com/maps?q=19.6620991,75.2998414&output=embed",
 };
 
 export const waLink = (msg?: string) =>
