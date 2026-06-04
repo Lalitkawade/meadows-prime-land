@@ -85,7 +85,7 @@ function ContactPage() {
           <div className="aspect-video rounded-xl overflow-hidden border border-border">
             <iframe
               title="Office location"
-              src="https://www.google.com/maps?q=Hyderabad,Telangana&output=embed"
+              src={site.mapEmbed}
               className="w-full h-full"
               loading="lazy"
             />
