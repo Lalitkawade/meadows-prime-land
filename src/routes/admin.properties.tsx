@@ -1,4 +1,4 @@
-import { createFileRoute, Link } from "@tanstack/react-router";
+import { createFileRoute, Link, Outlet, useLocation } from "@tanstack/react-router";
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 import { toast } from "sonner";
 import { Plus, Pencil, Trash2 } from "lucide-react";
@@ -10,7 +10,17 @@ export const Route = createFileRoute("/admin/properties")({
 });
 
 function AdminProperties() {
+  const location = useLocation();
+  const isListPage = location.pathname === "/admin/properties";
+
+  if (!isListPage) return <Outlet />;
+
+  return <AdminPropertiesList />;
+}
+
+function AdminPropertiesList() {
   const qc = useQueryClient();
+
   const { data: properties = [] } = useQuery({
     queryKey: ["admin-properties"],
     queryFn: async () => {
