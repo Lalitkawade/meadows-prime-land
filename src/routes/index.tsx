@@ -35,11 +35,17 @@ function HomePage() {
     queryFn: async () => {
       const { data } = await supabase
         .from("properties")
-        .select("id,slug,title,location,price,area,status,cover_image,featured,property_type")
+        .select("id,slug,title,location,price,area,status,cover_image,featured,property_type,property_images(image_url,sort_order)")
         .eq("featured", true)
         .order("created_at", { ascending: false })
         .limit(6);
-      return data ?? [];
+      return (data ?? []).map((p: any) => ({
+        ...p,
+        cover_image:
+          p.cover_image ||
+          [...(p.property_images ?? [])].sort((a, b) => a.sort_order - b.sort_order)[0]?.image_url ||
+          null,
+      }));
     },
   });
 
