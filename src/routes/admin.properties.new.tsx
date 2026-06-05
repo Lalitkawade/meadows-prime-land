@@ -169,9 +169,21 @@ export function PropertyForm({ mode, id }: { mode: "new" | "edit"; id?: string }
 
         <label className="flex items-center gap-2"><input type="checkbox" checked={form.featured} onChange={(e) => setForm({ ...form, featured: e.target.checked })} /><span className="text-sm">Featured Property</span></label>
 
-        <Field label="Cover Image">
-          {form.cover_image && <img src={form.cover_image} className="w-40 h-28 object-cover rounded mb-2" alt="" />}
-          <input type="file" accept="image/*" onChange={(e) => e.target.files?.[0] && onCoverUpload(e.target.files[0])} className="text-sm" />
+        <Field label="Cover Image (shown on listing card)">
+          <div className="flex items-start gap-4">
+            {form.cover_image ? (
+              <div className="relative">
+                <img src={form.cover_image} className="w-40 h-28 object-cover rounded border border-border" alt="" />
+                <button type="button" onClick={() => setForm({ ...form, cover_image: "" })} className="absolute -top-2 -right-2 bg-destructive text-white rounded-full p-1"><X className="w-3 h-3" /></button>
+              </div>
+            ) : (
+              <div className="w-40 h-28 rounded border border-dashed border-border bg-secondary flex items-center justify-center text-xs text-muted-foreground">No cover</div>
+            )}
+            <label className="inline-flex items-center gap-2 cursor-pointer bg-primary text-primary-foreground px-4 py-2.5 rounded-md text-sm font-medium hover:opacity-90">
+              <Upload className="w-4 h-4" /> {form.cover_image ? "Replace cover image" : "Upload cover image"}
+              <input type="file" accept="image/*" onChange={(e) => e.target.files?.[0] && onCoverUpload(e.target.files[0])} className="hidden" />
+            </label>
+          </div>
         </Field>
 
         <Field label="Gallery Images">
