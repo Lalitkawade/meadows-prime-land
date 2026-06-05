@@ -11,6 +11,8 @@ export function useAuth() {
     const { data: { subscription } } = supabase.auth.onAuthStateChange((_e, s) => {
       setSession(s);
       if (s?.user) {
+        setLoading(true);
+        setIsAdmin(false);
         // defer admin check to avoid recursion
         setTimeout(() => checkAdmin(s.user), 0);
       } else {
