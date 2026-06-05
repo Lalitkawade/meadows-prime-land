@@ -10,11 +10,16 @@ export const Route = createFileRoute("/admin/properties")({
 });
 
 function AdminProperties() {
-  const qc = useQueryClient();
   const location = useLocation();
   const isListPage = location.pathname === "/admin/properties";
 
   if (!isListPage) return <Outlet />;
+
+  return <AdminPropertiesList />;
+}
+
+function AdminPropertiesList() {
+  const qc = useQueryClient();
 
   const { data: properties = [] } = useQuery({
     queryKey: ["admin-properties"],
