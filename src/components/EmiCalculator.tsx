@@ -47,11 +47,12 @@ export default function PlotBudgetCalculator() {
     <div className="bg-card rounded-2xl border p-6 shadow-sm">
       <h2 className="text-2xl font-bold mb-2">Plot Budget Calculator</h2>
 
-      <p className="text-sm text-muted-foreground mb-6">Rate: ₹{PRICE_PER_SQFT.toLocaleString("en-IN")} per Sq Ft</p>
+      <p className="text-sm text-muted-foreground mb-6">
+        Rate: {formatPrice(PRICE_PER_SQFT)} per Sq Ft
+      </p>
 
       <div className="mb-6">
-        <label className="block text-sm font-medium mb-2">Enter Your Budget (₹)</label>
-
+        <label className="block text-sm font-medium mb-2">Enter Your Budget</label>
         <input
           type="number"
           value={budget}
@@ -59,6 +60,9 @@ export default function PlotBudgetCalculator() {
           className="w-full rounded-md border px-4 py-3"
           placeholder="Enter budget"
         />
+        <p className="mt-2 text-sm font-medium text-primary">
+          Budget: {formatPrice(budget)}
+        </p>
       </div>
 
       <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
