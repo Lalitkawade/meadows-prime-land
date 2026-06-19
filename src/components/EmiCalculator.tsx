@@ -1,4 +1,6 @@
 import { useMemo, useState } from "react";
+import { formatPrice } from "@/lib/format";
+
 import { Dialog, DialogContent, DialogHeader, DialogTitle } from "@/components/ui/dialog";
 
 export function EmiCalculator({ open, onClose }: { open: boolean; onClose: () => void }) {
