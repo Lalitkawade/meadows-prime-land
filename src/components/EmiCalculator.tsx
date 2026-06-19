@@ -83,12 +83,13 @@ export default function PlotBudgetCalculator() {
   );
 }
 
-function Stat({ label, value }: { label: string; value: string }) {
+function Stat({ label, value, unit }: { label: string; value: string; unit: string }) {
   return (
     <div className="rounded-xl border p-4 text-center bg-muted/30">
       <div className="text-xs text-muted-foreground uppercase">{label}</div>
-
-      <div className="text-lg font-semibold mt-2">{value}</div>
+      <div className="text-lg font-semibold mt-2">
+        {value} <span className="text-sm font-normal text-muted-foreground">{unit}</span>
+      </div>
     </div>
   );
 }
