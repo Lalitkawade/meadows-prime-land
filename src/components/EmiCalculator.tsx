@@ -65,33 +65,31 @@ export default function PlotBudgetCalculator() {
         </p>
       </div>
 
+      <p className="text-sm text-muted-foreground mb-4">
+        For this budget, the land area you can buy is:
+      </p>
+
       <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
-        <Stat label="Square Feet" value={formatNumber(data.sqft)} />
-
-        <Stat label="Guntha" value={formatNumber(data.guntha)} />
-
-        <Stat label="Acre" value={formatNumber(data.acre, 4)} />
-
-        <Stat label="Square Meter" value={formatNumber(data.sqm)} />
-
-        <Stat label="Square Yard (Gaj)" value={formatNumber(data.sqyard)} />
-
-        <Stat label="Hectare" value={formatNumber(data.hectare, 4)} />
-
-        <Stat label="Are (R)" value={formatNumber(data.are)} />
-
-        <Stat label="Bigha" value={formatNumber(data.bigha, 4)} />
+        <Stat label="Square Feet" value={formatNumber(data.sqft)} unit="Sq Ft" />
+        <Stat label="Guntha" value={formatNumber(data.guntha)} unit="Guntha" />
+        <Stat label="Acre" value={formatNumber(data.acre, 4)} unit="Acre" />
+        <Stat label="Square Meter" value={formatNumber(data.sqm)} unit="Sq M" />
+        <Stat label="Square Yard (Gaj)" value={formatNumber(data.sqyard)} unit="Sq Yd" />
+        <Stat label="Hectare" value={formatNumber(data.hectare, 4)} unit="Hectare" />
+        <Stat label="Are (R)" value={formatNumber(data.are)} unit="Are" />
+        <Stat label="Bigha" value={formatNumber(data.bigha, 4)} unit="Bigha" />
       </div>
     </div>
   );
 }
 
-function Stat({ label, value }: { label: string; value: string }) {
+function Stat({ label, value, unit }: { label: string; value: string; unit: string }) {
   return (
     <div className="rounded-xl border p-4 text-center bg-muted/30">
       <div className="text-xs text-muted-foreground uppercase">{label}</div>
-
-      <div className="text-lg font-semibold mt-2">{value}</div>
+      <div className="text-lg font-semibold mt-2">
+        {value} <span className="text-sm font-normal text-muted-foreground">{unit}</span>
+      </div>
     </div>
   );
 }
