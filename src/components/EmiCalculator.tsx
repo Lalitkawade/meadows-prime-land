@@ -1,4 +1,18 @@
 import { useMemo, useState } from "react";
+import { Dialog, DialogContent, DialogHeader, DialogTitle } from "@/components/ui/dialog";
+
+export function EmiCalculator({ open, onClose }: { open: boolean; onClose: () => void }) {
+  return (
+    <Dialog open={open} onOpenChange={(o) => !o && onClose()}>
+      <DialogContent className="max-w-2xl">
+        <DialogHeader>
+          <DialogTitle>Plot Budget Calculator</DialogTitle>
+        </DialogHeader>
+        <PlotBudgetCalculator />
+      </DialogContent>
+    </Dialog>
+  );
+}
 
 export default function PlotBudgetCalculator() {
   // Admin configurable
