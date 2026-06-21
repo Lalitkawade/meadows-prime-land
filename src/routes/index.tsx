@@ -1,7 +1,18 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useQuery } from "@tanstack/react-query";
 import { useState, useEffect } from "react";
-import { ArrowRight, ShieldCheck, FileText, MapPin, TrendingUp, Lock, Building2, Star, Search, Quote } from "lucide-react";
+import {
+  ArrowRight,
+  ShieldCheck,
+  FileText,
+  MapPin,
+  TrendingUp,
+  Lock,
+  Building2,
+  Star,
+  Search,
+  Quote,
+} from "lucide-react";
 import { SiteLayout } from "@/components/SiteLayout";
 import { PropertyCard } from "@/components/PropertyCard";
 import { supabase } from "@/integrations/supabase/client";
@@ -10,19 +21,42 @@ import heroDmicInterchange from "@/assets/hero-dmic-interchange.jpg";
 import heroBidkinMasterplan from "@/assets/hero-bidkin-masterplan.jpg";
 
 const HERO_SLIDES = [
-  { src: heroDmicInterchange, alt: "Bidkin DMIC corridor highway interchange and planned industrial development near Aurangabad", caption: "DMIC Interchange" },
-  { src: heroBidkinMasterplan, alt: "Plotted development near Bidkin AURIC and DMIC corridor", caption: "Bidkin Masterplan" },
-  { src: heroDmicCorridor, alt: "Bidkin DMIC corridor highway and planned industrial development near Aurangabad", caption: "DMIC Corridor" },
+  {
+    src: heroDmicInterchange,
+    alt: "Bidkin DMIC corridor highway interchange and planned industrial development near Aurangabad",
+    caption: "DMIC Interchange",
+  },
+  {
+    src: heroBidkinMasterplan,
+    alt: "Plotted development near Bidkin AURIC and DMIC corridor",
+    caption: "Bidkin Masterplan",
+  },
+  {
+    src: heroDmicCorridor,
+    alt: "Bidkin DMIC corridor highway and planned industrial development near Aurangabad",
+    caption: "DMIC Corridor",
+  },
 ];
 
 export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
       { title: "The Meadows Real Estate — Open Plots in Bidkin, AURIC & DMIC Corridor, Aurangabad" },
-      { name: "description", content: "NA / N.A. open plots for sale near Bidkin, AURIC Aurangabad Industrial City and the DMIC corridor in Sompuri, Aurangabad. Title-clear residential, commercial and investment land." },
-      { name: "keywords", content: "Bidkin plots, AURIC plots, DMIC plots, Aurangabad open plots, Sompuri land, NA plots Aurangabad, Bidkin DMIC investment, Aurangabad Industrial City land, residential plots Bidkin, commercial plots AURIC" },
+      {
+        name: "description",
+        content:
+          "NA / N.A. open plots for sale near Bidkin, AURIC Aurangabad Industrial City and the DMIC corridor in Sompuri, Aurangabad. Title-clear residential, commercial and investment land.",
+      },
+      {
+        name: "keywords",
+        content:
+          "Bidkin plots, AURIC plots, DMIC plots, Aurangabad open plots, Sompuri land, NA plots Aurangabad, Bidkin DMIC investment, Aurangabad Industrial City land, residential plots Bidkin, commercial plots AURIC",
+      },
       { property: "og:title", content: "The Meadows Real Estate — Bidkin · AURIC · DMIC Plots" },
-      { property: "og:description", content: "Verified open plots near Bidkin AURIC and the DMIC corridor in Aurangabad, Maharashtra." },
+      {
+        property: "og:description",
+        content: "Verified open plots near Bidkin AURIC and the DMIC corridor in Aurangabad, Maharashtra.",
+      },
       { property: "og:image", content: heroDmicInterchange },
     ],
   }),
@@ -35,7 +69,9 @@ function HomePage() {
     queryFn: async () => {
       const { data } = await supabase
         .from("properties")
-        .select("id,slug,title,location,price,area,status,cover_image,featured,property_type,property_images(image_url,sort_order)")
+        .select(
+          "id,slug,title,location,price,area,status,cover_image,featured,property_type,property_images(image_url,sort_order)",
+        )
         .eq("featured", true)
         .order("created_at", { ascending: false })
         .limit(6);
@@ -88,13 +124,20 @@ function HomePage() {
                 Open Plots Near <span className="text-gold italic font-normal">Bidkin & AURIC</span>, Aurangabad
               </h1>
               <p className="mt-6 text-base sm:text-lg text-foreground/70 max-w-xl leading-relaxed">
-                Title-clear NA plots in Sompuri, along the Delhi–Mumbai Industrial Corridor. Quiet land, clear papers, real growth — minus the noise.
+                Strategically located near Toyota, Ather, JSW, Piramal Group, DMIC Bidkin and Shendra Industrial Area.
+                Clear titles, prime locations, and strong investment potential.
               </p>
               <div className="mt-10 flex flex-wrap gap-3">
-                <Link to="/properties" className="inline-flex items-center gap-2 bg-primary text-primary-foreground hover:bg-gold hover:text-gold-foreground px-8 py-3.5 rounded-sm text-xs uppercase tracking-[0.2em] font-semibold transition-all">
+                <Link
+                  to="/properties"
+                  className="inline-flex items-center gap-2 bg-primary text-primary-foreground hover:bg-gold hover:text-gold-foreground px-8 py-3.5 rounded-sm text-xs uppercase tracking-[0.2em] font-semibold transition-all"
+                >
                   Explore Plots <ArrowRight className="w-3.5 h-3.5" />
                 </Link>
-                <Link to="/contact" className="inline-flex items-center gap-2 bg-card/80 backdrop-blur border border-primary/20 text-primary hover:bg-card px-8 py-3.5 rounded-sm text-xs uppercase tracking-[0.2em] font-semibold transition-all">
+                <Link
+                  to="/contact"
+                  className="inline-flex items-center gap-2 bg-card/80 backdrop-blur border border-primary/20 text-primary hover:bg-card px-8 py-3.5 rounded-sm text-xs uppercase tracking-[0.2em] font-semibold transition-all"
+                >
                   Schedule a Site Visit
                 </Link>
               </div>
@@ -117,26 +160,46 @@ function HomePage() {
         {/* Floating search form */}
         <div className="container mx-auto max-w-6xl px-4 sm:px-6 -mt-14 relative z-10">
           <div className="bg-card rounded-md shadow-luxury border border-border p-6 grid gap-3 sm:grid-cols-2 lg:grid-cols-5">
-            <select value={q.purpose} onChange={(e) => setQ({ ...q, purpose: e.target.value })} className="px-3 py-3 rounded-sm border border-input bg-background text-sm">
+            <select
+              value={q.purpose}
+              onChange={(e) => setQ({ ...q, purpose: e.target.value })}
+              className="px-3 py-3 rounded-sm border border-input bg-background text-sm"
+            >
               <option value="">For Buy / Rent</option>
               <option value="buy">Buy</option>
               <option value="rent">Rent</option>
             </select>
-            <select value={q.type} onChange={(e) => setQ({ ...q, type: e.target.value })} className="px-3 py-3 rounded-sm border border-input bg-background text-sm">
+            <select
+              value={q.type}
+              onChange={(e) => setQ({ ...q, type: e.target.value })}
+              className="px-3 py-3 rounded-sm border border-input bg-background text-sm"
+            >
               <option value="">Property Type</option>
               <option value="residential">Residential</option>
               <option value="commercial">Commercial</option>
               <option value="agricultural">Agricultural</option>
             </select>
-            <input value={q.location} onChange={(e) => setQ({ ...q, location: e.target.value })} placeholder="Bidkin, AURIC, Sompuri…" className="px-3 py-3 rounded-sm border border-input bg-background text-sm" />
-            <select value={q.budget} onChange={(e) => setQ({ ...q, budget: e.target.value })} className="px-3 py-3 rounded-sm border border-input bg-background text-sm">
+            <input
+              value={q.location}
+              onChange={(e) => setQ({ ...q, location: e.target.value })}
+              placeholder="Bidkin, AURIC, Sompuri…"
+              className="px-3 py-3 rounded-sm border border-input bg-background text-sm"
+            />
+            <select
+              value={q.budget}
+              onChange={(e) => setQ({ ...q, budget: e.target.value })}
+              className="px-3 py-3 rounded-sm border border-input bg-background text-sm"
+            >
               <option value="">Budget</option>
               <option value="u25">Under ₹25 L</option>
               <option value="25-50">₹25 – 50 L</option>
               <option value="50-1cr">₹50 L – 1 Cr</option>
               <option value="1cr+">₹1 Cr+</option>
             </select>
-            <Link to="/properties" className="bg-primary text-primary-foreground hover:bg-gold hover:text-gold-foreground inline-flex items-center justify-center gap-2 px-5 py-3 rounded-sm text-xs uppercase tracking-[0.2em] font-semibold transition-all">
+            <Link
+              to="/properties"
+              className="bg-primary text-primary-foreground hover:bg-gold hover:text-gold-foreground inline-flex items-center justify-center gap-2 px-5 py-3 rounded-sm text-xs uppercase tracking-[0.2em] font-semibold transition-all"
+            >
               <Search className="w-4 h-4" /> Search
             </Link>
           </div>
@@ -147,22 +210,31 @@ function HomePage() {
       <section className="py-24 container mx-auto max-w-7xl px-4 sm:px-6">
         <div className="text-center mb-12">
           <span className="text-[11px] uppercase tracking-[0.32em] text-gold font-semibold">Curated Selection</span>
-          <h2 className="font-display text-3xl sm:text-5xl text-foreground mt-3 font-medium">Featured Bidkin Properties</h2>
+          <h2 className="font-display text-3xl sm:text-5xl text-foreground mt-3 font-medium">
+            Featured Bidkin Properties
+          </h2>
           <div className="mx-auto mt-4 w-16 h-px bg-gold" />
         </div>
         {featured && featured.length > 0 ? (
           <div className="grid gap-8 sm:grid-cols-2 lg:grid-cols-3">
-            {featured.map((p) => <PropertyCard key={p.id} p={p as any} />)}
+            {featured.map((p) => (
+              <PropertyCard key={p.id} p={p as any} />
+            ))}
           </div>
         ) : (
           <div className="text-center py-20 border border-dashed border-border rounded-2xl bg-card">
             <Building2 className="w-12 h-12 mx-auto text-gold mb-4" />
             <p className="text-muted-foreground">Featured plots will appear here. Add some from the admin panel.</p>
-            <Link to="/properties" className="mt-4 inline-block text-primary font-medium">Browse all plots →</Link>
+            <Link to="/properties" className="mt-4 inline-block text-primary font-medium">
+              Browse all plots →
+            </Link>
           </div>
         )}
         <div className="text-center mt-12">
-          <Link to="/properties" className="inline-flex items-center px-8 py-3 rounded-full border-2 border-primary text-primary hover:bg-primary hover:text-primary-foreground text-xs uppercase tracking-[0.2em] font-semibold transition-all">
+          <Link
+            to="/properties"
+            className="inline-flex items-center px-8 py-3 rounded-full border-2 border-primary text-primary hover:bg-primary hover:text-primary-foreground text-xs uppercase tracking-[0.2em] font-semibold transition-all"
+          >
             View All Properties
           </Link>
         </div>
@@ -173,7 +245,9 @@ function HomePage() {
         <div className="container mx-auto max-w-7xl px-4 sm:px-6">
           <div className="text-center max-w-2xl mx-auto mb-14">
             <span className="text-[11px] uppercase tracking-[0.32em] text-gold font-semibold">Why Choose Us</span>
-            <h2 className="font-display text-3xl sm:text-5xl text-foreground mt-3 font-medium">Trust Built on Transparency</h2>
+            <h2 className="font-display text-3xl sm:text-5xl text-foreground mt-3 font-medium">
+              Trust Built on Transparency
+            </h2>
             <div className="mx-auto mt-4 w-16 h-px bg-gold" />
           </div>
           <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-4">
@@ -183,7 +257,10 @@ function HomePage() {
               { i: MapPin, t: "Prime Locations", d: "Strategic plots in high-appreciation zones." },
               { i: Star, t: "Trusted Service", d: "1000+ happy investors and counting." },
             ].map(({ i: Icon, t, d }) => (
-              <div key={t} className="bg-background rounded-md p-7 border border-border hover:border-gold/40 hover:shadow-luxury transition-all">
+              <div
+                key={t}
+                className="bg-background rounded-md p-7 border border-border hover:border-gold/40 hover:shadow-luxury transition-all"
+              >
                 <div className="w-12 h-12 rounded-full bg-primary flex items-center justify-center mb-5">
                   <Icon className="w-5 h-5 text-gold" />
                 </div>
@@ -200,15 +277,22 @@ function HomePage() {
         <div className="grid lg:grid-cols-2 gap-16 items-center">
           <div>
             <span className="text-[11px] uppercase tracking-[0.32em] text-gold font-semibold">Investment Benefits</span>
-            <h2 className="font-display text-3xl sm:text-5xl text-foreground mt-3 mb-6 font-medium">Land That Appreciates With Time</h2>
+            <h2 className="font-display text-3xl sm:text-5xl text-foreground mt-3 mb-6 font-medium">
+              Land That Appreciates With Time
+            </h2>
             <p className="text-muted-foreground leading-relaxed mb-8">
-              Open plots remain one of the most secure long-term investments. We help you place your capital in zones marked for future infrastructure and development growth.
+              Open plots remain one of the most secure long-term investments. We help you place your capital in zones
+              marked for future infrastructure and development growth.
             </p>
             <div className="space-y-5">
               {[
                 { i: TrendingUp, t: "High Growth Areas", d: "Plots in corridors with proven appreciation trends." },
                 { i: Lock, t: "Secure Investment", d: "Title-clear, RERA-aware, and fully transparent." },
-                { i: Building2, t: "Future Development Zones", d: "Located near planned infrastructure & smart-city zones." },
+                {
+                  i: Building2,
+                  t: "Future Development Zones",
+                  d: "Located near planned infrastructure & smart-city zones.",
+                },
               ].map(({ i: Icon, t, d }) => (
                 <div key={t} className="flex gap-4">
                   <div className="w-11 h-11 rounded-md gradient-gold flex items-center justify-center shrink-0">
@@ -223,7 +307,12 @@ function HomePage() {
             </div>
           </div>
           <div className="relative aspect-[4/5] rounded-md overflow-hidden shadow-luxury">
-            <img src={heroBidkinMasterplan} alt="Investment growth in Bidkin DMIC corridor" className="w-full h-full object-cover" loading="lazy" />
+            <img
+              src={heroBidkinMasterplan}
+              alt="Investment growth in Bidkin DMIC corridor"
+              className="w-full h-full object-cover"
+              loading="lazy"
+            />
             <div className="absolute inset-0 bg-gradient-to-t from-primary/80 to-transparent" />
             <div className="absolute bottom-8 left-8 right-8 text-primary-foreground">
               <div className="font-display text-5xl text-gold">2-4x</div>
@@ -243,11 +332,26 @@ function HomePage() {
           </div>
           <div className="grid gap-6 md:grid-cols-3">
             {[
-              { n: "Rajesh K.", r: "Hyderabad", q: "The Meadows team made my first land purchase seamless. Clean paperwork and prime location." },
-              { n: "Sneha M.", r: "Bengaluru", q: "Excellent service and very transparent. Already seeing strong appreciation on my plot." },
-              { n: "Arun T.", r: "Chennai", q: "Trustworthy and professional. Highly recommend for anyone looking at land investment." },
+              {
+                n: "Rajesh K.",
+                r: "Hyderabad",
+                q: "The Meadows team made my first land purchase seamless. Clean paperwork and prime location.",
+              },
+              {
+                n: "Sneha M.",
+                r: "Bengaluru",
+                q: "Excellent service and very transparent. Already seeing strong appreciation on my plot.",
+              },
+              {
+                n: "Arun T.",
+                r: "Chennai",
+                q: "Trustworthy and professional. Highly recommend for anyone looking at land investment.",
+              },
             ].map((t) => (
-              <div key={t.n} className="bg-primary-foreground/5 backdrop-blur rounded-md p-7 border border-primary-foreground/10">
+              <div
+                key={t.n}
+                className="bg-primary-foreground/5 backdrop-blur rounded-md p-7 border border-primary-foreground/10"
+              >
                 <Quote className="w-7 h-7 text-gold mb-3" />
                 <p className="text-primary-foreground/85 leading-relaxed mb-5">{t.q}</p>
                 <div className="font-display text-base">{t.n}</div>
