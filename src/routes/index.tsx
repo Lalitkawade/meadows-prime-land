@@ -123,7 +123,7 @@ function HomePage() {
               <h1 className="font-display text-4xl sm:text-6xl lg:text-7xl font-medium leading-[1.02] text-foreground">
                 Open Plots Near <span className="text-gold italic font-normal">Bidkin & AURIC</span>, Aurangabad
               </h1>
-              <p className="mt-6 text-base sm:text-lg text-foreground/70 max-w-xl leading-relaxed">
+              <p className="mt-6 text-base sm:text-lg text-foreground/70 max-w-2xl leading-relaxed">
                 Strategically located near Toyota, Ather, JSW, Piramal Group, DMIC Bidkin and Shendra Industrial Area.
                 Clear titles, prime locations, and strong investment potential.
               </p>
