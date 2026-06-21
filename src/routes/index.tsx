@@ -124,8 +124,8 @@ function HomePage() {
                 Open Plots Near <span className="text-gold italic font-normal">Bidkin & AURIC</span>, Aurangabad
               </h1>
               <p className="mt-6 text-base sm:text-lg text-foreground/70 max-w-xl leading-relaxed">
-                Title-clear NA plots in Sompuri, along the Delhi–Mumbai Industrial Corridor. Quiet land, clear papers,
-                real growth — minus the noise.
+                Strategically located near Toyota, Ather, JSW, Piramal Group, DMIC Bidkin and Shendra Industrial Area.
+                Clear titles, prime locations, and strong investment potential.
               </p>
               <div className="mt-10 flex flex-wrap gap-3">
                 <Link
