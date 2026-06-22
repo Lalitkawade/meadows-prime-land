@@ -2,7 +2,7 @@ import { createFileRoute, useNavigate, Link } from "@tanstack/react-router";
 import { useMutation, useQuery } from "@tanstack/react-query";
 import { useEffect, useState } from "react";
 import { toast } from "sonner";
-import { ChevronLeft, Upload, X, FileText } from "lucide-react";
+import { ChevronLeft, Upload, X, FileText, Video } from "lucide-react";
 import { supabase } from "@/integrations/supabase/client";
 import { slugify } from "@/lib/format";
 
@@ -17,7 +17,7 @@ export function PropertyForm({ mode, id }: { mode: "new" | "edit"; id?: string }
   const [form, setForm] = useState({
     title: "", location: "", price: "", area: "", property_type: "residential",
     description: "", status: "available", map_link: "", map_embed: "", featured: false,
-    amenities: "", nearby_landmarks: "", cover_image: "",
+    amenities: "", nearby_landmarks: "", cover_image: "", video_url: "",
   });
   const [gallery, setGallery] = useState<{ id?: string; image_url: string }[]>([]);
   const [docs, setDocs] = useState<{ id?: string; document_name: string; document_url: string }[]>([]);
@@ -41,12 +41,13 @@ export function PropertyForm({ mode, id }: { mode: "new" | "edit"; id?: string }
     if (existing?.p) {
       const p = existing.p;
       setForm({
-        title: p.title, location: p.location, price: String(p.price), area: p.area,
+        title: p.title, location: p.location, price: String(p.price), area: p.area ?? "",
         property_type: p.property_type, description: p.description ?? "", status: p.status,
         map_link: p.map_link ?? "", map_embed: p.map_embed ?? "", featured: p.featured,
         amenities: (p.amenities ?? []).join(", "),
         nearby_landmarks: (p.nearby_landmarks ?? []).join(", "),
         cover_image: p.cover_image ?? "",
+        video_url: (p as any).video_url ?? "",
       });
       setGallery(existing.imgs);
       setDocs(existing.ds);
@@ -94,18 +95,19 @@ export function PropertyForm({ mode, id }: { mode: "new" | "edit"; id?: string }
 
   const save = useMutation({
     mutationFn: async () => {
-      if (!form.title || !form.location || !form.price || !form.area) throw new Error("Please fill all required fields");
+      if (!form.title || !form.location || !form.price) throw new Error("Please fill all required fields");
       const payload = {
         title: form.title.trim(),
         slug: slugify(form.title),
         location: form.location.trim(),
         price: Number(form.price),
-        area: form.area.trim(),
+        area: form.area.trim() || null,
         property_type: form.property_type,
         description: form.description.trim() || null,
         status: form.status,
         map_link: form.map_link.trim() || null,
         map_embed: form.map_embed.trim() || null,
+        video_url: form.video_url.trim() || null,
         featured: form.featured,
         amenities: form.amenities.split(",").map((s) => s.trim()).filter(Boolean),
         nearby_landmarks: form.nearby_landmarks.split(",").map((s) => s.trim()).filter(Boolean),
@@ -155,17 +157,18 @@ export function PropertyForm({ mode, id }: { mode: "new" | "edit"; id?: string }
         <div className="grid sm:grid-cols-2 gap-4">
           <Field label="Property Name *"><input required value={form.title} onChange={(e) => setForm({ ...form, title: e.target.value })} className="w-full px-3 py-2.5 rounded-md border border-input bg-background" /></Field>
           <Field label="Location *"><input required value={form.location} onChange={(e) => setForm({ ...form, location: e.target.value })} className="w-full px-3 py-2.5 rounded-md border border-input bg-background" /></Field>
-          <Field label="Price (₹) *"><input required type="number" value={form.price} onChange={(e) => setForm({ ...form, price: e.target.value })} className="w-full px-3 py-2.5 rounded-md border border-input bg-background" /></Field>
-          <Field label="Area *"><input required placeholder="e.g. 200 sq yd" value={form.area} onChange={(e) => setForm({ ...form, area: e.target.value })} className="w-full px-3 py-2.5 rounded-md border border-input bg-background" /></Field>
-          <Field label="Type"><select value={form.property_type} onChange={(e) => setForm({ ...form, property_type: e.target.value })} className="w-full px-3 py-2.5 rounded-md border border-input bg-background"><option value="residential">Residential</option><option value="commercial">Commercial</option><option value="agricultural">Agricultural</option></select></Field>
+          <Field label="Deal Final Offer ₹ (Negotiable) *"><input required type="number" value={form.price} onChange={(e) => setForm({ ...form, price: e.target.value })} className="w-full px-3 py-2.5 rounded-md border border-input bg-background" /></Field>
+          <Field label="Area"><input placeholder="e.g. 200 sq yd" value={form.area} onChange={(e) => setForm({ ...form, area: e.target.value })} className="w-full px-3 py-2.5 rounded-md border border-input bg-background" /></Field>
+          <Field label="Type"><select value={form.property_type} onChange={(e) => setForm({ ...form, property_type: e.target.value })} className="w-full px-3 py-2.5 rounded-md border border-input bg-background"><option value="residential">Residential</option><option value="commercial">Commercial</option><option value="agricultural">Agricultural</option><option value="industrial">Industrial</option></select></Field>
           <Field label="Status"><select value={form.status} onChange={(e) => setForm({ ...form, status: e.target.value })} className="w-full px-3 py-2.5 rounded-md border border-input bg-background"><option value="available">Available</option><option value="reserved">Reserved</option><option value="sold">Sold</option></select></Field>
         </div>
 
         <Field label="Description"><textarea rows={4} value={form.description} onChange={(e) => setForm({ ...form, description: e.target.value })} className="w-full px-3 py-2.5 rounded-md border border-input bg-background" /></Field>
         <Field label="Amenities (comma separated)"><input value={form.amenities} onChange={(e) => setForm({ ...form, amenities: e.target.value })} className="w-full px-3 py-2.5 rounded-md border border-input bg-background" /></Field>
         <Field label="Nearby Landmarks (comma separated)"><input value={form.nearby_landmarks} onChange={(e) => setForm({ ...form, nearby_landmarks: e.target.value })} className="w-full px-3 py-2.5 rounded-md border border-input bg-background" /></Field>
-        <Field label="Google Maps Link"><input value={form.map_link} onChange={(e) => setForm({ ...form, map_link: e.target.value })} className="w-full px-3 py-2.5 rounded-md border border-input bg-background" /></Field>
+        <Field label="Google Maps Location Link (URL)"><input placeholder="https://maps.app.goo.gl/…" value={form.map_link} onChange={(e) => setForm({ ...form, map_link: e.target.value })} className="w-full px-3 py-2.5 rounded-md border border-input bg-background" /></Field>
         <Field label="Google Maps Embed (iframe HTML)"><textarea rows={2} value={form.map_embed} onChange={(e) => setForm({ ...form, map_embed: e.target.value })} className="w-full px-3 py-2.5 rounded-md border border-input bg-background font-mono text-xs" /></Field>
+        <Field label="Property Video URL (YouTube or uploaded link)"><input placeholder="https://youtube.com/… or upload below" value={form.video_url} onChange={(e) => setForm({ ...form, video_url: e.target.value })} className="w-full px-3 py-2.5 rounded-md border border-input bg-background" /></Field>
 
         <label className="flex items-center gap-2"><input type="checkbox" checked={form.featured} onChange={(e) => setForm({ ...form, featured: e.target.checked })} /><span className="text-sm">Featured Property</span></label>
 
@@ -214,6 +217,29 @@ export function PropertyForm({ mode, id }: { mode: "new" | "edit"; id?: string }
             <Upload className="w-4 h-4" /> Upload document
             <input type="file" onChange={(e) => e.target.files?.[0] && onDocUpload(e.target.files[0])} className="hidden" />
           </label>
+        </Field>
+        <Field label="Upload Property Video (MP4, WebM)">
+          <div className="space-y-2">
+            {form.video_url && (
+              <div className="flex items-center justify-between bg-secondary rounded p-3 text-sm">
+                <span className="flex items-center gap-2 truncate"><Video className="w-4 h-4" /><span className="truncate">{form.video_url}</span></span>
+                <button type="button" onClick={() => setForm({ ...form, video_url: "" })} className="text-destructive"><X className="w-4 h-4" /></button>
+              </div>
+            )}
+            <label className="inline-flex items-center gap-2 cursor-pointer bg-secondary px-4 py-2 rounded-md text-sm">
+              <Upload className="w-4 h-4" /> Upload video file
+              <input type="file" accept="video/*" onChange={async (e) => {
+                const file = e.target.files?.[0]; if (!file) return;
+                setUploading(true);
+                try {
+                  const url = await uploadFile("property-images", file);
+                  setForm((f) => ({ ...f, video_url: url }));
+                  toast.success("Video uploaded");
+                } catch (err: any) { toast.error(err.message); }
+                setUploading(false);
+              }} className="hidden" />
+            </label>
+          </div>
         </Field>
 
         <button disabled={save.isPending || uploading} className="w-full bg-primary text-primary-foreground py-3 rounded-md font-medium disabled:opacity-60">
