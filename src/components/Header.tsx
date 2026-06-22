@@ -33,7 +33,7 @@ export function Header() {
             <a href={telLink} className="flex items-center gap-1 hover:text-gold"><Phone className="w-3.5 h-3.5" /> Call</a>
             <a href={waLink()} className="flex items-center gap-1 hover:text-gold"><MessageCircle className="w-3.5 h-3.5" /> Chat</a>
           </div>
-          <span className="text-gold tracking-wider font-medium">{site.rera}</span>
+          <span className="text-gold tracking-wider font-medium hidden sm:inline">Divine Deeds</span>
         </div>
       </div>
 

@@ -121,7 +121,8 @@ function HomePage() {
                 <span className="w-8 h-px bg-gold" /> Bidkin · AURIC · DMIC Corridor
               </span>
               <h1 className="font-display text-4xl sm:text-6xl lg:text-7xl font-medium leading-[1.02] text-foreground">
-                Open Plots Near <span className="text-gold italic font-normal">Bidkin & AURIC</span>, Aurangabad
+                <span className="block text-gold italic font-normal text-3xl sm:text-5xl lg:text-6xl mb-3">Divine Deeds</span>
+                Open Plot/Lands Near <span className="text-gold italic font-normal">Bidkin & AURIC</span>, Aurangabad
               </h1>
               <p className="mt-6 text-base sm:text-lg text-foreground/70 max-w-xl leading-relaxed">
                 Strategically located near Toyota, Ather, JSW, Piramal Group, DMIC Bidkin and Shendra Industrial Area.
@@ -178,6 +179,7 @@ function HomePage() {
               <option value="residential">Residential</option>
               <option value="commercial">Commercial</option>
               <option value="agricultural">Agricultural</option>
+              <option value="industrial">Industrial</option>
             </select>
             <input
               value={q.location}
