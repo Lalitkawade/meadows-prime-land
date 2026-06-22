@@ -242,6 +242,26 @@ function HomePage() {
         </div>
       </section>
 
+      {/* DMIC OUTREACH */}
+      <section className="bg-primary text-primary-foreground py-16">
+        <div className="container mx-auto max-w-5xl px-4 sm:px-6 text-center">
+          <span className="text-[11px] uppercase tracking-[0.32em] text-gold font-semibold">DMIC Corridor Specialists</span>
+          <h2 className="font-display text-2xl sm:text-4xl mt-3 mb-5 font-medium">
+            Buy or Sell Plot/Lands Near the DMIC Front Gate
+          </h2>
+          <p className="text-primary-foreground/85 leading-relaxed">
+            Looking to sell or purchase properties near the front gate of DMIC, Technocraft, Toyota, JSW, Ather,
+            Piramal Group, Godawari Energy and the Greenfield Highway? We deal in prime parcels across the villages
+            of <span className="text-gold">Tondoli, Jainpur, Sompuri, Aliyabad, Shekta, Gidhada, Kawadgaon, Lohgaon and Bidkin</span>.
+            Talk to us for verified, title-clear opportunities.
+          </p>
+          <div className="mt-7 flex flex-wrap gap-3 justify-center">
+            <Link to="/contact" className="bg-gold text-gold-foreground px-7 py-3 rounded-sm text-xs uppercase tracking-[0.2em] font-semibold">Connect With Us</Link>
+            <Link to="/properties" className="border border-gold/60 text-gold px-7 py-3 rounded-sm text-xs uppercase tracking-[0.2em] font-semibold">Browse Listings</Link>
+          </div>
+        </div>
+      </section>
+
       {/* WHY CHOOSE US */}
       <section className="py-24 bg-secondary">
         <div className="container mx-auto max-w-7xl px-4 sm:px-6">

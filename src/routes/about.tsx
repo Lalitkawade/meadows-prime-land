@@ -46,7 +46,7 @@ function AboutPage() {
           <div className="bg-card rounded-2xl p-10 border border-border">
             <div className="w-12 h-12 rounded-full bg-primary flex items-center justify-center mb-5"><Eye className="w-5 h-5 text-gold" /></div>
             <h2 className="font-display text-3xl text-primary mb-3">Our Vision</h2>
-            <p className="text-muted-foreground leading-relaxed">To be the most trusted name in premium open-plot real estate across South India — known for quality locations, clean documentation and genuine customer relationships.</p>
+            <p className="text-muted-foreground leading-relaxed">To be the most trusted name in premium open Plot/Land real estate around Shendra Bidkin DMIC area — known for quality locations, clean documentation and genuine customer relationships.</p>
           </div>
         </div>
       </section>
@@ -75,9 +75,9 @@ function AboutPage() {
       <section className="bg-primary text-primary-foreground py-20">
         <div className="container mx-auto max-w-7xl px-4 sm:px-6 grid grid-cols-2 md:grid-cols-4 gap-8 text-center">
           {[
-            { v: "10+", l: "Years Experience" },
+            { v: "24+", l: "Years Experience" },
             { v: "1000+", l: "Happy Investors" },
-            { v: "100+", l: "Verified Plots" },
+            { v: "100+", l: "Verified Plot/Lands" },
             { v: "15+", l: "Prime Locations" },
           ].map((s) => (
             <div key={s.l}>
