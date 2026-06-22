@@ -55,7 +55,7 @@ export type Database = {
       properties: {
         Row: {
           amenities: string[] | null
-          area: string
+          area: string | null
           cover_image: string | null
           created_at: string
           description: string | null
@@ -71,10 +71,11 @@ export type Database = {
           status: string
           title: string
           updated_at: string
+          video_url: string | null
         }
         Insert: {
           amenities?: string[] | null
-          area: string
+          area?: string | null
           cover_image?: string | null
           created_at?: string
           description?: string | null
@@ -90,10 +91,11 @@ export type Database = {
           status?: string
           title: string
           updated_at?: string
+          video_url?: string | null
         }
         Update: {
           amenities?: string[] | null
-          area?: string
+          area?: string | null
           cover_image?: string | null
           created_at?: string
           description?: string | null
@@ -109,6 +111,7 @@ export type Database = {
           status?: string
           title?: string
           updated_at?: string
+          video_url?: string | null
         }
         Relationships: []
       }
