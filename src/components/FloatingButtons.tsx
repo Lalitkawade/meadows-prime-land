@@ -20,7 +20,7 @@ export function FloatingButtons() {
     <>
       <div className="fixed right-0 top-1/2 -translate-y-1/2 z-50 flex flex-col items-end gap-3 isolate pointer-events-none">
         <a
-          href={waLink(`Hi ${site.short}, I'd like to inquire about your plots.`)}
+          href={waLink(`Hi ${site.short}, I'd like to inquire about our Plot/Lands.`)}
           target="_blank"
           rel="noopener"
           aria-label="WhatsApp"

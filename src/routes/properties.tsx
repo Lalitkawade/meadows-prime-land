@@ -9,10 +9,10 @@ import { supabase } from "@/integrations/supabase/client";
 export const Route = createFileRoute("/properties")({
   head: () => ({
     meta: [
-      { title: "Available Plots — The Meadows Real Estate" },
-      { name: "description", content: "Browse all available open plots, residential and commercial land. Filter by location, price and size." },
-      { property: "og:title", content: "Available Plots — The Meadows Real Estate" },
-      { property: "og:description", content: "Verified open plots in prime growth corridors." },
+      { title: "Available Plot/Lands — The Meadows Real Estate" },
+      { name: "description", content: "Browse all available open Plot/Lands, residential and commercial land. Filter by location, price and size." },
+      { property: "og:title", content: "Available Plot/Lands — The Meadows Real Estate" },
+      { property: "og:description", content: "Verified open Plot/Lands in prime growth corridors." },
     ],
   }),
   component: PropertiesPage,
@@ -63,8 +63,8 @@ function PropertiesPage() {
       <section className="bg-primary text-primary-foreground pt-20 pb-12">
         <div className="container mx-auto max-w-7xl px-4 sm:px-6">
           <span className="text-xs uppercase tracking-[0.18em] text-gold font-medium">Listings</span>
-          <h1 className="font-display text-5xl sm:text-6xl mt-2">Available Plots</h1>
-          <p className="mt-4 text-primary-foreground/75 max-w-xl">Explore our curated collection of verified open plots and land investments.</p>
+          <h1 className="font-display text-5xl sm:text-6xl mt-2">Available Plot/Lands</h1>
+          <p className="mt-4 text-primary-foreground/75 max-w-xl">Explore our curated collection of verified open Plot/Lands and land investments.</p>
         </div>
       </section>
 
