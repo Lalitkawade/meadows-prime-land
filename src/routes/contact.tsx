@@ -13,7 +13,7 @@ export const Route = createFileRoute("/contact")({
       { title: "Contact — The Meadows Real Estate" },
       { name: "description", content: "Get in touch with The Meadows Real Estate. Call, WhatsApp or send us a message about land investments." },
       { property: "og:title", content: "Contact The Meadows Real Estate" },
-      { property: "og:description", content: "Reach our team for plot inquiries, site visits and investment advice." },
+      { property: "og:description", content: "Reach our team for Plot/Land inquiries, site visits and investment advice." },
     ],
   }),
   component: ContactPage,
@@ -45,7 +45,7 @@ function ContactPage() {
         <div className="container mx-auto max-w-7xl px-4 sm:px-6">
           <span className="text-xs uppercase tracking-[0.18em] text-gold font-medium">Contact</span>
           <h1 className="font-display text-5xl sm:text-6xl mt-2">Let's talk land.</h1>
-          <p className="mt-4 text-primary-foreground/75 max-w-xl">Have a question about a plot or want to schedule a site visit? We'd love to hear from you.</p>
+          <p className="mt-4 text-primary-foreground/75 max-w-xl">Have a question about a Plot/Land or want to schedule a site visit? We'd love to hear from you.</p>
         </div>
       </section>
 

@@ -25,14 +25,14 @@ function AboutPage() {
           <span className="text-xs uppercase tracking-[0.18em] text-gold font-medium">About Us</span>
           <h1 className="font-display text-5xl sm:text-6xl mt-2 max-w-3xl">A legacy built on trust, transparency and land.</h1>
           <p className="mt-5 text-lg text-primary-foreground/75 max-w-2xl">
-            {site.name} curates premium open plots in India's most promising growth corridors — backed by clear titles, transparent pricing and personalised service.
+            {site.name} curates premium open Plot/Lands in India's most promising growth corridors — backed by clear titles, transparent pricing and personalised service.
           </p>
         </div>
       </section>
 
       <section className="container mx-auto max-w-5xl px-4 sm:px-6 py-20">
         <p className="text-lg leading-relaxed text-foreground/85">
-          Founded with a singular vision — to make land ownership transparent, secure and accessible — {site.name} has helped over a thousand families and investors turn their land dreams into reality. From residential layouts in emerging suburbs to commercial plots near key infrastructure, every project we curate is verified, documented and ready for confident ownership.
+          Founded with a singular vision — to make land ownership transparent, secure and accessible — {site.name} has helped over a thousand families and investors turn their land dreams into reality. From residential layouts in emerging suburbs to commercial Plot/Lands near key infrastructure, every project we curate is verified, documented and ready for confident ownership.
         </p>
       </section>
 
@@ -46,7 +46,7 @@ function AboutPage() {
           <div className="bg-card rounded-2xl p-10 border border-border">
             <div className="w-12 h-12 rounded-full bg-primary flex items-center justify-center mb-5"><Eye className="w-5 h-5 text-gold" /></div>
             <h2 className="font-display text-3xl text-primary mb-3">Our Vision</h2>
-            <p className="text-muted-foreground leading-relaxed">To be the most trusted name in premium open-plot real estate across South India — known for quality locations, clean documentation and genuine customer relationships.</p>
+            <p className="text-muted-foreground leading-relaxed">To be the most trusted name in premium open Plot/Land real estate around Shendra Bidkin DMIC area — known for quality locations, clean documentation and genuine customer relationships.</p>
           </div>
         </div>
       </section>
@@ -58,8 +58,8 @@ function AboutPage() {
         </div>
         <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
           {[
-            { i: ShieldCheck, t: "Verified Titles", d: "Every plot is legally vetted before being listed." },
-            { i: Award, t: "Premium Locations", d: "Strategic plots near growth corridors and infrastructure." },
+            { i: ShieldCheck, t: "Verified Titles", d: "Every Plot/Land is legally vetted before being listed." },
+            { i: Award, t: "Premium Locations", d: "Strategic Plot/Lands near growth corridors and infrastructure." },
             { i: Users, t: "1000+ Happy Investors", d: "A community built on trust and successful investments." },
             { i: Sparkles, t: "End-to-end Service", d: "From site visit to registration — we handle it all." },
           ].map(({ i: Icon, t, d }) => (
@@ -75,9 +75,9 @@ function AboutPage() {
       <section className="bg-primary text-primary-foreground py-20">
         <div className="container mx-auto max-w-7xl px-4 sm:px-6 grid grid-cols-2 md:grid-cols-4 gap-8 text-center">
           {[
-            { v: "10+", l: "Years Experience" },
+            { v: "24+", l: "Years Experience" },
             { v: "1000+", l: "Happy Investors" },
-            { v: "100+", l: "Verified Plots" },
+            { v: "100+", l: "Verified Plot/Lands" },
             { v: "15+", l: "Prime Locations" },
           ].map((s) => (
             <div key={s.l}>

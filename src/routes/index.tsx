@@ -41,21 +41,21 @@ const HERO_SLIDES = [
 export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
-      { title: "The Meadows Real Estate — Open Plots in Bidkin, AURIC & DMIC Corridor, Aurangabad" },
+      { title: "The Meadows Real Estate — Open Plot/Lands in Bidkin, AURIC & DMIC Corridor, Aurangabad" },
       {
         name: "description",
         content:
-          "NA / N.A. open plots for sale near Bidkin, AURIC Aurangabad Industrial City and the DMIC corridor in Sompuri, Aurangabad. Title-clear residential, commercial and investment land.",
+          "NA / N.A. open Plot/Lands for sale near Bidkin, AURIC Aurangabad Industrial City and the DMIC corridor in Sompuri, Aurangabad. Title-clear residential, commercial and investment land.",
       },
       {
         name: "keywords",
         content:
-          "Bidkin plots, AURIC plots, DMIC plots, Aurangabad open plots, Sompuri land, NA plots Aurangabad, Bidkin DMIC investment, Aurangabad Industrial City land, residential plots Bidkin, commercial plots AURIC",
+          "Bidkin Plot/Lands, AURIC Plot/Lands, DMIC Plot/Lands, Aurangabad open Plot/Lands, Sompuri land, NA plots Aurangabad, Bidkin DMIC investment, Aurangabad Industrial City land, residential Plot/Lands Bidkin, commercial Plot/Lands AURIC",
       },
       { property: "og:title", content: "The Meadows Real Estate — Bidkin · AURIC · DMIC Plots" },
       {
         property: "og:description",
-        content: "Verified open plots near Bidkin AURIC and the DMIC corridor in Aurangabad, Maharashtra.",
+        content: "Verified open Plot/Lands near Bidkin AURIC and the DMIC corridor in Aurangabad, Maharashtra.",
       },
       { property: "og:image", content: heroDmicInterchange },
     ],
@@ -121,7 +121,8 @@ function HomePage() {
                 <span className="w-8 h-px bg-gold" /> Bidkin · AURIC · DMIC Corridor
               </span>
               <h1 className="font-display text-4xl sm:text-6xl lg:text-7xl font-medium leading-[1.02] text-foreground">
-                Open Plots Near <span className="text-gold italic font-normal">Bidkin & AURIC</span>, Aurangabad
+                <span className="block text-gold italic font-normal text-3xl sm:text-5xl lg:text-6xl mb-3">Divine Deeds</span>
+                Open Plot/Lands Near <span className="text-gold italic font-normal">Bidkin & AURIC</span>, Aurangabad
               </h1>
               <p className="mt-6 text-base sm:text-lg text-foreground/70 max-w-xl leading-relaxed">
                 Strategically located near Toyota, Ather, JSW, Piramal Group, DMIC Bidkin and Shendra Industrial Area.
@@ -132,7 +133,7 @@ function HomePage() {
                   to="/properties"
                   className="inline-flex items-center gap-2 bg-primary text-primary-foreground hover:bg-gold hover:text-gold-foreground px-8 py-3.5 rounded-sm text-xs uppercase tracking-[0.2em] font-semibold transition-all"
                 >
-                  Explore Plots <ArrowRight className="w-3.5 h-3.5" />
+                  Explore Plot/Lands <ArrowRight className="w-3.5 h-3.5" />
                 </Link>
                 <Link
                   to="/contact"
@@ -178,6 +179,7 @@ function HomePage() {
               <option value="residential">Residential</option>
               <option value="commercial">Commercial</option>
               <option value="agricultural">Agricultural</option>
+              <option value="industrial">Industrial</option>
             </select>
             <input
               value={q.location}
@@ -224,9 +226,9 @@ function HomePage() {
         ) : (
           <div className="text-center py-20 border border-dashed border-border rounded-2xl bg-card">
             <Building2 className="w-12 h-12 mx-auto text-gold mb-4" />
-            <p className="text-muted-foreground">Featured plots will appear here. Add some from the admin panel.</p>
+            <p className="text-muted-foreground">Featured Plot/Lands will appear here. Add some from the admin panel.</p>
             <Link to="/properties" className="mt-4 inline-block text-primary font-medium">
-              Browse all plots →
+              Browse all Plot/Lands →
             </Link>
           </div>
         )}
@@ -237,6 +239,26 @@ function HomePage() {
           >
             View All Properties
           </Link>
+        </div>
+      </section>
+
+      {/* DMIC OUTREACH */}
+      <section className="bg-primary text-primary-foreground py-16">
+        <div className="container mx-auto max-w-5xl px-4 sm:px-6 text-center">
+          <span className="text-[11px] uppercase tracking-[0.32em] text-gold font-semibold">DMIC Corridor Specialists</span>
+          <h2 className="font-display text-2xl sm:text-4xl mt-3 mb-5 font-medium">
+            Buy or Sell Plot/Lands Near the DMIC Front Gate
+          </h2>
+          <p className="text-primary-foreground/85 leading-relaxed">
+            Looking to sell or purchase properties near the front gate of DMIC, Technocraft, Toyota, JSW, Ather,
+            Piramal Group, Godawari Energy and the Greenfield Highway? We deal in prime parcels across the villages
+            of <span className="text-gold">Tondoli, Jainpur, Sompuri, Aliyabad, Shekta, Gidhada, Kawadgaon, Lohgaon and Bidkin</span>.
+            Talk to us for verified, title-clear opportunities.
+          </p>
+          <div className="mt-7 flex flex-wrap gap-3 justify-center">
+            <Link to="/contact" className="bg-gold text-gold-foreground px-7 py-3 rounded-sm text-xs uppercase tracking-[0.2em] font-semibold">Connect With Us</Link>
+            <Link to="/properties" className="border border-gold/60 text-gold px-7 py-3 rounded-sm text-xs uppercase tracking-[0.2em] font-semibold">Browse Listings</Link>
+          </div>
         </div>
       </section>
 
@@ -252,9 +274,9 @@ function HomePage() {
           </div>
           <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-4">
             {[
-              { i: ShieldCheck, t: "Verified Properties", d: "Every plot is title-verified and legally cleared." },
+              { i: ShieldCheck, t: "Verified Properties", d: "Every Plot/Land is title-verified and legally cleared." },
               { i: FileText, t: "Clear Documentation", d: "Transparent paperwork, zero hidden charges." },
-              { i: MapPin, t: "Prime Locations", d: "Strategic plots in high-appreciation zones." },
+              { i: MapPin, t: "Prime Locations", d: "Strategic Plot/Lands in high-appreciation zones." },
               { i: Star, t: "Trusted Service", d: "1000+ happy investors and counting." },
             ].map(({ i: Icon, t, d }) => (
               <div
@@ -286,7 +308,7 @@ function HomePage() {
             </p>
             <div className="space-y-5">
               {[
-                { i: TrendingUp, t: "High Growth Areas", d: "Plots in corridors with proven appreciation trends." },
+                { i: TrendingUp, t: "High Growth Areas", d: "Plot/Lands in corridors with proven appreciation trends." },
                 { i: Lock, t: "Secure Investment", d: "Title-clear, RERA-aware, and fully transparent." },
                 {
                   i: Building2,

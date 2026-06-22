@@ -84,8 +84,8 @@ function PropertyDetail() {
             </div>
 
             <div className="grid grid-cols-2 sm:grid-cols-3 gap-3 my-8 p-5 bg-card rounded-2xl border border-border">
-              <div><div className="text-xs uppercase tracking-wider text-muted-foreground">Price</div><div className="font-display text-xl text-primary mt-1">{formatPrice(prop.price)}</div></div>
-              <div><div className="text-xs uppercase tracking-wider text-muted-foreground">Area</div><div className="font-display text-xl text-primary mt-1 flex items-center gap-1"><Maximize2 className="w-4 h-4 text-gold" />{prop.area}</div></div>
+              <div><div className="text-xs uppercase tracking-wider text-muted-foreground">Deal Final Offer</div><div className="font-display text-xl text-primary mt-1">{formatPrice(prop.price)} <span className="text-xs font-normal text-muted-foreground">(Negotiable)</span></div></div>
+              <div><div className="text-xs uppercase tracking-wider text-muted-foreground">Area</div><div className="font-display text-xl text-primary mt-1 flex items-center gap-1"><Maximize2 className="w-4 h-4 text-gold" />{prop.area || "—"}</div></div>
               <div><div className="text-xs uppercase tracking-wider text-muted-foreground">Type</div><div className="font-display text-xl text-primary mt-1 capitalize">{prop.property_type}</div></div>
             </div>
 
@@ -95,6 +95,23 @@ function PropertyDetail() {
                 <p className="text-foreground/80 leading-relaxed whitespace-pre-line">{prop.description}</p>
               </section>
             )}
+
+            {(prop as any).video_url && (
+              <section className="mb-10">
+                <h2 className="font-display text-2xl text-primary mb-4">Property Video</h2>
+                {/youtube\.com|youtu\.be/.test((prop as any).video_url) ? (
+                  <div className="aspect-video rounded-2xl overflow-hidden border border-border">
+                    <iframe
+                      src={(prop as any).video_url.replace("watch?v=", "embed/").replace("youtu.be/", "youtube.com/embed/")}
+                      className="w-full h-full" allowFullScreen title="Property video"
+                    />
+                  </div>
+                ) : (
+                  <video src={(prop as any).video_url} controls className="w-full rounded-2xl border border-border" />
+                )}
+              </section>
+            )}
+
 
             {(prop.amenities?.length ?? 0) > 0 && (
               <section className="mb-10">

@@ -24,7 +24,7 @@ function AdminPropertiesList() {
   const { data: properties = [] } = useQuery({
     queryKey: ["admin-properties"],
     queryFn: async () => {
-      const { data } = await supabase.from("properties").select("*").order("created_at", { ascending: false });
+      const { data } = await supabase.from("properties").select("id,title,location,price,status,description").order("created_at", { ascending: false });
       return data ?? [];
     },
   });
@@ -56,19 +56,21 @@ function AdminPropertiesList() {
             <tr>
               <th className="px-4 py-3 font-medium">Title</th>
               <th className="px-4 py-3 font-medium">Location</th>
-              <th className="px-4 py-3 font-medium">Price</th>
+              <th className="px-4 py-3 font-medium">Description</th>
+              <th className="px-4 py-3 font-medium">Deal Final Offer</th>
               <th className="px-4 py-3 font-medium">Status</th>
               <th className="px-4 py-3 font-medium text-right">Actions</th>
             </tr>
           </thead>
           <tbody>
             {properties.length === 0 ? (
-              <tr><td colSpan={5} className="px-4 py-12 text-center text-muted-foreground">No properties yet. Click "Add Property" to start.</td></tr>
+              <tr><td colSpan={6} className="px-4 py-12 text-center text-muted-foreground">No properties yet. Click "Add Property" to start.</td></tr>
             ) : properties.map((p) => (
               <tr key={p.id} className="border-t border-border">
                 <td className="px-4 py-3 font-medium">{p.title}</td>
                 <td className="px-4 py-3 text-muted-foreground">{p.location}</td>
-                <td className="px-4 py-3">{formatPrice(p.price)}</td>
+                <td className="px-4 py-3 text-muted-foreground max-w-xs"><span className="line-clamp-2 text-xs">{p.description || "—"}</span></td>
+                <td className="px-4 py-3">{formatPrice(p.price)} <span className="text-[10px] text-muted-foreground">(Neg.)</span></td>
                 <td className="px-4 py-3"><span className="text-xs px-2 py-1 rounded-full bg-secondary capitalize">{p.status}</span></td>
                 <td className="px-4 py-3 text-right">
                   <div className="inline-flex gap-1">

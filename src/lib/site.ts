@@ -1,14 +1,13 @@
 export const site = {
   name: "The Meadows Real Estate",
   short: "The Meadows",
-  tagline: "Premium Open Plots & Land Investments",
+  tagline: "Divine Deeds — Premium Open Plot/Lands & Investments",
   domain: "themeadowsrealestate.in",
-  phone: "+91 90000 00000",
-  phoneRaw: "+919000000000",
-  whatsapp: "919000000000",
+  phone: "+91 88885 44242",
+  phoneRaw: "+918888544242",
+  whatsapp: "918888544242",
   email: "info@themeadowsrealestate.in",
   address: "Sompuri, Maharashtra 431105, India",
-  rera: "MAHARERA: A00000000000",
   mapLink: "https://maps.app.goo.gl/jZSWzaygc4hWUfKq7",
   mapEmbed: "https://www.google.com/maps?q=19.6620991,75.2998414&output=embed",
 };
