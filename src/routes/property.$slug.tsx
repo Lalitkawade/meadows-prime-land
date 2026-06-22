@@ -96,6 +96,23 @@ function PropertyDetail() {
               </section>
             )}
 
+            {(prop as any).video_url && (
+              <section className="mb-10">
+                <h2 className="font-display text-2xl text-primary mb-4">Property Video</h2>
+                {/youtube\.com|youtu\.be/.test((prop as any).video_url) ? (
+                  <div className="aspect-video rounded-2xl overflow-hidden border border-border">
+                    <iframe
+                      src={(prop as any).video_url.replace("watch?v=", "embed/").replace("youtu.be/", "youtube.com/embed/")}
+                      className="w-full h-full" allowFullScreen title="Property video"
+                    />
+                  </div>
+                ) : (
+                  <video src={(prop as any).video_url} controls className="w-full rounded-2xl border border-border" />
+                )}
+              </section>
+            )}
+
+
             {(prop.amenities?.length ?? 0) > 0 && (
               <section className="mb-10">
                 <h2 className="font-display text-2xl text-primary mb-4">Amenities & Features</h2>
