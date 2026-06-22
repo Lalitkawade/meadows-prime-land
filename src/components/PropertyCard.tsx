@@ -8,7 +8,7 @@ export type PropertyCardData = {
   title: string;
   location: string;
   price: number | string;
-  area: string;
+  area: string | null;
   status: string;
   cover_image: string | null;
   featured?: boolean;
@@ -43,7 +43,7 @@ export function PropertyCard({ p }: { p: PropertyCardData }) {
 
         {/* Price */}
         <span className="absolute bottom-3 left-3 text-primary-foreground font-display text-xl font-semibold drop-shadow">
-          ₹ {formatPrice(p.price)}
+          ₹ {formatPrice(p.price)} <span className="text-xs font-normal opacity-80">(Negotiable)</span>
         </span>
 
         {/* Status badge */}
@@ -61,7 +61,7 @@ export function PropertyCard({ p }: { p: PropertyCardData }) {
         <div className="grid grid-cols-3 gap-3 text-[11px] py-3 border-t border-b border-border">
           <div>
             <div className="uppercase tracking-wider text-muted-foreground/70 mb-0.5">Area</div>
-            <div className="font-semibold text-foreground">{p.area}</div>
+            <div className="font-semibold text-foreground">{p.area || "—"}</div>
           </div>
           <div>
             <div className="uppercase tracking-wider text-muted-foreground/70 mb-0.5">Status</div>
@@ -69,7 +69,7 @@ export function PropertyCard({ p }: { p: PropertyCardData }) {
           </div>
           <div>
             <div className="uppercase tracking-wider text-muted-foreground/70 mb-0.5">Type</div>
-            <div className="font-semibold text-foreground capitalize">{p.property_type ?? "Plot"}</div>
+            <div className="font-semibold text-foreground capitalize">{p.property_type ?? "Plot/Land"}</div>
           </div>
         </div>
 

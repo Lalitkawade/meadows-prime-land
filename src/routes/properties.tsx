@@ -75,7 +75,7 @@ function PropertiesPage() {
             <input
               value={q}
               onChange={(e) => setQ(e.target.value)}
-              placeholder="Search by plot name or location"
+              placeholder="Search by Plot/Land name or location"
               className="w-full pl-9 pr-3 py-2.5 rounded-md border border-input bg-background text-sm"
             />
           </div>
@@ -88,6 +88,7 @@ function PropertiesPage() {
             <option value="residential">Residential</option>
             <option value="commercial">Commercial</option>
             <option value="agricultural">Agricultural</option>
+            <option value="industrial">Industrial</option>
           </select>
           <select value={price} onChange={(e) => setPrice(e.target.value)} className="px-3 py-2.5 rounded-md border border-input bg-background text-sm">
             <option value="all">Any Price</option>
@@ -100,10 +101,10 @@ function PropertiesPage() {
       </section>
 
       <section className="container mx-auto max-w-7xl px-4 sm:px-6 py-16">
-        <p className="text-sm text-muted-foreground mb-6">{filtered.length} {filtered.length === 1 ? "plot" : "plots"} found</p>
+        <p className="text-sm text-muted-foreground mb-6">{filtered.length} Plot/Land{filtered.length === 1 ? "" : "s"} found</p>
         {filtered.length === 0 ? (
           <div className="text-center py-20 border border-dashed border-border rounded-2xl">
-            <p className="text-muted-foreground">No plots match your filters. Try adjusting your search.</p>
+            <p className="text-muted-foreground">No Plot/Lands match your filters. Try adjusting your search.</p>
           </div>
         ) : (
           <div className="grid gap-8 sm:grid-cols-2 lg:grid-cols-3">
