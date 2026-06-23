@@ -167,7 +167,8 @@ function HomePage() {
               <span className="inline-flex items-center gap-2 text-[11px] uppercase tracking-[0.32em] text-foreground/80 font-medium mb-6">
                 <span className="w-8 h-px bg-primary" /> Bidkin · AURIC · DMIC Corridor
               </span>
-              <h1 className="font-display text-4xl sm:text-6xl lg:text-7xl font-medium leading-[1.02] text-foreground">
+              {/* <h1 className="font-display text-4xl sm:text-6xl lg:text-7xl font-medium leading-[1.02] text-foreground"> */}
+              <h1 className="w-full font-display text-4xl sm:text-6xl lg:text-7xl font-medium leading-[1.02] text-foreground">
                 <span className="block text-primary italic font-normal text-3xl sm:text-5xl lg:text-6xl mb-3">
                   Divine Deeds
                 </span>
