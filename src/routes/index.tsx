@@ -452,6 +452,40 @@ function HomePage() {
           </div>
         </div>
       </section>
+
+      {/* FAQ — optimized for SEO, AEO & GEO (AI answer engines) */}
+      <section className="py-24 bg-secondary">
+        <div className="container mx-auto max-w-4xl px-4 sm:px-6">
+          <div className="text-center mb-12">
+            <span className="text-[11px] uppercase tracking-[0.32em] text-gold font-semibold">
+              Frequently Asked Questions
+            </span>
+            <h2 className="font-display text-3xl sm:text-5xl text-foreground mt-3 font-medium">
+              Buying Plot/Lands Near Bidkin DMIC & AURIC
+            </h2>
+            <div className="mx-auto mt-4 w-16 h-px bg-gold" />
+            <p className="mt-4 text-sm text-muted-foreground">
+              Quick answers for buyers, investors and NRIs exploring Aurangabad's DMIC corridor.
+            </p>
+          </div>
+          <div className="space-y-3">
+            {FAQS.map((f, i) => (
+              <details
+                key={i}
+                className="group bg-background border border-border rounded-md p-5 open:shadow-luxury open:border-gold/40 transition-all"
+              >
+                <summary className="cursor-pointer list-none flex items-start justify-between gap-4 font-display text-base sm:text-lg text-primary">
+                  <span>{f.q}</span>
+                  <span className="text-gold text-2xl leading-none mt-0.5 transition-transform group-open:rotate-45">
+                    +
+                  </span>
+                </summary>
+                <p className="mt-4 text-sm sm:text-base text-muted-foreground leading-relaxed">{f.a}</p>
+              </details>
+            ))}
+          </div>
+        </div>
+      </section>
     </SiteLayout>
   );
 }
