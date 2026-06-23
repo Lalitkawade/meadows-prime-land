@@ -163,7 +163,7 @@ function HomePage() {
           <div className="absolute inset-0 bg-gradient-to-r from-background/75 via-background/35 to-transparent" />
 
           <div className="relative container mx-auto max-w-7xl px-4 sm:px-6 py-24">
-            <div className="max-w-2xl">
+            <div className="max-w-3xl">
               <span className="inline-flex items-center gap-2 text-[11px] uppercase tracking-[0.32em] text-foreground/80 font-medium mb-6">
                 <span className="w-8 h-px bg-primary" /> Bidkin · AURIC · DMIC Corridor
               </span>
@@ -173,7 +173,7 @@ function HomePage() {
                 </span>
                 Open Plot/Lands Near <span className="text-primary italic font-normal">Bidkin & AURIC</span>, Aurangabad
               </h1>
-              <p className="mt-6 text-base sm:text-lg text-foreground/70 max-w-xl leading-relaxed">
+              <p className="mt-6 text-base sm:text-lg text-foreground/70 max-w-2xl leading-relaxed">
                 Strategically located near Toyota, Ather, JSW, Piramal Group, DMIC Bidkin and Shendra Industrial Area.
                 Clear titles, prime locations, and strong investment potential.
               </p>
@@ -190,6 +190,38 @@ function HomePage() {
                 >
                   Schedule a Site Visit
                 </Link>
+              </div>
+
+              {/* Trust strip — fills the left column and reinforces credibility */}
+              <div className="mt-12 grid grid-cols-2 sm:grid-cols-4 gap-4 pt-8 border-t border-border/50">
+                <div className="flex items-start gap-3">
+                  <Star className="w-5 h-5 text-gold mt-0.5 shrink-0" />
+                  <div>
+                    <p className="text-sm font-semibold text-foreground">24+ Years</p>
+                    <p className="text-xs text-muted-foreground">Real Estate Experience</p>
+                  </div>
+                </div>
+                <div className="flex items-start gap-3">
+                  <ShieldCheck className="w-5 h-5 text-gold mt-0.5 shrink-0" />
+                  <div>
+                    <p className="text-sm font-semibold text-foreground">Clear Titles</p>
+                    <p className="text-xs text-muted-foreground">Verified NA Plot/Lands</p>
+                  </div>
+                </div>
+                <div className="flex items-start gap-3">
+                  <MapPin className="w-5 h-5 text-gold mt-0.5 shrink-0" />
+                  <div>
+                    <p className="text-sm font-semibold text-foreground">Prime Zone</p>
+                    <p className="text-xs text-muted-foreground">DMIC · AURIC · Bidkin</p>
+                  </div>
+                </div>
+                <div className="flex items-start gap-3">
+                  <TrendingUp className="w-5 h-5 text-gold mt-0.5 shrink-0" />
+                  <div>
+                    <p className="text-sm font-semibold text-foreground">High Growth</p>
+                    <p className="text-xs text-muted-foreground">Industrial Corridor</p>
+                  </div>
+                </div>
               </div>
             </div>
           </div>
