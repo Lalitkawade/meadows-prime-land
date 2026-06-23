@@ -38,6 +38,37 @@ const HERO_SLIDES = [
   },
 ];
 
+const FAQS = [
+  {
+    q: "Where exactly are The Meadows Plot/Lands located in Aurangabad?",
+    a: "Our Plot/Lands are located near Bidkin, AURIC (Aurangabad Industrial City) and the DMIC corridor in Chhatrapati Sambhajinagar (Aurangabad), Maharashtra — within close reach of Toyota, Ather, JSW, Piramal Group, Godawari Energy and the Shendra–Bidkin Industrial Area, covering villages like Tondoli, Jainpur, Sompuri, Aliyabad, Shekta, Gidhada, Kawadgaon and Lohgaon.",
+  },
+  {
+    q: "Are these NA (Non-Agricultural) Plot/Lands with clear titles?",
+    a: "Yes. Every plot we list is title-verified, legally cleared and ready for registration. We provide 7/12 extracts, mutation entries, NA orders (where applicable) and complete documentation so you can buy with full transparency.",
+  },
+  {
+    q: "Why invest in Plot/Lands near Bidkin DMIC and AURIC?",
+    a: "Bidkin AURIC is India's first greenfield smart industrial city under the Delhi–Mumbai Industrial Corridor (DMIC). With anchor investments from Toyota Kirloskar, Ather Energy, JSW, Piramal and others, land in this corridor has historically appreciated 2–4× over 5 years, making it one of Maharashtra's strongest land-investment markets.",
+  },
+  {
+    q: "What is the minimum budget to buy a plot near Bidkin / AURIC?",
+    a: "Entry-level residential Plot/Lands start under ₹25 Lakh, while commercial and industrial parcels along the DMIC front gate range from ₹50 Lakh to ₹1 Crore+. Use our on-site EMI & price calculator to compare price per Guntha, Acre, Square Foot and Square Meter.",
+  },
+  {
+    q: "Do you offer residential, commercial, agricultural and industrial Plot/Lands?",
+    a: "Yes. The Meadows Real Estate deals in all four categories — residential NA Plot/Lands, commercial frontage Plot/Lands, agricultural land and industrial parcels suited for warehousing, MSME units and DMIC ancillary businesses.",
+  },
+  {
+    q: "How do I schedule a site visit or talk to The Meadows team?",
+    a: "Call or WhatsApp us at 8888544242, or use the Contact page to book a free site visit. With 24+ years of experience around the Shendra–Bidkin DMIC area, our team personally accompanies every buyer.",
+  },
+  {
+    q: "Can NRIs and out-of-state buyers purchase land in Bidkin Aurangabad?",
+    a: "Yes. NRIs and buyers from across India regularly invest with us. We handle remote documentation, power-of-attorney guidance, registration and post-sale support end-to-end.",
+  },
+];
+
 export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
@@ -58,6 +89,22 @@ export const Route = createFileRoute("/")({
         content: "Verified open Plot/Lands near Bidkin AURIC and the DMIC corridor in Aurangabad, Maharashtra.",
       },
       { property: "og:image", content: heroDmicInterchange },
+      { property: "og:url", content: "/" },
+    ],
+    links: [{ rel: "canonical", href: "/" }],
+    scripts: [
+      {
+        type: "application/ld+json",
+        children: JSON.stringify({
+          "@context": "https://schema.org",
+          "@type": "FAQPage",
+          mainEntity: FAQS.map((f) => ({
+            "@type": "Question",
+            name: f.q,
+            acceptedAnswer: { "@type": "Answer", text: f.a },
+          })),
+        }),
+      },
     ],
   }),
   component: HomePage,
