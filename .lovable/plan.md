@@ -1,25 +1,30 @@
-## Goal
-Create a working admin login for `kawadelalit@gmail.com` so you can access the admin panel for testing.
+## Property Detail — Horizontal Top Row
 
-## Steps
+Restructure the top of `src/routes/property.$slug.tsx` so the **cover photo**, **key details**, and **contact card** sit side-by-side in one horizontal row on desktop. All other sections (description, video, amenities, landmarks, map, documents) stay full-width below.
 
-1. **Create the auth user** via a Supabase migration using `auth.admin` / direct insert into `auth.users` with an encrypted password. Email will be auto-confirmed so you can log in immediately without email verification.
-   - Email: `kawadelalit@gmail.com`
-   - Password: `Admin@12345` (you can change after first login)
+### New top layout (desktop ≥ lg)
 
-2. **Assign admin role** by inserting a row into `public.user_roles`:
-   ```sql
-   INSERT INTO public.user_roles (user_id, role)
-   VALUES ('<new-user-id>', 'admin');
-   ```
+```text
+┌──────────────────┬──────────────────┬──────────────────┐
+│  Cover photo     │  Title, location │  Interested?     │
+│  (+ thumb strip  │  Price / Area /  │  Call / WhatsApp │
+│   under it)      │  Type badges     │  Quick Inquiry   │
+│  aspect 4/3      │  Status pill     │  form            │
+└──────────────────┴──────────────────┴──────────────────┘
+        Description / Video / Amenities / Map / Docs (full width)
+```
 
-3. **Verify** by navigating to `/admin/login` and signing in with the credentials above.
+- Grid: `grid lg:grid-cols-3 gap-6` for the top row (each column ~1fr).
+- Mobile / tablet stacks vertically in the same order: photo → details → contact.
+- Thumbnails move directly under the cover photo (horizontal strip, `grid-cols-4/5`) instead of beside it, so the photo column stays narrow.
+- Details column: property type eyebrow, H1 title, location, status pill, and the 3-stat card (Deal Final Offer, Area, Type) — no other sections here.
+- Contact column: same `Interested?` card content (Call / WhatsApp / View on Maps + `InquiryForm`), no longer `sticky` since it now lives in the top row.
+- Below the top row, render Description, Video, Amenities, Nearby Landmarks, Location map, and Documents as full-width sections inside `max-w-7xl`.
 
-## Credentials (after plan runs)
-- **Email:** kawadelalit@gmail.com
-- **Password:** Admin@12345
+### Technical notes
 
-## Notes
-- This is a single migration — no app code changes needed.
-- After login, change the password from the admin panel (or I can add a change-password screen later).
-- If you want a different password, tell me before approving.
+- Only `src/routes/property.$slug.tsx` changes; no schema, no other files.
+- Remove the existing two outer grids (`lg:grid-cols-[2fr_1fr]` gallery grid and `lg:grid-cols-[2fr_1fr]` body grid). Replace with one `lg:grid-cols-3` top row + a stacked sections block.
+- Keep `min-w-0` on the middle text column and `truncate` on the H1 so long titles don't overflow.
+- Drop `lg:sticky lg:top-24` from the aside.
+- No changes to data fetching, InquiryForm, or types.
