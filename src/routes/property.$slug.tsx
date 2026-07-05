@@ -54,117 +54,46 @@ function PropertyDetail() {
           <ChevronLeft className="w-4 h-4" /> Back to listings
         </Link>
 
-        {/* GALLERY */}
-        <div className="grid lg:grid-cols-[2fr_1fr] gap-3 mb-10">
-          <div className="aspect-[4/3] rounded-2xl overflow-hidden bg-muted shadow-luxury">
-            {mainImg ? <img src={mainImg} alt={prop.title} className="w-full h-full object-cover" /> : <div className="w-full h-full flex items-center justify-center text-muted-foreground">No image</div>}
-          </div>
-          {gallery.length > 1 && (
-            <div className="grid grid-cols-2 lg:grid-cols-1 gap-3 lg:max-h-[500px] overflow-auto">
-              {gallery.slice(0, 6).map((g, i) => (
-                <button key={i} onClick={() => setActive(i)} className={`aspect-[4/3] rounded-xl overflow-hidden border-2 transition-all ${i === active ? "border-gold" : "border-transparent opacity-70 hover:opacity-100"}`}>
-                  <img src={g} alt="" className="w-full h-full object-cover" />
-                </button>
-              ))}
-            </div>
-          )}
-        </div>
-
-        <div className="grid lg:grid-cols-[2fr_1fr] gap-10">
+        {/* TOP ROW: photo | details | contact */}
+        <div className="grid gap-6 lg:grid-cols-3 mb-12">
+          {/* Photo column */}
           <div>
-            <div className="flex flex-wrap items-start justify-between gap-4 mb-2">
-              <div>
-                <span className="text-xs uppercase tracking-wider text-gold font-medium">{prop.property_type}</span>
-                <h1 className="font-display text-4xl sm:text-5xl text-primary mt-1">{prop.title}</h1>
-                <p className="flex items-center gap-1.5 text-muted-foreground mt-3"><MapPin className="w-4 h-4 text-gold" />{prop.location}</p>
+            <div className="aspect-[4/3] rounded-2xl overflow-hidden bg-muted shadow-luxury">
+              {mainImg ? <img src={mainImg} alt={prop.title} className="w-full h-full object-cover" /> : <div className="w-full h-full flex items-center justify-center text-muted-foreground">No image</div>}
+            </div>
+            {gallery.length > 1 && (
+              <div className="grid grid-cols-4 sm:grid-cols-5 gap-2 mt-3">
+                {gallery.slice(0, 5).map((g, i) => (
+                  <button key={i} onClick={() => setActive(i)} className={`aspect-[4/3] rounded-lg overflow-hidden border-2 transition-all ${i === active ? "border-gold" : "border-transparent opacity-70 hover:opacity-100"}`}>
+                    <img src={g} alt="" className="w-full h-full object-cover" />
+                  </button>
+                ))}
               </div>
-              <span className={`text-[10px] uppercase tracking-wider px-3 py-1 rounded-full font-semibold ${prop.status === "available" ? "bg-emerald-600 text-white" : prop.status === "sold" ? "bg-destructive text-destructive-foreground" : "bg-gold text-gold-foreground"}`}>
+            )}
+          </div>
+
+          {/* Details column */}
+          <div className="min-w-0">
+            <div className="flex items-start justify-between gap-3 mb-2">
+              <div className="min-w-0">
+                <span className="text-xs uppercase tracking-wider text-gold font-medium">{prop.property_type}</span>
+                <h1 className="font-display text-3xl sm:text-4xl text-primary mt-1 break-words">{prop.title}</h1>
+                <p className="flex items-center gap-1.5 text-muted-foreground mt-3"><MapPin className="w-4 h-4 text-gold shrink-0" />{prop.location}</p>
+              </div>
+              <span className={`shrink-0 text-[10px] uppercase tracking-wider px-3 py-1 rounded-full font-semibold ${prop.status === "available" ? "bg-emerald-600 text-white" : prop.status === "sold" ? "bg-destructive text-destructive-foreground" : "bg-gold text-gold-foreground"}`}>
                 {prop.status}
               </span>
             </div>
 
-            <div className="grid grid-cols-2 sm:grid-cols-3 gap-3 my-8 p-5 bg-card rounded-2xl border border-border">
-              <div><div className="text-xs uppercase tracking-wider text-muted-foreground">Deal Final Offer</div><div className="font-display text-xl text-primary mt-1">{formatPrice(prop.price)} <span className="text-xs font-normal text-muted-foreground">per acer(Negotiable)</span></div></div>
-              <div><div className="text-xs uppercase tracking-wider text-muted-foreground">Area</div><div className="font-display text-xl text-primary mt-1 flex items-center gap-1"><Maximize2 className="w-4 h-4 text-gold" />{prop.area || "—"}</div></div>
-              <div><div className="text-xs uppercase tracking-wider text-muted-foreground">Type</div><div className="font-display text-xl text-primary mt-1 capitalize">{prop.property_type}</div></div>
+            <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 mt-6 p-5 bg-card rounded-2xl border border-border">
+              <div><div className="text-xs uppercase tracking-wider text-muted-foreground">Deal Final Offer</div><div className="font-display text-lg text-primary mt-1">{formatPrice(prop.price)} <span className="text-xs font-normal text-muted-foreground">per acer(Negotiable)</span></div></div>
+              <div><div className="text-xs uppercase tracking-wider text-muted-foreground">Area</div><div className="font-display text-lg text-primary mt-1 flex items-center gap-1"><Maximize2 className="w-4 h-4 text-gold" />{prop.area || "—"}</div></div>
+              <div><div className="text-xs uppercase tracking-wider text-muted-foreground">Type</div><div className="font-display text-lg text-primary mt-1 capitalize">{prop.property_type}</div></div>
             </div>
-
-            {prop.description && (
-              <section className="mb-10">
-                <h2 className="font-display text-2xl text-primary mb-3">About this property</h2>
-                <p className="text-foreground/80 leading-relaxed whitespace-pre-line">{prop.description}</p>
-              </section>
-            )}
-
-            {(prop as any).video_url && (
-              <section className="mb-10">
-                <h2 className="font-display text-2xl text-primary mb-4">Property Video</h2>
-                {/youtube\.com|youtu\.be/.test((prop as any).video_url) ? (
-                  <div className="aspect-video rounded-2xl overflow-hidden border border-border">
-                    <iframe
-                      src={(prop as any).video_url.replace("watch?v=", "embed/").replace("youtu.be/", "youtube.com/embed/")}
-                      className="w-full h-full" allowFullScreen title="Property video"
-                    />
-                  </div>
-                ) : (
-                  <video src={(prop as any).video_url} controls className="w-full rounded-2xl border border-border" />
-                )}
-              </section>
-            )}
-
-
-            {(prop.amenities?.length ?? 0) > 0 && (
-              <section className="mb-10">
-                <h2 className="font-display text-2xl text-primary mb-4">Amenities & Features</h2>
-                <div className="grid sm:grid-cols-2 gap-2">
-                  {(prop.amenities ?? []).map((a: string) => (
-                    <div key={a} className="flex items-center gap-2 text-sm"><Check className="w-4 h-4 text-gold" />{a}</div>
-                  ))}
-                </div>
-              </section>
-            )}
-
-            {(prop.nearby_landmarks?.length ?? 0) > 0 && (
-              <section className="mb-10">
-                <h2 className="font-display text-2xl text-primary mb-4">Nearby Landmarks</h2>
-                <div className="grid sm:grid-cols-2 gap-2">
-                  {(prop.nearby_landmarks ?? []).map((l: string) => (
-                    <div key={l} className="flex items-center gap-2 text-sm"><MapPin className="w-4 h-4 text-gold" />{l}</div>
-                  ))}
-                </div>
-              </section>
-            )}
-
-            {(prop.map_embed || prop.map_link) && (
-              <section className="mb-10">
-                <h2 className="font-display text-2xl text-primary mb-4">Location</h2>
-                {prop.map_embed ? (
-                  <div className="aspect-video rounded-2xl overflow-hidden border border-border" dangerouslySetInnerHTML={{ __html: prop.map_embed }} />
-                ) : (
-                  <a href={prop.map_link ?? "#"} target="_blank" rel="noopener" className="inline-flex items-center gap-2 text-primary font-medium">
-                    View on Google Maps <ExternalLink className="w-4 h-4" />
-                  </a>
-                )}
-              </section>
-            )}
-
-            {docs.length > 0 && (
-              <section className="mb-10">
-                <h2 className="font-display text-2xl text-primary mb-4">Documents</h2>
-                <div className="grid gap-2">
-                  {docs.map((d) => (
-                    <a key={d.id} href={d.document_url} target="_blank" rel="noopener" className="flex items-center justify-between bg-card border border-border hover:border-gold/40 rounded-lg p-4 transition-colors">
-                      <span className="flex items-center gap-3 text-sm font-medium"><FileDown className="w-4 h-4 text-gold" />{d.document_name}</span>
-                      <span className="text-xs text-muted-foreground">Download</span>
-                    </a>
-                  ))}
-                </div>
-              </section>
-            )}
           </div>
 
-          {/* SIDEBAR */}
-          <aside className="lg:sticky lg:top-24 self-start">
+          {/* Contact column */}
+          <aside>
             <div className="bg-card rounded-2xl border border-border p-6 shadow-luxury">
               <h3 className="font-display text-2xl text-primary mb-1">Interested?</h3>
               <p className="text-sm text-muted-foreground mb-5">Reach out for a site visit, pricing details or documentation.</p>
@@ -185,6 +114,82 @@ function PropertyDetail() {
             </div>
           </aside>
         </div>
+
+        {/* FULL-WIDTH SECTIONS */}
+        <div className="max-w-4xl">
+          {prop.description && (
+            <section className="mb-10">
+              <h2 className="font-display text-2xl text-primary mb-3">About this property</h2>
+              <p className="text-foreground/80 leading-relaxed whitespace-pre-line">{prop.description}</p>
+            </section>
+          )}
+
+          {(prop as any).video_url && (
+            <section className="mb-10">
+              <h2 className="font-display text-2xl text-primary mb-4">Property Video</h2>
+              {/youtube\.com|youtu\.be/.test((prop as any).video_url) ? (
+                <div className="aspect-video rounded-2xl overflow-hidden border border-border">
+                  <iframe
+                    src={(prop as any).video_url.replace("watch?v=", "embed/").replace("youtu.be/", "youtube.com/embed/")}
+                    className="w-full h-full" allowFullScreen title="Property video"
+                  />
+                </div>
+              ) : (
+                <video src={(prop as any).video_url} controls className="w-full rounded-2xl border border-border" />
+              )}
+            </section>
+          )}
+
+          {(prop.amenities?.length ?? 0) > 0 && (
+            <section className="mb-10">
+              <h2 className="font-display text-2xl text-primary mb-4">Amenities & Features</h2>
+              <div className="grid sm:grid-cols-2 gap-2">
+                {(prop.amenities ?? []).map((a: string) => (
+                  <div key={a} className="flex items-center gap-2 text-sm"><Check className="w-4 h-4 text-gold" />{a}</div>
+                ))}
+              </div>
+            </section>
+          )}
+
+          {(prop.nearby_landmarks?.length ?? 0) > 0 && (
+            <section className="mb-10">
+              <h2 className="font-display text-2xl text-primary mb-4">Nearby Landmarks</h2>
+              <div className="grid sm:grid-cols-2 gap-2">
+                {(prop.nearby_landmarks ?? []).map((l: string) => (
+                  <div key={l} className="flex items-center gap-2 text-sm"><MapPin className="w-4 h-4 text-gold" />{l}</div>
+                ))}
+              </div>
+            </section>
+          )}
+
+          {(prop.map_embed || prop.map_link) && (
+            <section className="mb-10">
+              <h2 className="font-display text-2xl text-primary mb-4">Location</h2>
+              {prop.map_embed ? (
+                <div className="aspect-video rounded-2xl overflow-hidden border border-border" dangerouslySetInnerHTML={{ __html: prop.map_embed }} />
+              ) : (
+                <a href={prop.map_link ?? "#"} target="_blank" rel="noopener" className="inline-flex items-center gap-2 text-primary font-medium">
+                  View on Google Maps <ExternalLink className="w-4 h-4" />
+                </a>
+              )}
+            </section>
+          )}
+
+          {docs.length > 0 && (
+            <section className="mb-10">
+              <h2 className="font-display text-2xl text-primary mb-4">Documents</h2>
+              <div className="grid gap-2">
+                {docs.map((d) => (
+                  <a key={d.id} href={d.document_url} target="_blank" rel="noopener" className="flex items-center justify-between bg-card border border-border hover:border-gold/40 rounded-lg p-4 transition-colors">
+                    <span className="flex items-center gap-3 text-sm font-medium"><FileDown className="w-4 h-4 text-gold" />{d.document_name}</span>
+                    <span className="text-xs text-muted-foreground">Download</span>
+                  </a>
+                ))}
+              </div>
+            </section>
+          )}
+        </div>
+
       </div>
     </SiteLayout>
   );
