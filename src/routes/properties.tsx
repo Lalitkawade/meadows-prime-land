@@ -6,7 +6,17 @@ import { SiteLayout } from "@/components/SiteLayout";
 import { PropertyCard } from "@/components/PropertyCard";
 import { supabase } from "@/integrations/supabase/client";
 
+import { z } from "zod";
+
+const searchSchema = z.object({
+  q: z.string().optional().catch(""),
+  location: z.string().optional().catch("all"),
+  type: z.string().optional().catch("all"),
+  price: z.string().optional().catch("all"),
+});
+
 export const Route = createFileRoute("/properties")({
+  validateSearch: (search) => searchSchema.parse(search),
   head: () => ({
     meta: [
       { title: "Available Plot/Lands — The Meadows Real Estate" },
@@ -19,10 +29,11 @@ export const Route = createFileRoute("/properties")({
 });
 
 function PropertiesPage() {
-  const [q, setQ] = useState("");
-  const [location, setLocation] = useState("all");
-  const [type, setType] = useState("all");
-  const [price, setPrice] = useState("all");
+  const search = Route.useSearch();
+  const [q, setQ] = useState(search.q || "");
+  const [location, setLocation] = useState(search.location || "all");
+  const [type, setType] = useState(search.type || "all");
+  const [price, setPrice] = useState(search.price || "all");
 
   const { data: properties = [] } = useQuery({
     queryKey: ["properties-all"],

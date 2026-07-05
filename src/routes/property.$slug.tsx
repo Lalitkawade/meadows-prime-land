@@ -84,7 +84,7 @@ function PropertyDetail() {
             </div>
 
             <div className="grid grid-cols-2 sm:grid-cols-3 gap-3 my-8 p-5 bg-card rounded-2xl border border-border">
-              <div><div className="text-xs uppercase tracking-wider text-muted-foreground">Deal Final Offer</div><div className="font-display text-xl text-primary mt-1">{formatPrice(prop.price)} <span className="text-xs font-normal text-muted-foreground">(Negotiable)</span></div></div>
+              <div><div className="text-xs uppercase tracking-wider text-muted-foreground">Deal Final Offer</div><div className="font-display text-xl text-primary mt-1">{formatPrice(prop.price)} <span className="text-xs font-normal text-muted-foreground">per acer(Negotiable)</span></div></div>
               <div><div className="text-xs uppercase tracking-wider text-muted-foreground">Area</div><div className="font-display text-xl text-primary mt-1 flex items-center gap-1"><Maximize2 className="w-4 h-4 text-gold" />{prop.area || "—"}</div></div>
               <div><div className="text-xs uppercase tracking-wider text-muted-foreground">Type</div><div className="font-display text-xl text-primary mt-1 capitalize">{prop.property_type}</div></div>
             </div>

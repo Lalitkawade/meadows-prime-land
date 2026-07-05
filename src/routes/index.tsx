@@ -53,7 +53,7 @@ const FAQS = [
   },
   {
     q: "What is the minimum budget to buy a plot near Bidkin / AURIC?",
-    a: "Entry-level residential Plot/Lands start under ₹25 Lakh, while commercial and industrial parcels along the DMIC front gate range from ₹50 Lakh to ₹1 Crore+. Use our on-site EMI & price calculator to compare price per Guntha, Acre, Square Foot and Square Meter.",
+    a: "Entry-level residential Plot/Lands start up-to ₹10 Lakh, while commercial/industrial Plot/Lands. range starts from ₹50 Lakh to ₹1 Crore+. Use our on-site EMI & price calculator to compare price per Guntha, Acre, Square Foot and Square Meter.",
   },
   {
     q: "Do you offer residential, commercial, agricultural and industrial Plot/Lands?",
@@ -132,7 +132,7 @@ function HomePage() {
     },
   });
 
-  const [q, setQ] = useState({ purpose: "", type: "", location: "", budget: "" });
+  const [q, setQ] = useState({ type: "", location: "", budget: "" });
   const [slide, setSlide] = useState(0);
 
   useEffect(() => {
@@ -153,17 +153,17 @@ function HomePage() {
               width={1920}
               height={1080}
               loading={i === 0 ? "eager" : "lazy"}
-              className={`absolute inset-0 w-full h-full object-cover transition-all duration-[1400ms] ease-out ${
-                i === slide ? "opacity-100 scale-100" : "opacity-0 scale-105"
-              }`}
+              className={`absolute inset-0 w-full h-full object-cover transition-all duration-[1400ms] ease-out ${i === slide ? "opacity-100 scale-100" : "opacity-0 scale-105"
+                }`}
             />
           ))}
-          {/* Light, minimalistic overlay for readability */}
-          <div className="absolute inset-0 bg-gradient-to-b from-background/70 via-background/30 to-background/85" />
-          <div className="absolute inset-0 bg-gradient-to-r from-background/75 via-background/35 to-transparent" />
+          {/* Softened overlays for maximum visibility of background images */}
+          <div className="absolute inset-0 bg-gradient-to-b from-background/20 via-transparent to-background/55" />
+          <div className="absolute inset-0 bg-gradient-to-r from-background/15 via-transparent to-transparent" />
 
-          <div className="relative container mx-auto max-w-7xl px-4 sm:px-6 py-24">
-            <div className="max-w-3xl">
+          <div className="relative container mx-auto max-w-7xl px-4 sm:px-6 py-12 md:py-20 flex items-center">
+            {/* Premium Glassmorphism content card to make the text stand out clearly */}
+            <div className="w-full max-w-3xl bg-background/90 backdrop-blur-md border border-border/30 rounded-sm p-8 sm:p-12 shadow-luxury relative z-10">
               <span className="inline-flex items-center gap-2 text-[11px] uppercase tracking-[0.32em] text-foreground/80 font-medium mb-6">
                 <span className="w-8 h-px bg-primary" /> Bidkin · AURIC · DMIC Corridor
               </span>
@@ -173,11 +173,11 @@ function HomePage() {
                 </span>
                 Open Plot/Lands Near <span className="text-primary italic font-normal">Bidkin & AURIC</span>, Aurangabad
               </h1>
-              <p className="mt-6 text-base sm:text-lg text-foreground/70 max-w-2xl leading-relaxed">
+              <p className="mt-6 text-base sm:text-lg text-foreground/75 leading-relaxed">
                 Strategically located near Toyota, Ather, JSW, Piramal Group, DMIC Bidkin and Shendra Industrial Area.
                 Clear titles, prime locations, and strong investment potential.
               </p>
-              <div className="mt-10 flex flex-wrap gap-3">
+              <div className="mt-8 flex flex-wrap gap-3">
                 <Link
                   to="/properties"
                   className="inline-flex items-center gap-2 bg-primary text-primary-foreground hover:bg-gold hover:text-gold-foreground px-8 py-3.5 rounded-sm text-xs uppercase tracking-[0.2em] font-semibold transition-all"
@@ -186,48 +186,48 @@ function HomePage() {
                 </Link>
                 <Link
                   to="/contact"
-                  className="inline-flex items-center gap-2 bg-card/80 backdrop-blur border border-primary/20 text-primary hover:bg-card px-8 py-3.5 rounded-sm text-xs uppercase tracking-[0.2em] font-semibold transition-all"
+                  className="inline-flex items-center gap-2 bg-card border border-primary/20 text-primary hover:bg-secondary px-8 py-3.5 rounded-sm text-xs uppercase tracking-[0.2em] font-semibold transition-all"
                 >
-                  Schedule a Site Visit
+                  Schedule Site Visit
                 </Link>
               </div>
 
-              {/* Trust strip — fills the left column and reinforces credibility */}
-              <div className="mt-12 grid grid-cols-2 sm:grid-cols-4 gap-4 pt-8 border-t border-border/50">
-                <div className="flex items-start gap-3">
-                  <Star className="w-5 h-5 text-gold mt-0.5 shrink-0" />
+              {/* Trust strip inside the card for professional presentation and perfect readability */}
+              <div className="mt-10 grid grid-cols-2 sm:grid-cols-4 gap-4 pt-8 border-t border-border/50">
+                <div className="flex items-start gap-2.5">
+                  <Star className="w-4.5 h-4.5 text-gold mt-0.5 shrink-0" />
                   <div>
-                    <p className="text-sm font-semibold text-foreground">24+ Years</p>
-                    <p className="text-xs text-muted-foreground">Real Estate Experience</p>
+                    <p className="text-xs font-semibold text-foreground leading-tight">24+ Years</p>
+                    <p className="text-[10px] text-muted-foreground leading-tight">Real Estate Exp.</p>
                   </div>
                 </div>
-                <div className="flex items-start gap-3">
-                  <ShieldCheck className="w-5 h-5 text-gold mt-0.5 shrink-0" />
+                <div className="flex items-start gap-2.5">
+                  <ShieldCheck className="w-4.5 h-4.5 text-gold mt-0.5 shrink-0" />
                   <div>
-                    <p className="text-sm font-semibold text-foreground">Clear Titles</p>
-                    <p className="text-xs text-muted-foreground">Verified NA Plot/Lands</p>
+                    <p className="text-xs font-semibold text-foreground leading-tight">Clear Titles</p>
+                    <p className="text-[10px] text-muted-foreground leading-tight">Verified Land</p>
                   </div>
                 </div>
-                <div className="flex items-start gap-3">
-                  <MapPin className="w-5 h-5 text-gold mt-0.5 shrink-0" />
+                <div className="flex items-start gap-2.5">
+                  <MapPin className="w-4.5 h-4.5 text-gold mt-0.5 shrink-0" />
                   <div>
-                    <p className="text-sm font-semibold text-foreground">Prime Zone</p>
-                    <p className="text-xs text-muted-foreground">DMIC · AURIC · Bidkin</p>
+                    <p className="text-xs font-semibold text-foreground leading-tight">Prime Zone</p>
+                    <p className="text-[10px] text-muted-foreground leading-tight">DMIC · AURIC</p>
                   </div>
                 </div>
-                <div className="flex items-start gap-3">
-                  <TrendingUp className="w-5 h-5 text-gold mt-0.5 shrink-0" />
+                <div className="flex items-start gap-2.5">
+                  <TrendingUp className="w-4.5 h-4.5 text-gold mt-0.5 shrink-0" />
                   <div>
-                    <p className="text-sm font-semibold text-foreground">High Growth</p>
-                    <p className="text-xs text-muted-foreground">Industrial Corridor</p>
+                    <p className="text-xs font-semibold text-foreground leading-tight">High Growth</p>
+                    <p className="text-[10px] text-muted-foreground leading-tight">Fast Appreciation</p>
                   </div>
                 </div>
               </div>
             </div>
           </div>
 
-          {/* Slide indicator */}
-          <div className="absolute bottom-24 left-1/2 -translate-x-1/2 flex items-center gap-3 z-10">
+          {/* Slide indicator — aligned to bottom right to stay clean and out of the way */}
+          <div className="absolute bottom-24 right-6 sm:right-12 md:right-16 z-20 flex items-center gap-3">
             {HERO_SLIDES.map((s, i) => (
               <button
                 key={s.src}
@@ -239,18 +239,9 @@ function HomePage() {
           </div>
         </div>
 
-        {/* Floating search form */}
-        <div className="container mx-auto max-w-6xl px-4 sm:px-6 -mt-14 relative z-10">
-          <div className="bg-card rounded-md shadow-luxury border border-border p-6 grid gap-3 sm:grid-cols-2 lg:grid-cols-5">
-            <select
-              value={q.purpose}
-              onChange={(e) => setQ({ ...q, purpose: e.target.value })}
-              className="px-3 py-3 rounded-sm border border-input bg-background text-sm"
-            >
-              <option value="">For Buy / Rent</option>
-              <option value="buy">Buy</option>
-              <option value="rent">Rent</option>
-            </select>
+        {/* Floating search form — aligned to max-w-7xl container to match page layout */}
+        <div className="container mx-auto max-w-7xl px-4 sm:px-6 -mt-14 relative z-10">
+          <div className="bg-card rounded-md shadow-luxury border border-border p-6 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
             <select
               value={q.type}
               onChange={(e) => setQ({ ...q, type: e.target.value })}
@@ -281,6 +272,12 @@ function HomePage() {
             </select>
             <Link
               to="/properties"
+              search={{
+                q: "",
+                location: q.location || "all",
+                type: q.type || "all",
+                price: q.budget || "all",
+              }}
               className="bg-primary text-primary-foreground hover:bg-gold hover:text-gold-foreground inline-flex items-center justify-center gap-2 px-5 py-3 rounded-sm text-xs uppercase tracking-[0.2em] font-semibold transition-all"
             >
               <Search className="w-4 h-4" /> Search
