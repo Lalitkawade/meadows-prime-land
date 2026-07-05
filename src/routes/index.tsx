@@ -163,7 +163,7 @@ function HomePage() {
 
           <div className="relative container mx-auto max-w-7xl px-4 sm:px-6 py-12 md:py-20 flex items-center">
             {/* Premium Glassmorphism content card to make the text stand out clearly */}
-            <div className="w-full max-w-3xl bg-background/90 backdrop-blur-md border border-border/30 rounded-sm p-8 sm:p-12 shadow-luxury relative z-10">
+            <div className="w-full max-w-3xl bg-background/30 backdrop-blur-md border border-border/30 rounded-sm p-8 sm:p-12 shadow-luxury relative z-10">
               <span className="inline-flex items-center gap-2 text-[11px] uppercase tracking-[0.32em] text-foreground/80 font-medium mb-6">
                 <span className="w-8 h-px bg-primary" /> Bidkin · AURIC · DMIC Corridor
               </span>

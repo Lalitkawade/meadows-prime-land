@@ -43,7 +43,7 @@ export function PropertyCard({ p }: { p: PropertyCardData }) {
 
         {/* Price */}
         <span className="absolute bottom-3 left-3 text-primary-foreground font-display text-xl font-semibold drop-shadow">
-          ₹ {formatPrice(p.price)} <span className="text-xs font-normal opacity-80">(Negotiable)</span>
+          ₹ {formatPrice(p.price)} <span className="text-xs font-normal opacity-80">per acer (Negotiable)</span>
         </span>
 
         {/* Status badge */}
