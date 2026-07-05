@@ -54,41 +54,75 @@ function PropertyDetail() {
           <ChevronLeft className="w-4 h-4" /> Back to listings
         </Link>
 
-        {/* GALLERY */}
-        <div className="grid lg:grid-cols-[2fr_1fr] gap-3 mb-10">
-          <div className="aspect-[4/3] rounded-2xl overflow-hidden bg-muted shadow-luxury">
-            {mainImg ? <img src={mainImg} alt={prop.title} className="w-full h-full object-cover" /> : <div className="w-full h-full flex items-center justify-center text-muted-foreground">No image</div>}
-          </div>
-          {gallery.length > 1 && (
-            <div className="grid grid-cols-2 lg:grid-cols-1 gap-3 lg:max-h-[500px] overflow-auto">
-              {gallery.slice(0, 6).map((g, i) => (
-                <button key={i} onClick={() => setActive(i)} className={`aspect-[4/3] rounded-xl overflow-hidden border-2 transition-all ${i === active ? "border-gold" : "border-transparent opacity-70 hover:opacity-100"}`}>
-                  <img src={g} alt="" className="w-full h-full object-cover" />
-                </button>
-              ))}
+        {/* TOP HORIZONTAL ROW: Cover photo | Details | Contact */}
+        <div className="grid grid-cols-1 lg:grid-cols-3 gap-6 mb-10 items-start">
+          {/* Cover photo */}
+          <div className="space-y-3">
+            <div className="aspect-[4/3] rounded-2xl overflow-hidden bg-muted shadow-luxury">
+              {mainImg ? <img src={mainImg} alt={prop.title} className="w-full h-full object-cover" /> : <div className="w-full h-full flex items-center justify-center text-muted-foreground">No image</div>}
             </div>
-          )}
-        </div>
-
-        <div className="grid lg:grid-cols-[2fr_1fr] gap-10">
-          <div>
-            <div className="flex flex-wrap items-start justify-between gap-4 mb-2">
-              <div>
-                <span className="text-xs uppercase tracking-wider text-gold font-medium">{prop.property_type}</span>
-                <h1 className="font-display text-4xl sm:text-5xl text-primary mt-1">{prop.title}</h1>
-                <p className="flex items-center gap-1.5 text-muted-foreground mt-3"><MapPin className="w-4 h-4 text-gold" />{prop.location}</p>
+            {gallery.length > 1 && (
+              <div className="grid grid-cols-4 sm:grid-cols-6 gap-2">
+                {gallery.slice(0, 8).map((g, i) => (
+                  <button key={i} onClick={() => setActive(i)} className={`aspect-square rounded-lg overflow-hidden border-2 transition-all ${i === active ? "border-gold" : "border-transparent opacity-70 hover:opacity-100"}`}>
+                    <img src={g} alt="" className="w-full h-full object-cover" />
+                  </button>
+                ))}
               </div>
-              <span className={`text-[10px] uppercase tracking-wider px-3 py-1 rounded-full font-semibold ${prop.status === "available" ? "bg-emerald-600 text-white" : prop.status === "sold" ? "bg-destructive text-destructive-foreground" : "bg-gold text-gold-foreground"}`}>
+            )}
+          </div>
+
+          {/* Details */}
+          <div className="min-w-0">
+            <div className="flex flex-wrap items-start justify-between gap-4 mb-2">
+              <div className="min-w-0">
+                <span className="text-xs uppercase tracking-wider text-gold font-medium">{prop.property_type}</span>
+                <h1 className="font-display text-3xl sm:text-4xl text-primary mt-1 leading-tight">{prop.title}</h1>
+                <p className="flex items-center gap-1.5 text-muted-foreground mt-3"><MapPin className="w-4 h-4 text-gold shrink-0" />{prop.location}</p>
+              </div>
+              <span className={`shrink-0 text-[10px] uppercase tracking-wider px-3 py-1 rounded-full font-semibold ${prop.status === "available" ? "bg-emerald-600 text-white" : prop.status === "sold" ? "bg-destructive text-destructive-foreground" : "bg-gold text-gold-foreground"}`}>
                 {prop.status}
               </span>
             </div>
 
-            <div className="grid grid-cols-2 sm:grid-cols-3 gap-3 my-8 p-5 bg-card rounded-2xl border border-border">
-              <div><div className="text-xs uppercase tracking-wider text-muted-foreground">Deal Final Offer</div><div className="font-display text-xl text-primary mt-1">{formatPrice(prop.price)} <span className="text-xs font-normal text-muted-foreground">per acer(Negotiable)</span></div></div>
-              <div><div className="text-xs uppercase tracking-wider text-muted-foreground">Area</div><div className="font-display text-xl text-primary mt-1 flex items-center gap-1"><Maximize2 className="w-4 h-4 text-gold" />{prop.area || "—"}</div></div>
-              <div><div className="text-xs uppercase tracking-wider text-muted-foreground">Type</div><div className="font-display text-xl text-primary mt-1 capitalize">{prop.property_type}</div></div>
+            <div className="grid grid-cols-2 gap-3 my-6 p-4 bg-card rounded-2xl border border-border">
+              <div><div className="text-xs uppercase tracking-wider text-muted-foreground">Deal Final Offer</div><div className="font-display text-lg text-primary mt-1">{formatPrice(prop.price)} <span className="text-xs font-normal text-muted-foreground">per acer</span></div></div>
+              <div><div className="text-xs uppercase tracking-wider text-muted-foreground">Area</div><div className="font-display text-lg text-primary mt-1 flex items-center gap-1"><Maximize2 className="w-4 h-4 text-gold shrink-0" />{prop.area || "—"}</div></div>
+              <div className="col-span-2"><div className="text-xs uppercase tracking-wider text-muted-foreground">Type</div><div className="font-display text-lg text-primary mt-1 capitalize">{prop.property_type}</div></div>
             </div>
 
+            {prop.description && (
+              <div className="text-sm text-foreground/80 leading-relaxed line-clamp-6 whitespace-pre-line">
+                {prop.description}
+              </div>
+            )}
+          </div>
+
+          {/* Contact details */}
+          <aside className="lg:sticky lg:top-24 self-start">
+            <div className="bg-card rounded-2xl border border-border p-5 shadow-luxury">
+              <h3 className="font-display text-2xl text-primary mb-1">Interested?</h3>
+              <p className="text-sm text-muted-foreground mb-5">Reach out for a site visit, pricing details or documentation.</p>
+              <div className="grid gap-2 mb-6">
+                <a href={telLink} className="flex items-center justify-center gap-2 bg-primary text-primary-foreground hover:bg-primary/90 py-3 rounded-md font-medium text-sm">
+                  <Phone className="w-4 h-4" /> Call Now
+                </a>
+                <a href={waLink(waMsg)} target="_blank" rel="noopener" className="flex items-center justify-center gap-2 bg-[#25D366] text-white hover:opacity-90 py-3 rounded-md font-medium text-sm">
+                  <MessageCircle className="w-4 h-4 fill-white" /> WhatsApp Inquiry
+                </a>
+                {prop.map_link && (
+                  <a href={prop.map_link} target="_blank" rel="noopener" className="flex items-center justify-center gap-2 bg-secondary text-secondary-foreground hover:bg-accent py-3 rounded-md font-medium text-sm border border-border">
+                    <MapPin className="w-4 h-4" /> View on Maps
+                  </a>
+                )}
+              </div>
+              <InquiryForm propertyId={prop.id} propertyTitle={prop.title} />
+            </div>
+          </aside>
+        </div>
+
+        <div className="grid lg:grid-cols-[2fr_1fr] gap-10">
+          <div>
             {prop.description && (
               <section className="mb-10">
                 <h2 className="font-display text-2xl text-primary mb-3">About this property</h2>
@@ -162,28 +196,6 @@ function PropertyDetail() {
               </section>
             )}
           </div>
-
-          {/* SIDEBAR */}
-          <aside className="lg:sticky lg:top-24 self-start">
-            <div className="bg-card rounded-2xl border border-border p-6 shadow-luxury">
-              <h3 className="font-display text-2xl text-primary mb-1">Interested?</h3>
-              <p className="text-sm text-muted-foreground mb-5">Reach out for a site visit, pricing details or documentation.</p>
-              <div className="grid gap-2 mb-6">
-                <a href={telLink} className="flex items-center justify-center gap-2 bg-primary text-primary-foreground hover:bg-primary/90 py-3 rounded-md font-medium text-sm">
-                  <Phone className="w-4 h-4" /> Call Now
-                </a>
-                <a href={waLink(waMsg)} target="_blank" rel="noopener" className="flex items-center justify-center gap-2 bg-[#25D366] text-white hover:opacity-90 py-3 rounded-md font-medium text-sm">
-                  <MessageCircle className="w-4 h-4 fill-white" /> WhatsApp Inquiry
-                </a>
-                {prop.map_link && (
-                  <a href={prop.map_link} target="_blank" rel="noopener" className="flex items-center justify-center gap-2 bg-secondary text-secondary-foreground hover:bg-accent py-3 rounded-md font-medium text-sm border border-border">
-                    <MapPin className="w-4 h-4" /> View on Maps
-                  </a>
-                )}
-              </div>
-              <InquiryForm propertyId={prop.id} propertyTitle={prop.title} />
-            </div>
-          </aside>
         </div>
       </div>
     </SiteLayout>
