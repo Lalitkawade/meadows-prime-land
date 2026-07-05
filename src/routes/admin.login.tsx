@@ -16,6 +16,8 @@ function AdminLogin() {
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [busy, setBusy] = useState(false);
+  const [mode, setMode] = useState<"signin" | "forgot">("signin");
+  const [resetSent, setResetSent] = useState(false);
 
   useEffect(() => {
     if (!loading && user && isAdmin) navigate({ to: "/admin" });
@@ -30,20 +32,55 @@ function AdminLogin() {
     toast.success("Signed in");
   }
 
+  async function onForgotPassword(e: React.FormEvent) {
+    e.preventDefault();
+    if (!email.trim()) return toast.error("Enter your email address");
+
+    setBusy(true);
+    const { error } = await supabase.auth.resetPasswordForEmail(email.trim(), {
+      redirectTo: `${window.location.origin}/admin/login`,
+    });
+    setBusy(false);
+
+    if (error) return toast.error(error.message);
+    setResetSent(true);
+    toast.success("Password reset email sent");
+  }
+
   return (
     <div className="min-h-screen bg-primary flex items-center justify-center p-4">
-      <form onSubmit={onSubmit} className="w-full max-w-md bg-background rounded-2xl p-8 shadow-luxury">
+      <form onSubmit={mode === "signin" ? onSubmit : onForgotPassword} className="w-full max-w-md bg-background rounded-2xl p-8 shadow-luxury">
         <div className="flex items-center gap-2 mb-1">
           <span className="w-10 h-10 rounded-full bg-primary flex items-center justify-center"><Leaf className="w-5 h-5 text-gold" /></span>
           <span className="font-display text-xl text-primary">The Meadows Admin</span>
         </div>
-        <p className="text-sm text-muted-foreground mt-2 mb-6">Sign in to manage properties and inquiries.</p>
+        <p className="text-sm text-muted-foreground mt-2 mb-6">
+          {mode === "signin" ? "Sign in to manage properties and inquiries." : "Enter your email and we’ll send a password reset link."}
+        </p>
         <div className="grid gap-3">
           <input type="email" required value={email} onChange={(e) => setEmail(e.target.value)} placeholder="Email" className="px-4 py-3 rounded-md border border-input bg-background" />
-          <input type="password" required value={password} onChange={(e) => setPassword(e.target.value)} placeholder="Password" className="px-4 py-3 rounded-md border border-input bg-background" />
-          <button disabled={busy} className="bg-primary text-primary-foreground py-3 rounded-md font-medium disabled:opacity-60 mt-2">
-            {busy ? "Signing in…" : "Sign in"}
-          </button>
+
+          {mode === "signin" ? (
+            <>
+              <input type="password" required value={password} onChange={(e) => setPassword(e.target.value)} placeholder="Password" className="px-4 py-3 rounded-md border border-input bg-background" />
+              <button disabled={busy} className="bg-primary text-primary-foreground py-3 rounded-md font-medium disabled:opacity-60 mt-2">
+                {busy ? "Signing in…" : "Sign in"}
+              </button>
+              <button type="button" onClick={() => { setMode("forgot"); setResetSent(false); }} className="text-sm text-primary underline text-left">
+                Forgot password?
+              </button>
+            </>
+          ) : (
+            <>
+              <button disabled={busy} className="bg-primary text-primary-foreground py-3 rounded-md font-medium disabled:opacity-60 mt-2">
+                {busy ? "Sending…" : "Send reset link"}
+              </button>
+              <button type="button" onClick={() => { setMode("signin"); setResetSent(false); setPassword(""); }} className="text-sm text-muted-foreground underline text-left">
+                Back to sign in
+              </button>
+              {resetSent ? <p className="text-sm text-green-600">Check your inbox for the reset email.</p> : null}
+            </>
+          )}
         </div>
         <p className="text-xs text-muted-foreground mt-6 leading-relaxed">
           Admin access is by invitation only. Public signup is disabled.
