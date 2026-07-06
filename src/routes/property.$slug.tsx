@@ -55,9 +55,9 @@ function PropertyDetail() {
         </Link>
 
         {/* TOP HORIZONTAL ROW: Cover photo | Details | Contact */}
-        <div className="grid grid-cols-1 lg:grid-cols-3 gap-6 mb-10 items-start">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 lg:gap-6 mb-6 lg:mb-10 items-start">
           {/* Cover photo */}
-          <div className="space-y-3">
+          <div className="space-y-2 lg:space-y-3">
             <div className="aspect-[4/3] rounded-2xl overflow-hidden bg-muted shadow-luxury">
               {mainImg ? <img src={mainImg} alt={prop.title} className="w-full h-full object-cover" /> : <div className="w-full h-full flex items-center justify-center text-muted-foreground">No image</div>}
             </div>
@@ -91,28 +91,28 @@ function PropertyDetail() {
               </span>
             </div>
 
-            <div className="grid grid-cols-3 gap-3 my-6 p-5 bg-card rounded-2xl border border-border hover:border-gold/30 transition-colors">
+            <div className="grid grid-cols-3 gap-3 my-4 p-4 bg-card rounded-2xl border border-border hover:border-gold/30 transition-colors">
               <div className="text-center">
                 <div className="text-xs uppercase tracking-wider text-muted-foreground font-medium">Deal Final Offer</div>
-                <div className="font-display text-lg text-gold mt-2">{formatPrice(prop.price)}</div>
+                <div className="font-display text-lg text-gold mt-1.5">{formatPrice(prop.price)}</div>
                 <div className="text-xs text-muted-foreground mt-0.5">per acre</div>
               </div>
               <div className="border-l border-r border-border"></div>
               <div className="text-center">
                 <div className="text-xs uppercase tracking-wider text-muted-foreground font-medium">Area</div>
-                <div className="font-display text-lg text-primary mt-2 flex items-center justify-center gap-1">
+                <div className="font-display text-lg text-primary mt-1.5 flex items-center justify-center gap-1">
                   <Maximize2 className="w-4 h-4 text-gold" />
                   {prop.area || "—"}
                 </div>
               </div>
-              <div className="col-span-3 border-t border-border pt-4">
-                <div className="text-xs uppercase tracking-wider text-muted-foreground font-medium mb-2">Type</div>
-                <div className="font-display text-base text-primary capitalize px-3 py-2 bg-primary/5 rounded-lg inline-block">{prop.property_type}</div>
+              <div className="col-span-3 border-t border-border pt-3">
+                <div className="text-xs uppercase tracking-wider text-muted-foreground font-medium mb-1.5">Type</div>
+                <div className="font-display text-base text-primary capitalize px-3 py-1.5 bg-primary/5 rounded-lg inline-block">{prop.property_type}</div>
               </div>
             </div>
 
             {prop.description && (
-              <div className="text-sm text-foreground/80 leading-relaxed line-clamp-6 whitespace-pre-line">
+              <div className="text-sm text-foreground/80 leading-relaxed line-clamp-4 whitespace-pre-line">
                 {prop.description}
               </div>
             )}
@@ -120,18 +120,18 @@ function PropertyDetail() {
 
           {/* Contact details */}
           <aside className="lg:sticky lg:top-24 self-start">
-            <div className="bg-card rounded-2xl border border-border p-5 shadow-luxury">
-              <h3 className="font-display text-2xl text-primary mb-1">Interested?</h3>
-              <p className="text-sm text-muted-foreground mb-5">Reach out for a site visit, pricing details or documentation.</p>
-              <div className="grid gap-2 mb-6">
-                <a href={telLink} className="flex items-center justify-center gap-2 bg-primary text-primary-foreground hover:bg-primary/90 py-3 rounded-md font-medium text-sm">
+            <div className="bg-card rounded-2xl border border-border p-4 shadow-luxury">
+              <h3 className="font-display text-xl text-primary mb-1">Interested?</h3>
+              <p className="text-xs text-muted-foreground mb-4">Reach out for a site visit, pricing details or documentation.</p>
+              <div className="grid gap-2 mb-4">
+                <a href={telLink} className="flex items-center justify-center gap-2 bg-primary text-primary-foreground hover:bg-primary/90 py-2.5 rounded-md font-medium text-sm">
                   <Phone className="w-4 h-4" /> Call Now
                 </a>
-                <a href={waLink(waMsg)} target="_blank" rel="noopener" className="flex items-center justify-center gap-2 bg-[#25D366] text-white hover:opacity-90 py-3 rounded-md font-medium text-sm">
+                <a href={waLink(waMsg)} target="_blank" rel="noopener" className="flex items-center justify-center gap-2 bg-[#25D366] text-white hover:opacity-90 py-2.5 rounded-md font-medium text-sm">
                   <MessageCircle className="w-4 h-4 fill-white" /> WhatsApp Inquiry
                 </a>
                 {prop.map_link && (
-                  <a href={prop.map_link} target="_blank" rel="noopener" className="flex items-center justify-center gap-2 bg-secondary text-secondary-foreground hover:bg-accent py-3 rounded-md font-medium text-sm border border-border">
+                  <a href={prop.map_link} target="_blank" rel="noopener" className="flex items-center justify-center gap-2 bg-secondary text-secondary-foreground hover:bg-accent py-2.5 rounded-md font-medium text-sm border border-border">
                     <MapPin className="w-4 h-4" /> View on Maps
                   </a>
                 )}
@@ -254,13 +254,13 @@ function InquiryForm({ propertyId, propertyTitle }: { propertyId: string; proper
   });
 
   return (
-    <form onSubmit={(e) => { e.preventDefault(); mut.mutate(); }} className="space-y-2.5 pt-5 border-t border-border">
-      <p className="text-xs uppercase tracking-wider text-gold font-medium mb-3">Quick Inquiry</p>
+    <form onSubmit={(e) => { e.preventDefault(); mut.mutate(); }} className="space-y-2 pt-3 border-t border-border">
+      <p className="text-xs uppercase tracking-wider text-gold font-medium mb-2">Quick Inquiry</p>
       <input required value={form.name} onChange={(e) => setForm({ ...form, name: e.target.value })} placeholder="Your name" className="w-full px-3 py-2.5 rounded-md border border-input bg-background text-sm" />
       <input required value={form.phone} onChange={(e) => setForm({ ...form, phone: e.target.value })} placeholder="Mobile number" className="w-full px-3 py-2.5 rounded-md border border-input bg-background text-sm" />
       <input type="email" value={form.email} onChange={(e) => setForm({ ...form, email: e.target.value })} placeholder="Email (optional)" className="w-full px-3 py-2.5 rounded-md border border-input bg-background text-sm" />
-      <textarea value={form.message} onChange={(e) => setForm({ ...form, message: e.target.value })} rows={3} placeholder="Message" className="w-full px-3 py-2.5 rounded-md border border-input bg-background text-sm resize-none" />
-      <button disabled={mut.isPending} className="w-full bg-gold text-gold-foreground hover:opacity-90 py-3 rounded-md font-medium text-sm disabled:opacity-60">
+      <textarea value={form.message} onChange={(e) => setForm({ ...form, message: e.target.value })} rows={2} placeholder="Message" className="w-full px-3 py-2.5 rounded-md border border-input bg-background text-sm resize-none" />
+      <button disabled={mut.isPending} className="w-full bg-gold text-gold-foreground hover:opacity-90 py-2.5 rounded-md font-medium text-sm disabled:opacity-60">
         {mut.isPending ? "Sending…" : "Send Inquiry"}
       </button>
     </form>
