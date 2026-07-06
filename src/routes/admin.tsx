@@ -50,7 +50,7 @@ function AdminLayout() {
           ))}
         </nav>
         <button onClick={async () => { await supabase.auth.signOut(); navigate({ to: "/admin/login" }); }}
-          className="hidden lg:flex items-center gap-3 px-4 py-2.5 rounded-md text-sm hover:bg-primary-foreground/10 mt-4">
+          className="flex items-center gap-3 px-4 py-2.5 rounded-md text-sm hover:bg-primary-foreground/10 mt-4">
           <LogOut className="w-4 h-4" /> Sign out
         </button>
       </aside>
