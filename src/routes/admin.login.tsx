@@ -26,10 +26,13 @@ function AdminLogin() {
   async function onSubmit(e: React.FormEvent) {
     e.preventDefault();
     setBusy(true);
-    const { error } = await supabase.auth.signInWithPassword({ email, password });
+    const { data, error } = await supabase.auth.signInWithPassword({ email, password });
     setBusy(false);
     if (error) return toast.error(error.message);
-    toast.success("Signed in");
+    if (data.session) {
+      toast.success("Signed in");
+      navigate({ to: "/admin" });
+    }
   }
 
   async function onForgotPassword(e: React.FormEvent) {
