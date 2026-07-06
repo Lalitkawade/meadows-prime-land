@@ -20,24 +20,12 @@ export function PropertyForm({ mode, id }: { mode: "new" | "edit"; id?: string }
     amenities: "", nearby_landmarks: "", cover_image: "", video_url: "",
   };
 
-  const loadDraft = () => {
-    if (mode !== "new" || typeof window === "undefined") return null;
-    try {
-      const saved = localStorage.getItem("property-form-draft");
-      if (!saved) return null;
-      return JSON.parse(saved);
-    } catch (e) {
-      console.error("Failed to load draft from localStorage:", e);
-      return null;
-    }
-  };
-
-  const initialDraft = loadDraft();
-  const [form, setForm] = useState(initialDraft?.form ?? defaultForm);
-  const [gallery, setGallery] = useState(initialDraft?.gallery ?? []);
-  const [docs, setDocs] = useState(initialDraft?.docs ?? []);
+  const [form, setForm] = useState(defaultForm);
+  const [gallery, setGallery] = useState<{ id?: string; image_url: string }[]>([]);
+  const [docs, setDocs] = useState<{ id?: string; document_name: string; document_url: string }[]>([]);
   const [uploading, setUploading] = useState(false);
-  const [draftRestored, setDraftRestored] = useState(!!initialDraft);
+  const [draftRestored, setDraftRestored] = useState(false);
+  const [isReady, setIsReady] = useState(false);
 
   const saveDraft = () => {
     if (mode !== "new" || typeof window === "undefined") return;
@@ -47,8 +35,29 @@ export function PropertyForm({ mode, id }: { mode: "new" | "edit"; id?: string }
 
   useEffect(() => {
     if (mode !== "new" || typeof window === "undefined") return;
+
+    try {
+      const saved = localStorage.getItem("property-form-draft");
+      if (saved) {
+        const parsed = JSON.parse(saved);
+        if (parsed) {
+          setForm(parsed.form ?? defaultForm);
+          setGallery(parsed.gallery ?? []);
+          setDocs(parsed.docs ?? []);
+          setDraftRestored(true);
+        }
+      }
+    } catch (e) {
+      console.error("Failed to restore draft from localStorage:", e);
+    } finally {
+      setIsReady(true);
+    }
+  }, [mode]);
+
+  useEffect(() => {
+    if (!isReady || mode !== "new" || typeof window === "undefined") return;
     saveDraft();
-  }, [form, gallery, docs, mode]);
+  }, [form, gallery, docs, mode, isReady]);
 
   useEffect(() => {
     if (mode !== "new" || typeof window === "undefined") return;
@@ -56,19 +65,19 @@ export function PropertyForm({ mode, id }: { mode: "new" | "edit"; id?: string }
     const handleVisibilityChange = () => {
       if (document.visibilityState === "hidden") saveDraft();
     };
-
-    const handleBeforeUnload = () => {
-      saveDraft();
-    };
+    const handleBeforeUnload = () => saveDraft();
+    const handlePageHide = () => saveDraft();
 
     document.addEventListener("visibilitychange", handleVisibilityChange);
     window.addEventListener("beforeunload", handleBeforeUnload);
+    window.addEventListener("pagehide", handlePageHide);
 
     return () => {
       document.removeEventListener("visibilitychange", handleVisibilityChange);
       window.removeEventListener("beforeunload", handleBeforeUnload);
+      window.removeEventListener("pagehide", handlePageHide);
     };
-  }, [form, gallery, docs, mode]);
+  }, [form, gallery, docs, mode, isReady]);
 
   const { data: existing } = useQuery({
     queryKey: ["property-edit", id],
