@@ -22,6 +22,34 @@ export function PropertyForm({ mode, id }: { mode: "new" | "edit"; id?: string }
   const [gallery, setGallery] = useState<{ id?: string; image_url: string }[]>([]);
   const [docs, setDocs] = useState<{ id?: string; document_name: string; document_url: string }[]>([]);
   const [uploading, setUploading] = useState(false);
+  const [draftRestored, setDraftRestored] = useState(false);
+
+  // Persist form to localStorage on change
+  useEffect(() => {
+    if (mode === "new") {
+      const storageKey = "property-form-draft";
+      localStorage.setItem(storageKey, JSON.stringify({ form, gallery, docs }));
+    }
+  }, [form, gallery, docs, mode]);
+
+  // Load from localStorage on mount
+  useEffect(() => {
+    if (mode === "new") {
+      const storageKey = "property-form-draft";
+      const saved = localStorage.getItem(storageKey);
+      if (saved) {
+        try {
+          const { form: savedForm, gallery: savedGallery, docs: savedDocs } = JSON.parse(saved);
+          setForm(savedForm);
+          setGallery(savedGallery);
+          setDocs(savedDocs);
+          setDraftRestored(true);
+        } catch (e) {
+          console.error("Failed to restore form:", e);
+        }
+      }
+    }
+  }, [mode]);
 
   const { data: existing } = useQuery({
     queryKey: ["property-edit", id],
@@ -144,12 +172,38 @@ export function PropertyForm({ mode, id }: { mode: "new" | "edit"; id?: string }
       const newDocs = docs.filter((d) => !d.id).map((d) => ({ property_id: propertyId!, document_name: d.document_name, document_url: d.document_url }));
       if (newDocs.length) await supabase.from("property_documents").insert(newDocs);
     },
-    onSuccess: () => { toast.success("Saved"); navigate({ to: "/admin/properties" }); },
+    onSuccess: () => { 
+      toast.success("Saved"); 
+      if (mode === "new") localStorage.removeItem("property-form-draft");
+      navigate({ to: "/admin/properties" }); 
+    },
     onError: (e: Error) => toast.error(e.message),
   });
 
   return (
     <div className="max-w-4xl">
+      {draftRestored && mode === "new" && (
+        <div className="mb-4 p-3 bg-blue-50 border border-blue-200 rounded-lg flex items-center justify-between">
+          <p className="text-sm text-blue-900">✓ Your draft has been restored. Continue where you left off!</p>
+          <button
+            type="button"
+            onClick={() => {
+              localStorage.removeItem("property-form-draft");
+              setDraftRestored(false);
+              setForm({
+                title: "", location: "", price: "", area: "", property_type: "residential",
+                description: "", status: "available", map_link: "", map_embed: "", featured: false,
+                amenities: "", nearby_landmarks: "", cover_image: "", video_url: "",
+              });
+              setGallery([]);
+              setDocs([]);
+            }}
+            className="text-xs text-blue-700 hover:text-blue-900 font-medium"
+          >
+            Start Fresh
+          </button>
+        </div>
+      )}
       <Link to="/admin/properties" className="inline-flex items-center gap-1 text-sm text-muted-foreground hover:text-primary mb-4"><ChevronLeft className="w-4 h-4" /> Back</Link>
       <h1 className="font-display text-4xl text-primary mb-8">{mode === "new" ? "Add Property" : "Edit Property"}</h1>
 
