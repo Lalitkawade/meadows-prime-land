@@ -14,79 +14,60 @@ type Props = { mode: "new" } | { mode: "edit"; id: string };
 
 export function PropertyForm({ mode, id }: { mode: "new" | "edit"; id?: string }) {
   const navigate = useNavigate();
-  
-  // Initialize state from localStorage if in new mode
-  const getInitialForm = () => {
-    if (mode === "new") {
-      try {
-        const saved = localStorage.getItem("property-form-draft");
-        if (saved) {
-          const { form } = JSON.parse(saved);
-          return form;
-        }
-      } catch (e) {
-        console.error("Failed to load form from localStorage:", e);
-      }
-    }
-    return {
-      title: "", location: "", price: "", area: "", property_type: "residential",
-      description: "", status: "available", map_link: "", map_embed: "", featured: false,
-      amenities: "", nearby_landmarks: "", cover_image: "", video_url: "",
-    };
+  const defaultForm = {
+    title: "", location: "", price: "", area: "", property_type: "residential",
+    description: "", status: "available", map_link: "", map_embed: "", featured: false,
+    amenities: "", nearby_landmarks: "", cover_image: "", video_url: "",
   };
 
-  const getInitialGallery = () => {
-    if (mode === "new") {
-      try {
-        const saved = localStorage.getItem("property-form-draft");
-        if (saved) {
-          const { gallery } = JSON.parse(saved);
-          return gallery;
-        }
-      } catch (e) {
-        console.error("Failed to load gallery from localStorage:", e);
-      }
+  const loadDraft = () => {
+    if (mode !== "new" || typeof window === "undefined") return null;
+    try {
+      const saved = localStorage.getItem("property-form-draft");
+      if (!saved) return null;
+      return JSON.parse(saved);
+    } catch (e) {
+      console.error("Failed to load draft from localStorage:", e);
+      return null;
     }
-    return [];
   };
 
-  const getInitialDocs = () => {
-    if (mode === "new") {
-      try {
-        const saved = localStorage.getItem("property-form-draft");
-        if (saved) {
-          const { docs } = JSON.parse(saved);
-          return docs;
-        }
-      } catch (e) {
-        console.error("Failed to load docs from localStorage:", e);
-      }
-    }
-    return [];
-  };
-
-  const [form, setForm] = useState(getInitialForm());
-  const [gallery, setGallery] = useState(getInitialGallery());
-  const [docs, setDocs] = useState(getInitialDocs());
+  const initialDraft = loadDraft();
+  const [form, setForm] = useState(initialDraft?.form ?? defaultForm);
+  const [gallery, setGallery] = useState(initialDraft?.gallery ?? []);
+  const [docs, setDocs] = useState(initialDraft?.docs ?? []);
   const [uploading, setUploading] = useState(false);
-  const [draftRestored, setDraftRestored] = useState(() => {
-    if (mode === "new") {
-      try {
-        const saved = localStorage.getItem("property-form-draft");
-        return !!saved;
-      } catch {
-        return false;
-      }
-    }
-    return false;
-  });
+  const [draftRestored, setDraftRestored] = useState(!!initialDraft);
 
-  // Persist form to localStorage on change
+  const saveDraft = () => {
+    if (mode !== "new" || typeof window === "undefined") return;
+    const storageKey = "property-form-draft";
+    localStorage.setItem(storageKey, JSON.stringify({ form, gallery, docs }));
+  };
+
   useEffect(() => {
-    if (mode === "new") {
-      const storageKey = "property-form-draft";
-      localStorage.setItem(storageKey, JSON.stringify({ form, gallery, docs }));
-    }
+    if (mode !== "new" || typeof window === "undefined") return;
+    saveDraft();
+  }, [form, gallery, docs, mode]);
+
+  useEffect(() => {
+    if (mode !== "new" || typeof window === "undefined") return;
+
+    const handleVisibilityChange = () => {
+      if (document.visibilityState === "hidden") saveDraft();
+    };
+
+    const handleBeforeUnload = () => {
+      saveDraft();
+    };
+
+    document.addEventListener("visibilitychange", handleVisibilityChange);
+    window.addEventListener("beforeunload", handleBeforeUnload);
+
+    return () => {
+      document.removeEventListener("visibilitychange", handleVisibilityChange);
+      window.removeEventListener("beforeunload", handleBeforeUnload);
+    };
   }, [form, gallery, docs, mode]);
 
   const { data: existing } = useQuery({
