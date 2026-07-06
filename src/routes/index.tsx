@@ -72,7 +72,7 @@ const FAQS = [
 export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
-      { title: "NA Plots for Sale near AURIC & Bidkin DMIC | The Meadows" },
+      { title: "NA Plots & Land for Sale near AURIC & Bidkin | The Meadows" },
       {
         name: "description",
         content:
@@ -83,7 +83,7 @@ export const Route = createFileRoute("/")({
         content:
           "Bidkin plots, AURIC plots, DMIC plots, Aurangabad open plots, Sompuri land, NA plots Aurangabad, Bidkin DMIC investment, plots for sale AURIC",
       },
-      { property: "og:title", content: "NA Plots for Sale near AURIC & Bidkin DMIC | The Meadows" },
+      { property: "og:title", content: "NA Plots & Land for Sale near AURIC & Bidkin | The Meadows" },
       {
         property: "og:description",
         content: "Explore verified NA plots near Bidkin DMIC & agricultural land near AURIC Aurangabad.",
