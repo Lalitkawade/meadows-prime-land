@@ -1,6 +1,0 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="The Meadows leaf icon">
-  <rect width="64" height="64" rx="14" fill="#1c3a2d"/>
-  <path d="M20 44c8-8 16-16 24-24 0 0-8 2-14 8-6 6-10 16-10 16Z" fill="#d4af37"/>
-  <path d="M20 44c6-2 12-5 18-10 4-4 8-10 10-16" fill="none" stroke="#f3d27a" stroke-width="3" stroke-linecap="round"/>
-  <path d="M24 44c8-4 14-8 20-16" fill="none" stroke="#f3d27a" stroke-width="3" stroke-linecap="round"/>
-</svg>
