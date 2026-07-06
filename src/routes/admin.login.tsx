@@ -36,9 +36,11 @@ function AdminLogin() {
     e.preventDefault();
     if (!email.trim()) return toast.error("Enter your email address");
 
+    const redirectTo = import.meta.env.VITE_RESET_PASSWORD_URL || `${window.location.origin}/admin/login`;
+
     setBusy(true);
     const { error } = await supabase.auth.resetPasswordForEmail(email.trim(), {
-      redirectTo: `${window.location.origin}/admin/login`,
+      redirectTo,
     });
     setBusy(false);
 
