@@ -30,7 +30,13 @@ export function PropertyForm({ mode, id }: { mode: "new" | "edit"; id?: string }
   const saveDraft = () => {
     if (mode !== "new" || typeof window === "undefined") return;
     const storageKey = "property-form-draft";
-    localStorage.setItem(storageKey, JSON.stringify({ form, gallery, docs }));
+    try {
+      const payload = { form, gallery, docs };
+      console.debug("[draft] saving draft", payload);
+      localStorage.setItem(storageKey, JSON.stringify(payload));
+    } catch (e) {
+      console.error("[draft] failed to save draft:", e);
+    }
   };
 
   useEffect(() => {
@@ -38,8 +44,10 @@ export function PropertyForm({ mode, id }: { mode: "new" | "edit"; id?: string }
 
     try {
       const saved = localStorage.getItem("property-form-draft");
+      console.debug("[draft] raw saved payload:", saved);
       if (saved) {
         const parsed = JSON.parse(saved);
+        console.debug("[draft] parsed payload:", parsed);
         if (parsed) {
           setForm(parsed.form ?? defaultForm);
           setGallery(parsed.gallery ?? []);
@@ -48,7 +56,7 @@ export function PropertyForm({ mode, id }: { mode: "new" | "edit"; id?: string }
         }
       }
     } catch (e) {
-      console.error("Failed to restore draft from localStorage:", e);
+      console.error("[draft] Failed to restore draft from localStorage:", e);
     } finally {
       setIsReady(true);
     }
