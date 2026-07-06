@@ -10,11 +10,12 @@ import { site, waLink, telLink } from "@/lib/site";
 export const Route = createFileRoute("/contact")({
   head: () => ({
     meta: [
-      { title: "Contact — The Meadows Real Estate" },
-      { name: "description", content: "Get in touch with The Meadows Real Estate. Call, WhatsApp or send us a message about land investments." },
-      { property: "og:title", content: "Contact The Meadows Real Estate" },
-      { property: "og:description", content: "Reach our team for Plot/Land inquiries, site visits and investment advice." },
+      { title: "Contact Us | Buy Plots & Agricultural Land in Bidkin DMIC" },
+      { name: "description", content: "Get in touch with The Meadows. Plan a site visit for NA plots in Bidkin and agricultural land near AURIC DMIC. Call, WhatsApp, or send a message." },
+      { property: "og:title", content: "Contact Us | Buy Plots & Agricultural Land in Bidkin DMIC" },
+      { property: "og:description", content: "Get in touch with The Meadows. Plan a site visit for NA plots in Bidkin and agricultural land near AURIC DMIC. Call, WhatsApp, or send a message." },
     ],
+    links: [{ rel: "canonical", href: "https://themeadowsrealestate.in/contact" }],
   }),
   component: ContactPage,
 });
@@ -45,7 +46,7 @@ function ContactPage() {
         <div className="container mx-auto max-w-7xl px-4 sm:px-6">
           <span className="text-xs uppercase tracking-[0.18em] text-gold font-medium">Contact</span>
           <h1 className="font-display text-5xl sm:text-6xl mt-2">Let's talk land.</h1>
-          <p className="mt-4 text-primary-foreground/75 max-w-xl">Have a question about a Plot/Land or want to schedule a site visit? We'd love to hear from you.</p>
+          <p className="mt-4 text-primary-foreground/75 max-w-xl">Have a question about a plot & land parcel or want to schedule a site visit? We'd love to hear from you.</p>
         </div>
       </section>
 

@@ -40,24 +40,24 @@ const HERO_SLIDES = [
 
 const FAQS = [
   {
-    q: "Where exactly are The Meadows Plot/Lands located in Aurangabad?",
-    a: "Our Plot/Lands are located near Bidkin, AURIC (Aurangabad Industrial City) and the DMIC corridor in Chhatrapati Sambhajinagar (Aurangabad), Maharashtra — within close reach of Toyota, Ather, JSW, Piramal Group, Godawari Energy and the Shendra–Bidkin Industrial Area, covering villages like Tondoli, Jainpur, Sompuri, Aliyabad, Shekta, Gidhada, Kawadgaon and Lohgaon.",
+    q: "Where exactly are The Meadows Plots & Land located in Aurangabad?",
+    a: "Our Plots & Land are located near Bidkin, AURIC (Aurangabad Industrial City) and the DMIC corridor in Chhatrapati Sambhajinagar (Aurangabad), Maharashtra — within close reach of Toyota, Ather, JSW, Piramal Group, Godawari Energy and the Shendra–Bidkin Industrial Area, covering villages like Tondoli, Jainpur, Sompuri, Aliyabad, Shekta, Gidhada, Kawadgaon and Lohgaon.",
   },
   {
-    q: "Are these NA (Non-Agricultural) Plot/Lands with clear titles?",
+    q: "Are these NA (Non-Agricultural) Plots & Land with clear titles?",
     a: "Yes. Every plot we list is title-verified, legally cleared and ready for registration. We provide 7/12 extracts, mutation entries, NA orders (where applicable) and complete documentation so you can buy with full transparency.",
   },
   {
-    q: "Why invest in Plot/Lands near Bidkin DMIC and AURIC?",
+    q: "Why invest in Plots & Land near Bidkin DMIC and AURIC?",
     a: "Bidkin AURIC is India's first greenfield smart industrial city under the Delhi–Mumbai Industrial Corridor (DMIC). With anchor investments from Toyota Kirloskar, Ather Energy, JSW, Piramal and others, land in this corridor has historically appreciated 2–4× over 5 years, making it one of Maharashtra's strongest land-investment markets.",
   },
   {
     q: "What is the minimum budget to buy a plot near Bidkin / AURIC?",
-    a: "Entry-level residential Plot/Lands start up-to ₹10 Lakh, while commercial/industrial Plot/Lands. range starts from ₹50 Lakh to ₹1 Crore+. Use our on-site EMI & price calculator to compare price per Guntha, Acre, Square Foot and Square Meter.",
+    a: "Entry-level residential Plots & Land start up-to ₹10 Lakh, while commercial/industrial Plots & Land range starts from ₹50 Lakh to ₹1 Crore+. Use our on-site EMI & price calculator to compare price per Guntha, Acre, Square Foot and Square Meter.",
   },
   {
-    q: "Do you offer residential, commercial, agricultural and industrial Plot/Lands?",
-    a: "Yes. The Meadows Real Estate deals in all four categories — residential NA Plot/Lands, commercial frontage Plot/Lands, agricultural land and industrial parcels suited for warehousing, MSME units and DMIC ancillary businesses.",
+    q: "Do you offer residential, commercial, agricultural and industrial Plots & Land?",
+    a: "Yes. The Meadows Real Estate deals in all four categories — residential NA Plots & Land, commercial frontage Plots & Land, agricultural land and industrial parcels suited for warehousing, MSME units and DMIC ancillary businesses.",
   },
   {
     q: "How do I schedule a site visit or talk to The Meadows team?",
@@ -72,26 +72,26 @@ const FAQS = [
 export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
-      { title: "The Meadows Real Estate — Open Plot/Lands in Bidkin, AURIC & DMIC Corridor, Aurangabad" },
+      { title: "NA Plots for Sale near AURIC & Bidkin DMIC | The Meadows" },
       {
         name: "description",
         content:
-          "NA / N.A. open Plot/Lands for sale near Bidkin, AURIC Aurangabad Industrial City and the DMIC corridor in Sompuri, Aurangabad. Title-clear residential, commercial and investment land.",
+          "Explore verified NA plots near Bidkin DMIC & agricultural land near AURIC Aurangabad. Premium plots for sale with clear titles and high appreciation.",
       },
       {
         name: "keywords",
         content:
-          "Bidkin Plot/Lands, AURIC Plot/Lands, DMIC Plot/Lands, Aurangabad open Plot/Lands, Sompuri land, NA plots Aurangabad, Bidkin DMIC investment, Aurangabad Industrial City land, residential Plot/Lands Bidkin, commercial Plot/Lands AURIC",
+          "Bidkin plots, AURIC plots, DMIC plots, Aurangabad open plots, Sompuri land, NA plots Aurangabad, Bidkin DMIC investment, plots for sale AURIC",
       },
-      { property: "og:title", content: "The Meadows Real Estate — Bidkin · AURIC · DMIC Plots" },
+      { property: "og:title", content: "NA Plots for Sale near AURIC & Bidkin DMIC | The Meadows" },
       {
         property: "og:description",
-        content: "Verified open Plot/Lands near Bidkin AURIC and the DMIC corridor in Aurangabad, Maharashtra.",
+        content: "Explore verified NA plots near Bidkin DMIC & agricultural land near AURIC Aurangabad.",
       },
       { property: "og:image", content: heroDmicInterchange },
-      { property: "og:url", content: "/" },
+      { property: "og:url", content: "https://themeadowsrealestate.in/" },
     ],
-    links: [{ rel: "canonical", href: "/" }],
+    links: [{ rel: "canonical", href: "https://themeadowsrealestate.in/" }],
     scripts: [
       {
         type: "application/ld+json",
@@ -105,6 +105,34 @@ export const Route = createFileRoute("/")({
           })),
         }),
       },
+      {
+        type: "application/ld+json",
+        children: JSON.stringify({
+          "@context": "https://schema.org",
+          "@type": "LocalBusiness",
+          "name": "The Meadows Real Estate",
+          "image": "https://themeadowsrealestate.in/favicon.svg",
+          "telephone": "+91 88885 44242",
+          "email": "info@themeadowsrealestate.in",
+          "address": {
+            "@type": "PostalAddress",
+            "streetAddress": "Sompuri",
+            "addressLocality": "Sompuri",
+            "addressRegion": "Maharashtra",
+            "postalCode": "431105",
+            "addressCountry": "IN"
+          },
+          "url": "https://themeadowsrealestate.in",
+          "serviceArea": [
+            { "@type": "Place", "name": "Bidkin" },
+            { "@type": "Place", "name": "AURIC" },
+            { "@type": "Place", "name": "Sompuri" },
+            { "@type": "Place", "name": "Tondoli" },
+            { "@type": "Place", "name": "Shendra" },
+            { "@type": "Place", "name": "Paithan Road" }
+          ]
+        })
+      }
     ],
   }),
   component: HomePage,
@@ -171,7 +199,7 @@ function HomePage() {
                 <span className="block text-primary italic font-normal text-3xl sm:text-5xl lg:text-6xl mb-3">
                   Divine Deeds
                 </span>
-                Open Plot/Lands Near <span className="text-primary italic font-normal">Bidkin & AURIC</span>, Aurangabad
+                Open Plots & Land Near <span className="text-primary italic font-normal">Bidkin & AURIC</span>, Aurangabad
               </h1>
               <p className="mt-6 text-base sm:text-lg text-foreground/75 leading-relaxed">
                 Strategically located near Toyota, Ather, JSW, Piramal Group, DMIC Bidkin and Shendra Industrial Area.
@@ -182,7 +210,7 @@ function HomePage() {
                   to="/properties"
                   className="inline-flex items-center gap-2 bg-primary text-primary-foreground hover:bg-gold hover:text-gold-foreground px-8 py-3.5 rounded-sm text-xs uppercase tracking-[0.2em] font-semibold transition-all"
                 >
-                  Explore Plot/Lands <ArrowRight className="w-3.5 h-3.5" />
+                  Explore Plots & Land <ArrowRight className="w-3.5 h-3.5" />
                 </Link>
                 <Link
                   to="/contact"
@@ -248,10 +276,8 @@ function HomePage() {
               className="px-3 py-3 rounded-sm border border-input bg-background text-sm"
             >
               <option value="">Property Type</option>
-              <option value="residential">Residential</option>
-              <option value="commercial">Commercial</option>
-              <option value="agricultural">Agricultural</option>
-              <option value="industrial">Industrial</option>
+              <option value="NA Plot">NA Plot</option>
+              <option value="Agricultural Land">Agricultural Land</option>
             </select>
             <input
               value={q.location}
@@ -305,10 +331,10 @@ function HomePage() {
           <div className="text-center py-20 border border-dashed border-border rounded-2xl bg-card">
             <Building2 className="w-12 h-12 mx-auto text-gold mb-4" />
             <p className="text-muted-foreground">
-              Featured Plot/Lands will appear here. Add some from the admin panel.
+              Featured properties will appear here. Add some from the admin panel.
             </p>
             <Link to="/properties" className="mt-4 inline-block text-primary font-medium">
-              Browse all Plot/Lands →
+              Browse all Plots & Land →
             </Link>
           </div>
         )}
@@ -329,7 +355,7 @@ function HomePage() {
             DMIC Corridor Specialists
           </span>
           <h2 className="font-display text-2xl sm:text-4xl mt-3 mb-5 font-medium">
-            Sell or Purchase Plot/Lands Near the DMIC Front Gate
+            Sell or Purchase Plots & Land Near the DMIC Front Gate
           </h2>
           <p className="text-primary-foreground/85 leading-relaxed">
             Looking to sell or purchase properties near the front gate of DMIC, Technocraft, Toyota, JSW, Ather, Piramal
@@ -368,9 +394,9 @@ function HomePage() {
           </div>
           <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-4">
             {[
-              { i: ShieldCheck, t: "Verified Properties", d: "Every Plot/Land is title-verified and legally cleared." },
+              { i: ShieldCheck, t: "Verified Properties", d: "Every plot & land parcel is title-verified and legally cleared." },
               { i: FileText, t: "Clear Documentation", d: "Transparent paperwork, zero hidden charges." },
-              { i: MapPin, t: "Prime Locations", d: "Strategic Plot/Lands in high-appreciation zones." },
+              { i: MapPin, t: "Prime Locations", d: "Strategic plots & land in high-appreciation zones." },
               { i: Star, t: "Trusted Service", d: "1000+ happy investors and counting." },
             ].map(({ i: Icon, t, d }) => (
               <div
@@ -405,7 +431,7 @@ function HomePage() {
                 {
                   i: TrendingUp,
                   t: "High Growth Areas",
-                  d: "Plot/Lands in corridors with proven appreciation trends.",
+                  d: "Plots & land in corridors with proven appreciation trends.",
                 },
                 { i: Lock, t: "Secure Investment", d: "Title-clear, RERA-aware, and fully transparent." },
                 {
@@ -490,7 +516,7 @@ function HomePage() {
               Frequently Asked Questions
             </span>
             <h2 className="font-display text-3xl sm:text-5xl text-foreground mt-3 font-medium">
-              Buying Plot/Lands Near Bidkin DMIC & AURIC
+              Buying Plots & Land Near Bidkin DMIC & AURIC
             </h2>
             <div className="mx-auto mt-4 w-16 h-px bg-gold" />
             <p className="mt-4 text-sm text-muted-foreground">

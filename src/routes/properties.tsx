@@ -19,11 +19,12 @@ export const Route = createFileRoute("/properties")({
   validateSearch: (search) => searchSchema.parse(search),
   head: () => ({
     meta: [
-      { title: "Available Plot/Lands — The Meadows Real Estate" },
-      { name: "description", content: "Browse all available open Plot/Lands, residential and commercial land. Filter by location, price and size." },
-      { property: "og:title", content: "Available Plot/Lands — The Meadows Real Estate" },
-      { property: "og:description", content: "Verified open Plot/Lands in prime growth corridors." },
+      { title: "NA Plots & Agricultural Land for Sale in Bidkin DMIC" },
+      { name: "description", content: "Browse verified agricultural land & NA plots for sale near Bidkin DMIC and AURIC. Filter by price, area, and location. Buy clear-title investment land." },
+      { property: "og:title", content: "NA Plots & Agricultural Land for Sale in Bidkin DMIC" },
+      { property: "og:description", content: "Browse verified agricultural land & NA plots for sale near Bidkin DMIC and AURIC. Filter by price, area, and location. Buy clear-title investment land." },
     ],
+    links: [{ rel: "canonical", href: "https://themeadowsrealestate.in/properties" }],
   }),
   component: PropertiesPage,
 });
@@ -74,8 +75,8 @@ function PropertiesPage() {
       <section className="bg-primary text-primary-foreground pt-20 pb-12">
         <div className="container mx-auto max-w-7xl px-4 sm:px-6">
           <span className="text-xs uppercase tracking-[0.18em] text-gold font-medium">Listings</span>
-          <h1 className="font-display text-5xl sm:text-6xl mt-2">Available Plot/Lands</h1>
-          <p className="mt-4 text-primary-foreground/75 max-w-xl">Explore our curated collection of verified open Plot/Lands and land investments.</p>
+          <h1 className="font-display text-5xl sm:text-6xl mt-2">Available Plots & Land</h1>
+          <p className="mt-4 text-primary-foreground/75 max-w-xl">Explore our curated collection of verified open plots & land investments.</p>
         </div>
       </section>
 
@@ -86,7 +87,7 @@ function PropertiesPage() {
             <input
               value={q}
               onChange={(e) => setQ(e.target.value)}
-              placeholder="Search by Plot/Land name or location"
+              placeholder="Search by plot & land name or location"
               className="w-full pl-9 pr-3 py-2.5 rounded-md border border-input bg-background text-sm"
             />
           </div>
@@ -96,10 +97,8 @@ function PropertiesPage() {
           </select>
           <select value={type} onChange={(e) => setType(e.target.value)} className="px-3 py-2.5 rounded-md border border-input bg-background text-sm">
             <option value="all">All Types</option>
-            <option value="residential">Residential</option>
-            <option value="commercial">Commercial</option>
-            <option value="agricultural">Agricultural</option>
-            <option value="industrial">Industrial</option>
+            <option value="NA Plot">NA Plot</option>
+            <option value="Agricultural Land">Agricultural Land</option>
           </select>
           <select value={price} onChange={(e) => setPrice(e.target.value)} className="px-3 py-2.5 rounded-md border border-input bg-background text-sm">
             <option value="all">Any Price</option>
@@ -112,10 +111,10 @@ function PropertiesPage() {
       </section>
 
       <section className="container mx-auto max-w-7xl px-4 sm:px-6 py-16">
-        <p className="text-sm text-muted-foreground mb-6">{filtered.length} Plot/Land{filtered.length === 1 ? "" : "s"} found</p>
+        <p className="text-sm text-muted-foreground mb-6">{filtered.length} {filtered.length === 1 ? "Plot & Land" : "Plots & Land"} found</p>
         {filtered.length === 0 ? (
           <div className="text-center py-20 border border-dashed border-border rounded-2xl">
-            <p className="text-muted-foreground">No Plot/Lands match your filters. Try adjusting your search.</p>
+            <p className="text-muted-foreground">No plots & land match your filters. Try adjusting your search.</p>
           </div>
         ) : (
           <div className="grid gap-6 sm:gap-8 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">

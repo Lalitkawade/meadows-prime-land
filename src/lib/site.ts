@@ -1,7 +1,7 @@
 export const site = {
   name: "The Meadows Real Estate",
   short: "The Meadows",
-  tagline: "Divine Deeds — Premium Open Plot/Lands & Investments",
+  tagline: "Divine Deeds — Premium Open Plots & Land Investments",
   domain: "themeadowsrealestate.in",
   phone: "+91 88885 44242",
   phoneRaw: "+918888544242",

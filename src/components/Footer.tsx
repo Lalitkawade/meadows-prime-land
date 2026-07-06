@@ -33,7 +33,7 @@ export function Footer() {
             </div>
             <h4 className="text-xs uppercase tracking-[0.2em] text-gold mb-3 font-semibold">About Us</h4>
             <p className="text-sm text-primary-foreground/65 leading-relaxed">
-              The Meadows Real Estate offers premium, title-clear open Plot/Lands and verified land investments in
+              The Meadows Real Estate offers premium, title-clear open plots & land and verified land investments in
               high-growth corridors. Trusted by 1000+ investors for transparent, secure transactions.
             </p>
           </div>
@@ -108,12 +108,12 @@ export function Footer() {
             <ul className="space-y-2.5 text-sm text-primary-foreground/75">
               <li>
                 <Link to="/properties" className="hover:text-gold">
-                  Residential Plot/Lands
+                  Residential Plots & Land
                 </Link>
               </li>
               <li>
                 <Link to="/properties" className="hover:text-gold">
-                  Commercial Plot/Lands
+                  Commercial Plots & Land
                 </Link>
               </li>
               <li>
@@ -123,7 +123,7 @@ export function Footer() {
               </li>
               <li>
                 <Link to="/properties" className="hover:text-gold">
-                  Featured Plot/Lands
+                  Featured Plots & Land
                 </Link>
               </li>
               <li>

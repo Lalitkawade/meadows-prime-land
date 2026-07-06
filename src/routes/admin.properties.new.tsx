@@ -15,7 +15,7 @@ type Props = { mode: "new" } | { mode: "edit"; id: string };
 export function PropertyForm({ mode, id }: { mode: "new" | "edit"; id?: string }) {
   const navigate = useNavigate();
   const defaultForm = {
-    title: "", location: "", price: "", area: "", property_type: "residential",
+    title: "", location: "", price: "", area: "", property_type: "NA Plot",
     description: "", status: "available", map_link: "", map_embed: "", featured: false,
     amenities: "", nearby_landmarks: "", cover_image: "", video_url: "",
   };
@@ -236,7 +236,7 @@ export function PropertyForm({ mode, id }: { mode: "new" | "edit"; id?: string }
                   localStorage.removeItem("property-form-draft");
                   setDraftRestored(false);
                   setForm({
-                    title: "", location: "", price: "", area: "", property_type: "residential",
+                    title: "", location: "", price: "", area: "", property_type: "NA Plot",
                     description: "", status: "available", map_link: "", map_embed: "", featured: false,
                     amenities: "", nearby_landmarks: "", cover_image: "", video_url: "",
                   });
@@ -264,7 +264,7 @@ export function PropertyForm({ mode, id }: { mode: "new" | "edit"; id?: string }
           <Field label="Location *"><input required value={form.location} onChange={(e) => setForm({ ...form, location: e.target.value })} className="w-full px-3 py-2.5 rounded-md border border-input bg-background" /></Field>
           <Field label="Deal Final Offer per acer ₹ per acer (Negotiable) *"><input required type="number" value={form.price} onChange={(e) => setForm({ ...form, price: e.target.value })} className="w-full px-3 py-2.5 rounded-md border border-input bg-background" /></Field>
           <Field label="Area"><input placeholder="e.g. 200 sq yd" value={form.area} onChange={(e) => setForm({ ...form, area: e.target.value })} className="w-full px-3 py-2.5 rounded-md border border-input bg-background" /></Field>
-          <Field label="Type"><select value={form.property_type} onChange={(e) => setForm({ ...form, property_type: e.target.value })} className="w-full px-3 py-2.5 rounded-md border border-input bg-background"><option value="residential">Residential</option><option value="commercial">Commercial</option><option value="agricultural">Agricultural</option><option value="industrial">Industrial</option></select></Field>
+          <Field label="Type"><select value={form.property_type} onChange={(e) => setForm({ ...form, property_type: e.target.value })} className="w-full px-3 py-2.5 rounded-md border border-input bg-background"><option value="NA Plot">NA Plot</option><option value="Agricultural Land">Agricultural Land</option></select></Field>
           <Field label="Status"><select value={form.status} onChange={(e) => setForm({ ...form, status: e.target.value })} className="w-full px-3 py-2.5 rounded-md border border-input bg-background"><option value="available">Available</option><option value="reserved">Reserved</option><option value="sold">Sold</option></select></Field>
         </div>
 

@@ -23,7 +23,7 @@ export function PropertyCard({ p }: { p: PropertyCardData }) {
         {p.cover_image ? (
           <img
             src={p.cover_image}
-            alt={p.title}
+            alt={`${p.property_type || "Plot"} for sale in ${p.location} near Bidkin DMIC`}
             loading="lazy"
             className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
           />
@@ -38,6 +38,12 @@ export function PropertyCard({ p }: { p: PropertyCardData }) {
         {p.featured && (
           <span className="absolute top-3 left-3 bg-primary text-primary-foreground text-[10px] uppercase tracking-[0.18em] px-3 py-1.5 font-semibold">
             Featured
+          </span>
+        )}
+
+        {p.property_type && (
+          <span className="absolute top-3 right-3 bg-primary text-primary-foreground text-[10px] uppercase tracking-[0.18em] px-3 py-1.5 font-semibold">
+            {p.property_type}
           </span>
         )}
 

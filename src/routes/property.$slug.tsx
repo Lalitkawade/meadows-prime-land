@@ -9,12 +9,20 @@ import { formatPrice } from "@/lib/format";
 import { site, waLink, telLink } from "@/lib/site";
 
 export const Route = createFileRoute("/property/$slug")({
-  head: ({ params }) => ({
-    meta: [
-      { title: `${params.slug.replace(/-/g, " ")} — The Meadows Real Estate` },
-      { name: "description", content: `View details, gallery, and documents for ${params.slug.replace(/-/g, " ")}. Premium open plot from The Meadows Real Estate.` },
-    ],
-  }),
+  head: ({ params }) => {
+    const displayTitle = params.slug.split("-").map(w => w.charAt(0).toUpperCase() + w.slice(1)).join(" ");
+    return {
+      meta: [
+        { title: `${displayTitle} | Plots & Land near Bidkin DMIC` },
+        { name: "description", content: `Price, photos, map and documents for ${displayTitle.toLowerCase()}. Verified NA plots and agricultural land near Bidkin DMIC & AURIC. Book site visit.` },
+        { property: "og:title", content: `${displayTitle} | Plots & Land near Bidkin DMIC` },
+        { property: "og:description", content: `Price, photos, map and documents for ${displayTitle.toLowerCase()}. Verified NA plots and agricultural land near Bidkin DMIC & AURIC.` },
+      ],
+      links: [
+        { rel: "canonical", href: `https://themeadowsrealestate.in/property/${params.slug}` }
+      ]
+    };
+  },
   component: PropertyDetail,
 });
 
@@ -49,6 +57,52 @@ function PropertyDetail() {
 
   return (
     <SiteLayout>
+      {prop && (
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{
+            __html: JSON.stringify({
+              "@context": "https://schema.org",
+              "@type": "RealEstateListing",
+              "name": prop.title,
+              "description": prop.description || `${prop.property_type || "Plot"} for sale in ${prop.location} near Bidkin DMIC`,
+              "url": `https://themeadowsrealestate.in/property/${prop.slug}`,
+              "image": prop.cover_image,
+              "address": {
+                "@type": "PostalAddress",
+                "addressLocality": prop.location,
+                "addressCountry": "IN"
+              },
+              "offers": {
+                "@type": "Offer",
+                "price": prop.price,
+                "priceCurrency": "INR"
+              },
+              "about": {
+                "@type": "Place",
+                "name": prop.title,
+                "address": {
+                  "@type": "PostalAddress",
+                  "addressLocality": prop.location,
+                  "addressCountry": "IN"
+                },
+                "additionalProperty": [
+                  {
+                    "@type": "PropertyValue",
+                    "name": "Area",
+                    "value": prop.area
+                  },
+                  {
+                    "@type": "PropertyValue",
+                    "name": "Type",
+                    "value": prop.property_type
+                  }
+                ]
+              }
+            })
+          }}
+        />
+      )}
       <div className="container mx-auto max-w-7xl px-4 sm:px-6 py-8">
         <Link to="/properties" className="inline-flex items-center gap-1 text-sm text-muted-foreground hover:text-primary mb-6">
           <ChevronLeft className="w-4 h-4" /> Back to listings
@@ -59,7 +113,7 @@ function PropertyDetail() {
           {/* Cover photo */}
           <div className="space-y-2 lg:space-y-3">
             <div className="aspect-[4/3] rounded-2xl overflow-hidden bg-muted shadow-luxury">
-              {mainImg ? <img src={mainImg} alt={prop.title} className="w-full h-full object-cover" /> : <div className="w-full h-full flex items-center justify-center text-muted-foreground">No image</div>}
+              {mainImg ? <img src={mainImg} alt={`${prop.property_type || "Plot"} for sale in ${prop.location} near Bidkin DMIC`} className="w-full h-full object-cover" /> : <div className="w-full h-full flex items-center justify-center text-muted-foreground">No image</div>}
             </div>
             {gallery.length > 1 && (
               <div className="grid grid-cols-5 sm:grid-cols-6 lg:grid-cols-8 gap-2">
@@ -71,7 +125,7 @@ function PropertyDetail() {
                       i === active ? "border-gold shadow-lg" : "border-transparent opacity-60 hover:opacity-100"
                     }`}
                   >
-                    <img src={g} alt={`Gallery ${i + 1}`} className="w-full h-full object-cover" />
+                    <img src={g} alt={`${prop.property_type || "Plot"} for sale in ${prop.location} near Bidkin DMIC - view ${i + 1}`} className="w-full h-full object-cover" />
                   </button>
                 ))}
               </div>
