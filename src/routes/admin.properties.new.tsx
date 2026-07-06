@@ -25,6 +25,8 @@ export function PropertyForm({ mode, id }: { mode: "new" | "edit"; id?: string }
   const [docs, setDocs] = useState<{ id?: string; document_name: string; document_url: string }[]>([]);
   const [uploading, setUploading] = useState(false);
   const [draftRestored, setDraftRestored] = useState(false);
+  const [lastSavedAt, setLastSavedAt] = useState<string | null>(null);
+  const [showDraft, setShowDraft] = useState(false);
   const [isReady, setIsReady] = useState(false);
 
   const saveDraft = () => {
@@ -34,6 +36,7 @@ export function PropertyForm({ mode, id }: { mode: "new" | "edit"; id?: string }
       const payload = { form, gallery, docs };
       console.debug("[draft] saving draft", payload);
       localStorage.setItem(storageKey, JSON.stringify(payload));
+      setLastSavedAt(new Date().toISOString());
     } catch (e) {
       console.error("[draft] failed to save draft:", e);
     }
@@ -219,25 +222,37 @@ export function PropertyForm({ mode, id }: { mode: "new" | "edit"; id?: string }
   return (
     <div className="max-w-4xl">
       {draftRestored && mode === "new" && (
-        <div className="mb-4 p-3 bg-blue-50 border border-blue-200 rounded-lg flex items-center justify-between">
-          <p className="text-sm text-blue-900">✓ Your draft has been restored. Continue where you left off!</p>
-          <button
-            type="button"
-            onClick={() => {
-              localStorage.removeItem("property-form-draft");
-              setDraftRestored(false);
-              setForm({
-                title: "", location: "", price: "", area: "", property_type: "residential",
-                description: "", status: "available", map_link: "", map_embed: "", featured: false,
-                amenities: "", nearby_landmarks: "", cover_image: "", video_url: "",
-              });
-              setGallery([]);
-              setDocs([]);
-            }}
-            className="text-xs text-blue-700 hover:text-blue-900 font-medium"
-          >
-            Start Fresh
-          </button>
+        <div className="mb-4 p-3 bg-blue-50 border border-blue-200 rounded-lg">
+          <div className="flex items-center justify-between">
+            <p className="text-sm text-blue-900">✓ Your draft has been restored. Continue where you left off!</p>
+            <div className="flex items-center gap-3">
+              {lastSavedAt && <span className="text-xs text-muted-foreground">Last saved: {new Date(lastSavedAt).toLocaleString()}</span>}
+              <button type="button" onClick={() => setShowDraft((s) => !s)} className="text-xs text-blue-700 hover:text-blue-900 font-medium">
+                {showDraft ? "Hide Draft" : "Show Draft"}
+              </button>
+              <button
+                type="button"
+                onClick={() => {
+                  localStorage.removeItem("property-form-draft");
+                  setDraftRestored(false);
+                  setForm({
+                    title: "", location: "", price: "", area: "", property_type: "residential",
+                    description: "", status: "available", map_link: "", map_embed: "", featured: false,
+                    amenities: "", nearby_landmarks: "", cover_image: "", video_url: "",
+                  });
+                  setGallery([]);
+                  setDocs([]);
+                  setLastSavedAt(null);
+                }}
+                className="text-xs text-blue-700 hover:text-blue-900 font-medium"
+              >
+                Start Fresh
+              </button>
+            </div>
+          </div>
+          {showDraft && (
+            <pre className="mt-3 max-h-48 overflow-auto text-xs bg-white p-2 rounded border border-border">{JSON.stringify({ form, gallery, docs }, null, 2)}</pre>
+          )}
         </div>
       )}
       <Link to="/admin/properties" className="inline-flex items-center gap-1 text-sm text-muted-foreground hover:text-primary mb-4"><ChevronLeft className="w-4 h-4" /> Back</Link>
