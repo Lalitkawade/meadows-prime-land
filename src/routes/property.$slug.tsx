@@ -62,10 +62,16 @@ function PropertyDetail() {
               {mainImg ? <img src={mainImg} alt={prop.title} className="w-full h-full object-cover" /> : <div className="w-full h-full flex items-center justify-center text-muted-foreground">No image</div>}
             </div>
             {gallery.length > 1 && (
-              <div className="grid grid-cols-4 sm:grid-cols-6 gap-2">
-                {gallery.slice(0, 8).map((g, i) => (
-                  <button key={i} onClick={() => setActive(i)} className={`aspect-square rounded-lg overflow-hidden border-2 transition-all ${i === active ? "border-gold" : "border-transparent opacity-70 hover:opacity-100"}`}>
-                    <img src={g} alt="" className="w-full h-full object-cover" />
+              <div className="grid grid-cols-5 sm:grid-cols-6 lg:grid-cols-8 gap-2">
+                {gallery.slice(0, 12).map((g, i) => (
+                  <button
+                    key={i}
+                    onClick={() => setActive(i)}
+                    className={`aspect-square rounded-lg overflow-hidden border-2 transition-all duration-300 hover:shadow-md ${
+                      i === active ? "border-gold shadow-lg" : "border-transparent opacity-60 hover:opacity-100"
+                    }`}
+                  >
+                    <img src={g} alt={`Gallery ${i + 1}`} className="w-full h-full object-cover" />
                   </button>
                 ))}
               </div>
@@ -85,10 +91,24 @@ function PropertyDetail() {
               </span>
             </div>
 
-            <div className="grid grid-cols-2 gap-3 my-6 p-4 bg-card rounded-2xl border border-border">
-              <div><div className="text-xs uppercase tracking-wider text-muted-foreground">Deal Final Offer</div><div className="font-display text-lg text-primary mt-1">{formatPrice(prop.price)} <span className="text-xs font-normal text-muted-foreground">per acer</span></div></div>
-              <div><div className="text-xs uppercase tracking-wider text-muted-foreground">Area</div><div className="font-display text-lg text-primary mt-1 flex items-center gap-1"><Maximize2 className="w-4 h-4 text-gold shrink-0" />{prop.area || "—"}</div></div>
-              <div className="col-span-2"><div className="text-xs uppercase tracking-wider text-muted-foreground">Type</div><div className="font-display text-lg text-primary mt-1 capitalize">{prop.property_type}</div></div>
+            <div className="grid grid-cols-3 gap-3 my-6 p-5 bg-card rounded-2xl border border-border hover:border-gold/30 transition-colors">
+              <div className="text-center">
+                <div className="text-xs uppercase tracking-wider text-muted-foreground font-medium">Deal Final Offer</div>
+                <div className="font-display text-lg text-gold mt-2">{formatPrice(prop.price)}</div>
+                <div className="text-xs text-muted-foreground mt-0.5">per acre</div>
+              </div>
+              <div className="border-l border-r border-border"></div>
+              <div className="text-center">
+                <div className="text-xs uppercase tracking-wider text-muted-foreground font-medium">Area</div>
+                <div className="font-display text-lg text-primary mt-2 flex items-center justify-center gap-1">
+                  <Maximize2 className="w-4 h-4 text-gold" />
+                  {prop.area || "—"}
+                </div>
+              </div>
+              <div className="col-span-3 border-t border-border pt-4">
+                <div className="text-xs uppercase tracking-wider text-muted-foreground font-medium mb-2">Type</div>
+                <div className="font-display text-base text-primary capitalize px-3 py-2 bg-primary/5 rounded-lg inline-block">{prop.property_type}</div>
+              </div>
             </div>
 
             {prop.description && (
@@ -149,10 +169,13 @@ function PropertyDetail() {
 
             {(prop.amenities?.length ?? 0) > 0 && (
               <section className="mb-10">
-                <h2 className="font-display text-2xl text-primary mb-4">Amenities & Features</h2>
-                <div className="grid sm:grid-cols-2 gap-2">
+                <h2 className="font-display text-2xl text-primary mb-6">Amenities & Features</h2>
+                <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
                   {(prop.amenities ?? []).map((a: string) => (
-                    <div key={a} className="flex items-center gap-2 text-sm"><Check className="w-4 h-4 text-gold" />{a}</div>
+                    <div key={a} className="bg-card border border-border rounded-lg p-4 hover:border-gold/50 transition-colors flex items-start gap-3">
+                      <Check className="w-5 h-5 text-gold shrink-0 mt-0.5" />
+                      <span className="text-sm text-foreground font-medium">{a}</span>
+                    </div>
                   ))}
                 </div>
               </section>
@@ -160,10 +183,13 @@ function PropertyDetail() {
 
             {(prop.nearby_landmarks?.length ?? 0) > 0 && (
               <section className="mb-10">
-                <h2 className="font-display text-2xl text-primary mb-4">Nearby Landmarks</h2>
-                <div className="grid sm:grid-cols-2 gap-2">
+                <h2 className="font-display text-2xl text-primary mb-6">Nearby Landmarks</h2>
+                <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
                   {(prop.nearby_landmarks ?? []).map((l: string) => (
-                    <div key={l} className="flex items-center gap-2 text-sm"><MapPin className="w-4 h-4 text-gold" />{l}</div>
+                    <div key={l} className="bg-card border border-border rounded-lg p-4 hover:border-gold/50 transition-colors flex items-start gap-3">
+                      <MapPin className="w-5 h-5 text-gold shrink-0 mt-0.5" />
+                      <span className="text-sm text-foreground font-medium">{l}</span>
+                    </div>
                   ))}
                 </div>
               </section>
@@ -184,12 +210,15 @@ function PropertyDetail() {
 
             {docs.length > 0 && (
               <section className="mb-10">
-                <h2 className="font-display text-2xl text-primary mb-4">Documents</h2>
-                <div className="grid gap-2">
+                <h2 className="font-display text-2xl text-primary mb-6">Documents</h2>
+                <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
                   {docs.map((d) => (
-                    <a key={d.id} href={d.document_url} target="_blank" rel="noopener" className="flex items-center justify-between bg-card border border-border hover:border-gold/40 rounded-lg p-4 transition-colors">
-                      <span className="flex items-center gap-3 text-sm font-medium"><FileDown className="w-4 h-4 text-gold" />{d.document_name}</span>
-                      <span className="text-xs text-muted-foreground">Download</span>
+                    <a key={d.id} href={d.document_url} target="_blank" rel="noopener" className="group bg-card border border-border rounded-lg p-5 hover:border-gold/50 hover:shadow-lg transition-all duration-300 flex flex-col items-center text-center">
+                      <div className="w-12 h-12 rounded-lg bg-gold/10 flex items-center justify-center mb-3 group-hover:bg-gold/20 transition-colors">
+                        <FileDown className="w-6 h-6 text-gold" />
+                      </div>
+                      <span className="text-sm font-medium text-foreground mb-2 line-clamp-2">{d.document_name}</span>
+                      <span className="text-xs text-gold font-semibold uppercase tracking-wider">Download</span>
                     </a>
                   ))}
                 </div>

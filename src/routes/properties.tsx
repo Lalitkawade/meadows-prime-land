@@ -118,7 +118,7 @@ function PropertiesPage() {
             <p className="text-muted-foreground">No Plot/Lands match your filters. Try adjusting your search.</p>
           </div>
         ) : (
-          <div className="grid gap-8 sm:grid-cols-2 lg:grid-cols-3">
+          <div className="grid gap-6 sm:gap-8 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
             {filtered.map((p) => <PropertyCard key={p.id} p={p as any} />)}
           </div>
         )}

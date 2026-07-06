@@ -58,18 +58,18 @@ export function PropertyCard({ p }: { p: PropertyCardData }) {
           <MapPin className="w-3.5 h-3.5 text-gold" /> {p.location}
         </p>
 
-        <div className="grid grid-cols-3 gap-3 text-[11px] py-3 border-t border-b border-border">
-          <div>
-            <div className="uppercase tracking-wider text-muted-foreground/70 mb-0.5">Area</div>
+        <div className="grid grid-cols-3 gap-0 text-[11px] py-4 border-t border-b border-border">
+          <div className="px-3 text-center border-r border-border">
+            <div className="uppercase tracking-wider text-muted-foreground/70 mb-1 font-medium">Area</div>
             <div className="font-semibold text-foreground">{p.area || "—"}</div>
           </div>
-          <div>
-            <div className="uppercase tracking-wider text-muted-foreground/70 mb-0.5">Status</div>
+          <div className="px-3 text-center border-r border-border">
+            <div className="uppercase tracking-wider text-muted-foreground/70 mb-1 font-medium">Status</div>
             <div className="font-semibold text-foreground capitalize">{p.status}</div>
           </div>
-          <div>
-            <div className="uppercase tracking-wider text-muted-foreground/70 mb-0.5">Type</div>
-            <div className="font-semibold text-foreground capitalize">{p.property_type ?? "Plot/Land"}</div>
+          <div className="px-3 text-center">
+            <div className="uppercase tracking-wider text-muted-foreground/70 mb-1 font-medium">Type</div>
+            <div className="font-semibold text-foreground capitalize">{p.property_type ?? "Plot"}</div>
           </div>
         </div>
 
