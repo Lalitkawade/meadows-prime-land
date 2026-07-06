@@ -1,6 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { useQuery } from "@tanstack/react-query";
-import { useMemo, useState } from "react";
+import { useMemo, useState, useEffect } from "react";
 import { Search } from "lucide-react";
 import { SiteLayout } from "@/components/SiteLayout";
 import { PropertyCard } from "@/components/PropertyCard";
@@ -13,6 +13,7 @@ const searchSchema = z.object({
   location: z.string().optional().catch("all"),
   type: z.string().optional().catch("all"),
   price: z.string().optional().catch("all"),
+  featured: z.string().optional().catch("all"),
 });
 
 export const Route = createFileRoute("/properties")({
@@ -31,10 +32,16 @@ export const Route = createFileRoute("/properties")({
 
 function PropertiesPage() {
   const search = Route.useSearch();
+  const navigate = Route.useNavigate();
   const [q, setQ] = useState(search.q || "");
-  const [location, setLocation] = useState(search.location || "all");
-  const [type, setType] = useState(search.type || "all");
-  const [price, setPrice] = useState(search.price || "all");
+
+  const location = search.location || "all";
+  const type = search.type || "all";
+  const price = search.price || "all";
+
+  useEffect(() => {
+    setQ(search.q || "");
+  }, [search.q]);
 
   const { data: properties = [] } = useQuery({
     queryKey: ["properties-all"],
@@ -62,6 +69,7 @@ function PropertiesPage() {
     if (q && !`${p.title} ${p.location}`.toLowerCase().includes(q.toLowerCase())) return false;
     if (location !== "all" && p.location !== location) return false;
     if (type !== "all" && p.property_type !== type) return false;
+    if (search.featured === "true" && !p.featured) return false;
     const price_n = Number(p.price);
     if (price === "u25" && price_n >= 2500000) return false;
     if (price === "25-50" && (price_n < 2500000 || price_n > 5000000)) return false;
@@ -86,23 +94,39 @@ function PropertiesPage() {
             <Search className="w-4 h-4 absolute left-3 top-1/2 -translate-y-1/2 text-muted-foreground" />
             <input
               value={q}
-              onChange={(e) => setQ(e.target.value)}
+              onChange={(e) => {
+                const val = e.target.value;
+                setQ(val);
+                navigate({ search: (old) => ({ ...old, q: val || undefined }) });
+              }}
               placeholder="Search by plot & land name or location"
               className="w-full pl-9 pr-3 py-2.5 rounded-md border border-input bg-background text-sm"
             />
           </div>
-          <select value={location} onChange={(e) => setLocation(e.target.value)} className="px-3 py-2.5 rounded-md border border-input bg-background text-sm">
+          <select
+            value={location}
+            onChange={(e) => navigate({ search: (old) => ({ ...old, location: e.target.value }) })}
+            className="px-3 py-2.5 rounded-md border border-input bg-background text-sm"
+          >
             <option value="all">All Locations</option>
             {locations.map((l) => <option key={l} value={l}>{l}</option>)}
           </select>
-          <select value={type} onChange={(e) => setType(e.target.value)} className="px-3 py-2.5 rounded-md border border-input bg-background text-sm">
+          <select
+            value={type}
+            onChange={(e) => navigate({ search: (old) => ({ ...old, type: e.target.value }) })}
+            className="px-3 py-2.5 rounded-md border border-input bg-background text-sm"
+          >
             <option value="all">All Types</option>
             <option value="NA Plot">NA Plot</option>
             <option value="Agricultural Land">Agricultural Land</option>
-            <option value="Commercial">Commercial</option>
-            <option value="Industrial">Industrial</option>
+            <option value="Commercial">Commercial Land</option>
+            <option value="Industrial">Industrial Land</option>
           </select>
-          <select value={price} onChange={(e) => setPrice(e.target.value)} className="px-3 py-2.5 rounded-md border border-input bg-background text-sm">
+          <select
+            value={price}
+            onChange={(e) => navigate({ search: (old) => ({ ...old, price: e.target.value }) })}
+            className="px-3 py-2.5 rounded-md border border-input bg-background text-sm"
+          >
             <option value="all">Any Price</option>
             <option value="u25">Under ₹25 L</option>
             <option value="25-50">₹25 – 50 L</option>

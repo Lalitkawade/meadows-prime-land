@@ -33,7 +33,7 @@ export function Footer() {
             </div>
             <h4 className="text-xs uppercase tracking-[0.2em] text-gold mb-3 font-semibold">About Us</h4>
             <p className="text-sm text-primary-foreground/65 leading-relaxed">
-              The Meadows Real Estate offers premium, title-clear open plots & land and verified land investments in
+              The Meadows Real Estate offers premium, title-clear open plots & Lands and verified Lands investments in
               high-growth corridors. Trusted by 1000+ investors for transparent, secure transactions.
             </p>
           </div>
@@ -107,23 +107,28 @@ export function Footer() {
             <h4 className="text-xs uppercase tracking-[0.2em] text-gold mb-4 font-semibold">Quick Categories</h4>
             <ul className="space-y-2.5 text-sm text-primary-foreground/75">
               <li>
-                <Link to="/properties" className="hover:text-gold">
-                  Residential Plots & Land
+                <Link to="/properties" search={{ type: "NA Plot" }} className="hover:text-gold">
+                  NA Plots
                 </Link>
               </li>
               <li>
-                <Link to="/properties" className="hover:text-gold">
-                  Commercial Plots & Land
+                <Link to="/properties" search={{ type: "Agricultural Land" }} className="hover:text-gold">
+                  Agricultural Lands
                 </Link>
               </li>
               <li>
-                <Link to="/properties" className="hover:text-gold">
-                  Agricultural Land
+                <Link to="/properties" search={{ type: "Commercial Land" }} className="hover:text-gold">
+                  Commercial Lands
                 </Link>
               </li>
               <li>
-                <Link to="/properties" className="hover:text-gold">
-                  Featured Plots & Land
+                <Link to="/properties" search={{ type: "Industrial Land" }} className="hover:text-gold">
+                  Industrial Lands
+                </Link>
+              </li>
+              <li>
+                <Link to="/properties" search={{ featured: "true" }} className="hover:text-gold">
+                  Featured Plots & Lands
                 </Link>
               </li>
               <li>
