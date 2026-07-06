@@ -113,7 +113,7 @@ export const Route = createFileRoute("/")({
           "name": "The Meadows Real Estate",
           "image": "https://themeadowsrealestate.in/favicon.svg",
           "telephone": "+91 88885 44242",
-          "email": "info@themeadowsrealestate.in",
+          "email": "themeadowsrealestate01@gmail.com",
           "address": {
             "@type": "PostalAddress",
             "streetAddress": "Sompuri",

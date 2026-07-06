@@ -6,7 +6,7 @@ export const site = {
   phone: "+91 88885 44242",
   phoneRaw: "+918888544242",
   whatsapp: "918888544242",
-  email: "info@themeadowsrealestate.in",
+  email: "themeadowsrealestate01@gmail.com",
   address: "Sompuri, Maharashtra 431105, India",
   mapLink: "https://maps.app.goo.gl/jZSWzaygc4hWUfKq7",
   mapEmbed: "https://www.google.com/maps?q=19.6620991,75.2998414&output=embed",
