@@ -14,15 +14,72 @@ type Props = { mode: "new" } | { mode: "edit"; id: string };
 
 export function PropertyForm({ mode, id }: { mode: "new" | "edit"; id?: string }) {
   const navigate = useNavigate();
-  const [form, setForm] = useState({
-    title: "", location: "", price: "", area: "", property_type: "residential",
-    description: "", status: "available", map_link: "", map_embed: "", featured: false,
-    amenities: "", nearby_landmarks: "", cover_image: "", video_url: "",
-  });
-  const [gallery, setGallery] = useState<{ id?: string; image_url: string }[]>([]);
-  const [docs, setDocs] = useState<{ id?: string; document_name: string; document_url: string }[]>([]);
+  
+  // Initialize state from localStorage if in new mode
+  const getInitialForm = () => {
+    if (mode === "new") {
+      try {
+        const saved = localStorage.getItem("property-form-draft");
+        if (saved) {
+          const { form } = JSON.parse(saved);
+          return form;
+        }
+      } catch (e) {
+        console.error("Failed to load form from localStorage:", e);
+      }
+    }
+    return {
+      title: "", location: "", price: "", area: "", property_type: "residential",
+      description: "", status: "available", map_link: "", map_embed: "", featured: false,
+      amenities: "", nearby_landmarks: "", cover_image: "", video_url: "",
+    };
+  };
+
+  const getInitialGallery = () => {
+    if (mode === "new") {
+      try {
+        const saved = localStorage.getItem("property-form-draft");
+        if (saved) {
+          const { gallery } = JSON.parse(saved);
+          return gallery;
+        }
+      } catch (e) {
+        console.error("Failed to load gallery from localStorage:", e);
+      }
+    }
+    return [];
+  };
+
+  const getInitialDocs = () => {
+    if (mode === "new") {
+      try {
+        const saved = localStorage.getItem("property-form-draft");
+        if (saved) {
+          const { docs } = JSON.parse(saved);
+          return docs;
+        }
+      } catch (e) {
+        console.error("Failed to load docs from localStorage:", e);
+      }
+    }
+    return [];
+  };
+
+  const [form, setForm] = useState(getInitialForm());
+  const [gallery, setGallery] = useState(getInitialGallery());
+  const [docs, setDocs] = useState(getInitialDocs());
   const [uploading, setUploading] = useState(false);
-  const [draftRestored, setDraftRestored] = useState(false);
+  const [draftRestored, setDraftRestored] = useState(() => {
+    if (mode === "new") {
+      try {
+        const saved = localStorage.getItem("property-form-draft");
+        return !!saved;
+      } catch {
+        return false;
+      }
+    }
+    return false;
+  });
 
   // Persist form to localStorage on change
   useEffect(() => {
@@ -31,25 +88,6 @@ export function PropertyForm({ mode, id }: { mode: "new" | "edit"; id?: string }
       localStorage.setItem(storageKey, JSON.stringify({ form, gallery, docs }));
     }
   }, [form, gallery, docs, mode]);
-
-  // Load from localStorage on mount
-  useEffect(() => {
-    if (mode === "new") {
-      const storageKey = "property-form-draft";
-      const saved = localStorage.getItem(storageKey);
-      if (saved) {
-        try {
-          const { form: savedForm, gallery: savedGallery, docs: savedDocs } = JSON.parse(saved);
-          setForm(savedForm);
-          setGallery(savedGallery);
-          setDocs(savedDocs);
-          setDraftRestored(true);
-        } catch (e) {
-          console.error("Failed to restore form:", e);
-        }
-      }
-    }
-  }, [mode]);
 
   const { data: existing } = useQuery({
     queryKey: ["property-edit", id],
