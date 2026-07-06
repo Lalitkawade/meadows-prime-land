@@ -278,6 +278,8 @@ function HomePage() {
               <option value="">Property Type</option>
               <option value="NA Plot">NA Plot</option>
               <option value="Agricultural Land">Agricultural Land</option>
+              <option value="Commercial">Commercial Land</option>
+              <option value="Industrial">Industrial Land</option>
             </select>
             <input
               value={q.location}

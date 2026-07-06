@@ -99,6 +99,8 @@ function PropertiesPage() {
             <option value="all">All Types</option>
             <option value="NA Plot">NA Plot</option>
             <option value="Agricultural Land">Agricultural Land</option>
+            <option value="Commercial">Commercial</option>
+            <option value="Industrial">Industrial</option>
           </select>
           <select value={price} onChange={(e) => setPrice(e.target.value)} className="px-3 py-2.5 rounded-md border border-input bg-background text-sm">
             <option value="all">Any Price</option>
