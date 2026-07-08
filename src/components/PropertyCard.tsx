@@ -49,7 +49,7 @@ export function PropertyCard({ p }: { p: PropertyCardData }) {
 
         {/* Price */}
         <span className="absolute bottom-3 left-3 text-primary-foreground font-display text-xl font-semibold drop-shadow">
-          ₹ {formatPrice(p.price)} <span className="text-xs font-normal opacity-80">per acer (Negotiable)</span>
+          ₹ {formatPrice(p.price)} <span className="text-xs font-normal opacity-80">per Acre (Negotiable)</span>
         </span>
 
         {/* Status badge */}
@@ -60,8 +60,11 @@ export function PropertyCard({ p }: { p: PropertyCardData }) {
 
       <div className="p-5 flex-1 flex flex-col">
         <h3 className="font-display text-lg text-primary mb-2 line-clamp-1">{p.title}</h3>
-        <p className="flex items-center text-sm text-muted-foreground gap-1.5 mb-4">
+        <p className="flex items-center text-sm text-muted-foreground gap-1.5 mb-2">
           <MapPin className="w-3.5 h-3.5 text-gold" /> {p.location}
+        </p>
+        <p className="text-gold font-display text-base font-semibold mb-4">
+          ₹ {formatPrice(p.price)} <span className="text-xs text-muted-foreground font-normal">per Acre (Negotiable)</span>
         </p>
 
         <div className="grid grid-cols-3 gap-0 text-[11px] py-4 border-t border-b border-border">

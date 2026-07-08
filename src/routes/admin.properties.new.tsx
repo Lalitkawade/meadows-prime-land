@@ -211,10 +211,10 @@ export function PropertyForm({ mode, id }: { mode: "new" | "edit"; id?: string }
       const newDocs = docs.filter((d) => !d.id).map((d) => ({ property_id: propertyId!, document_name: d.document_name, document_url: d.document_url }));
       if (newDocs.length) await supabase.from("property_documents").insert(newDocs);
     },
-    onSuccess: () => { 
-      toast.success("Saved"); 
+    onSuccess: () => {
+      toast.success("Saved");
       if (mode === "new") localStorage.removeItem("property-form-draft");
-      navigate({ to: "/admin/properties" }); 
+      navigate({ to: "/admin/properties" });
     },
     onError: (e: Error) => toast.error(e.message),
   });
@@ -262,7 +262,7 @@ export function PropertyForm({ mode, id }: { mode: "new" | "edit"; id?: string }
         <div className="grid sm:grid-cols-2 gap-4">
           <Field label="Property Name *"><input required value={form.title} onChange={(e) => setForm({ ...form, title: e.target.value })} className="w-full px-3 py-2.5 rounded-md border border-input bg-background" /></Field>
           <Field label="Location *"><input required value={form.location} onChange={(e) => setForm({ ...form, location: e.target.value })} className="w-full px-3 py-2.5 rounded-md border border-input bg-background" /></Field>
-          <Field label="Deal Final Offer per acer ₹ per acer (Negotiable) *"><input required type="number" value={form.price} onChange={(e) => setForm({ ...form, price: e.target.value })} className="w-full px-3 py-2.5 rounded-md border border-input bg-background" /></Field>
+          <Field label="Deal Final Offer per Acre ₹ per Acre (Negotiable) *"><input required type="number" value={form.price} onChange={(e) => setForm({ ...form, price: e.target.value })} className="w-full px-3 py-2.5 rounded-md border border-input bg-background" /></Field>
           <Field label="Area"><input placeholder="e.g. 200 sq yd" value={form.area} onChange={(e) => setForm({ ...form, area: e.target.value })} className="w-full px-3 py-2.5 rounded-md border border-input bg-background" /></Field>
           <Field label="Type"><select value={form.property_type} onChange={(e) => setForm({ ...form, property_type: e.target.value })} className="w-full px-3 py-2.5 rounded-md border border-input bg-background"><option value="NA Plot">NA Plot</option><option value="Agricultural Land">Agricultural Land</option><option value="Commercial">Commercial</option><option value="Industrial">Industrial</option></select></Field>
           <Field label="Status"><select value={form.status} onChange={(e) => setForm({ ...form, status: e.target.value })} className="w-full px-3 py-2.5 rounded-md border border-input bg-background"><option value="available">Available</option><option value="reserved">Reserved</option><option value="sold">Sold</option></select></Field>

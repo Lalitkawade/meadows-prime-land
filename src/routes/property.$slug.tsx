@@ -145,23 +145,25 @@ function PropertyDetail() {
               </span>
             </div>
 
-            <div className="grid grid-cols-3 gap-3 my-4 p-4 bg-card rounded-2xl border border-border hover:border-gold/30 transition-colors">
-              <div className="text-center">
+            <div className="grid grid-cols-2 gap-4 my-4 p-5 bg-card rounded-2xl border border-border hover:border-gold/30 transition-colors">
+              <div className="space-y-1 text-center sm:text-left">
                 <div className="text-xs uppercase tracking-wider text-muted-foreground font-medium">Deal Final Offer</div>
-                <div className="font-display text-lg text-gold mt-1.5">{formatPrice(prop.price)}</div>
-                <div className="text-xs text-muted-foreground mt-0.5">per acre</div>
+                <div className="font-display text-2xl text-gold font-semibold">₹ {formatPrice(prop.price)}</div>
+                <div className="text-xs text-muted-foreground font-medium">per Acre (Negotiable)</div>
               </div>
-              <div className="border-l border-r border-border"></div>
-              <div className="text-center">
+              <div className="space-y-1 text-center sm:text-left border-l border-border pl-4">
                 <div className="text-xs uppercase tracking-wider text-muted-foreground font-medium">Area</div>
-                <div className="font-display text-lg text-primary mt-1.5 flex items-center justify-center gap-1">
-                  <Maximize2 className="w-4 h-4 text-gold" />
+                <div className="font-display text-2xl text-primary font-semibold flex items-center justify-center sm:justify-start gap-1.5">
+                  <Maximize2 className="w-5 h-5 text-gold shrink-0" />
                   {prop.area || "—"}
                 </div>
+                <div className="text-xs text-muted-foreground font-medium">Total Size</div>
               </div>
-              <div className="col-span-3 border-t border-border pt-3">
-                <div className="text-xs uppercase tracking-wider text-muted-foreground font-medium mb-1.5">Type</div>
-                <div className="font-display text-base text-primary capitalize px-3 py-1.5 bg-primary/5 rounded-lg inline-block">{prop.property_type}</div>
+              <div className="col-span-2 border-t border-border pt-4 space-y-1">
+                <div className="text-xs uppercase tracking-wider text-muted-foreground font-medium mb-1">Type</div>
+                <div className="font-display text-sm text-primary font-semibold capitalize px-3 py-1.5 bg-primary/5 rounded-md inline-block">
+                  {prop.property_type}
+                </div>
               </div>
             </div>
 
