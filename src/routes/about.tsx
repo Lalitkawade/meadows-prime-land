@@ -2,7 +2,7 @@ import { createFileRoute } from "@tanstack/react-router";
 import { Award, Target, Eye, Users, ShieldCheck, Sparkles } from "lucide-react";
 import { SiteLayout } from "@/components/SiteLayout";
 import { site } from "@/lib/site";
-import heroImg from "@/assets/hero.jpg";
+import heroImg from "@/assets/hero-corridor-real.jpg";
 
 export const Route = createFileRoute("/about")({
   head: () => ({
@@ -20,42 +20,53 @@ export const Route = createFileRoute("/about")({
 function AboutPage() {
   return (
     <SiteLayout>
-      <section className="relative bg-primary text-primary-foreground py-24 overflow-hidden">
-        <img src={heroImg} alt="" className="absolute inset-0 w-full h-full object-cover opacity-25" />
+      <section className="relative bg-charcoal text-white py-14 sm:py-24 overflow-hidden">
+        <img src={heroImg} alt="" className="absolute inset-0 w-full h-full object-cover opacity-35" />
+        <div
+          aria-hidden="true"
+          className="absolute inset-0"
+          style={{
+            background:
+              "linear-gradient(95deg, rgba(16,17,20,0.88) 0%, rgba(16,17,20,0.62) 55%, rgba(16,17,20,0.3) 100%)",
+          }}
+        />
         <div className="relative container mx-auto max-w-7xl px-4 sm:px-6">
-          <span className="text-xs uppercase tracking-[0.18em] text-gold font-medium">About Us</span>
-          <h1 className="font-display text-5xl sm:text-6xl mt-2 max-w-3xl">A legacy built on trust, transparency and land.</h1>
-          <p className="mt-5 text-lg text-primary-foreground/75 max-w-2xl">
-            {site.name} curates premium open plots & land in India's most promising growth corridors — backed by clear titles, transparent pricing and personalised service.
+          <span className="inline-flex items-center gap-2 text-[11px] uppercase tracking-[0.28em] text-gold font-semibold">
+            <span className="w-6 h-px bg-gold" /> About Us
+          </span>
+          <h1 className="font-display text-4xl sm:text-6xl font-medium mt-3 max-w-3xl leading-tight">A legacy built on trust, transparency and land.</h1>
+          <p className="mt-5 text-base sm:text-lg text-primary-foreground/80 max-w-2xl leading-relaxed">
+            {site.name} curates premium open plots &amp; land in India&apos;s most promising growth corridors — backed by clear titles, transparent pricing and personalised service.
           </p>
         </div>
       </section>
 
-      <section className="container mx-auto max-w-5xl px-4 sm:px-6 py-20">
+      <section className="container mx-auto max-w-5xl px-4 sm:px-6 py-12 sm:py-20">
         <p className="text-lg leading-relaxed text-foreground/85">
-          Founded with a singular vision — to make land ownership transparent, secure and accessible — {site.name} has helped over a thousand families and investors turn their land dreams into reality. From residential layouts in emerging suburbs to commercial plots & land near key infrastructure, every project we curate is verified, documented and ready for confident ownership.
+          Founded with a singular vision — to make land ownership transparent, secure and accessible — {site.name} has helped over a thousand families and investors turn their land dreams into reality. From residential layouts in emerging suburbs to commercial plots &amp; land near key infrastructure, every project we curate is verified, documented and ready for confident ownership.
         </p>
       </section>
 
       <section className="bg-secondary py-20">
-        <div className="container mx-auto max-w-7xl px-4 sm:px-6 grid md:grid-cols-2 gap-10">
-          <div className="bg-card rounded-2xl p-10 border border-border">
+        <div className="container mx-auto max-w-7xl px-4 sm:px-6 grid md:grid-cols-2 gap-8">
+          <div className="bg-card rounded-xl p-10 border border-border hover:border-gold/40 transition-colors">
             <div className="w-12 h-12 rounded-full bg-primary flex items-center justify-center mb-5"><Target className="w-5 h-5 text-gold" /></div>
-            <h2 className="font-display text-3xl text-primary mb-3">Our Mission</h2>
+            <h2 className="font-display text-3xl text-primary font-medium mb-3">Our Mission</h2>
             <p className="text-muted-foreground leading-relaxed">To empower every Indian family with safe, verified and high-appreciation land investments through transparent dealings and uncompromising service.</p>
           </div>
-          <div className="bg-card rounded-2xl p-10 border border-border">
+          <div className="bg-card rounded-xl p-10 border border-border hover:border-gold/40 transition-colors">
             <div className="w-12 h-12 rounded-full bg-primary flex items-center justify-center mb-5"><Eye className="w-5 h-5 text-gold" /></div>
-            <h2 className="font-display text-3xl text-primary mb-3">Our Vision</h2>
-            <p className="text-muted-foreground leading-relaxed">To be the most trusted name in premium open plots & land real estate around Shendra Bidkin DMIC area — known for quality locations, clean documentation and genuine customer relationships.</p>
+            <h2 className="font-display text-3xl text-primary font-medium mb-3">Our Vision</h2>
+            <p className="text-muted-foreground leading-relaxed">To be the most trusted name in premium open plots &amp; land real estate around Shendra Bidkin DMIC area — known for quality locations, clean documentation and genuine customer relationships.</p>
           </div>
         </div>
       </section>
 
       <section className="container mx-auto max-w-7xl px-4 sm:px-6 py-20">
         <div className="text-center max-w-2xl mx-auto mb-12">
-          <span className="text-xs uppercase tracking-[0.18em] text-gold font-medium">Why The Meadows</span>
-          <h2 className="font-display text-4xl sm:text-5xl text-primary mt-2">The difference is in the details.</h2>
+          <span className="text-[11px] uppercase tracking-[0.28em] text-gold font-semibold">Why The Meadows</span>
+          <h2 className="font-display text-3xl sm:text-5xl text-primary font-medium mt-2">The difference is in the details.</h2>
+          <div className="mx-auto mt-4 w-16 h-px bg-gold" />
         </div>
         <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
           {[
@@ -65,15 +76,15 @@ function AboutPage() {
             { i: Sparkles, t: "End-to-end Service", d: "From site visit to registration — we handle it all." },
           ].map(({ i: Icon, t, d }) => (
             <div key={t} className="text-center p-6">
-              <div className="w-14 h-14 rounded-full gradient-gold mx-auto flex items-center justify-center mb-4"><Icon className="w-6 h-6 text-primary" /></div>
-              <h3 className="font-display text-lg text-primary mb-2">{t}</h3>
-              <p className="text-sm text-muted-foreground">{d}</p>
+              <div className="w-14 h-14 rounded-full gradient-gold mx-auto flex items-center justify-center mb-4 shadow-gold"><Icon className="w-6 h-6 text-primary" /></div>
+              <h3 className="font-display text-xl text-primary font-medium mb-2">{t}</h3>
+              <p className="text-sm text-muted-foreground leading-relaxed">{d}</p>
             </div>
           ))}
         </div>
       </section>
 
-      <section className="bg-primary text-primary-foreground py-20">
+      <section className="bg-charcoal text-primary-foreground py-20 border-y border-gold/20">
         <div className="container mx-auto max-w-7xl px-4 sm:px-6 grid grid-cols-2 md:grid-cols-4 gap-8 text-center">
           {[
             { v: "24+", l: "Years Experience" },
@@ -82,8 +93,8 @@ function AboutPage() {
             { v: "15+", l: "Prime Locations" },
           ].map((s) => (
             <div key={s.l}>
-              <div className="font-display text-4xl sm:text-5xl text-gold">{s.v}</div>
-              <div className="text-xs uppercase tracking-wider text-primary-foreground/70 mt-2">{s.l}</div>
+              <div className="font-display text-5xl sm:text-6xl text-gold font-medium">{s.v}</div>
+              <div className="text-[11px] uppercase tracking-[0.2em] text-primary-foreground/70 mt-2">{s.l}</div>
             </div>
           ))}
         </div>
